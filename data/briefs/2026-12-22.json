@@ -1,0 +1,473 @@
+{
+ "date": "2026-12-22",
+ "label": "12月22日（二）台股收盤 · 美股為 12月21日（一）收盤",
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "note": "台灣上市股票的整體分數，今天把昨天的漲幅吐回大半。",
+   "pct": -2.16,
+   "unit": "點",
+   "value": "38,667"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "note": "台股最大的公司，它一跌，大盤很難不跟著跌。",
+   "pct": -2.28,
+   "unit": "元",
+   "value": "2,145"
+  },
+  {
+   "group": "股市",
+   "name": "美股 S&P 500",
+   "note": "美國 500 家大公司的分數，12/21 收盤連 4 漲。",
+   "pct": 0.66,
+   "unit": "點",
+   "value": "7,349"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "note": "科技股比重高，12/21 收盤小漲。",
+   "pct": 0.52,
+   "unit": "點",
+   "value": "25,017"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "note": "晶片股指數，12/21 收盤逆勢下跌，隔天台灣電子股也走弱。",
+   "pct": -0.67,
+   "unit": "點",
+   "value": "10,126"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "neutral": true,
+   "note": "1 美元換 33.12 元台幣，數字變大代表台幣變弱。",
+   "pct": 0.27,
+   "unit": "台幣",
+   "value": "33.12"
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "neutral": true,
+   "note": "用兩個匯率換算，1 萬日圓約 2,050 元台幣；銀行現鈔賣出價會再貴一點。",
+   "pct": null,
+   "unit": "台幣",
+   "value": "約 0.205"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "neutral": true,
+   "note": "日圓還是很弱，市場在猜日本政府會不會出手干預。",
+   "pct": null,
+   "unit": "日圓",
+   "value": "約 161.7"
+  },
+  {
+   "group": "黃金與原油",
+   "name": "黃金",
+   "note": "12/21 紐約收盤，近三週低點；12/22 盤中一度跌破 3,600。美債利息高，不生利息的黃金吸引力就下降。",
+   "pct": -1.1,
+   "unit": "美元/盎司",
+   "value": "約 3,620"
+  },
+  {
+   "chgText": "小漲",
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "note": "12/21 收盤。中東油輪和設施遇襲，市場擔心供應，油價有撐。",
+   "pct": null,
+   "unit": "美元/桶",
+   "value": "約 82"
+  },
+  {
+   "chgText": "升約 0.03 個百分點",
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "neutral": true,
+   "note": "12/21 收盤重新站上 5%。它像全球借錢成本的基準，越高代表借錢越貴。",
+   "pct": null,
+   "unit": "%",
+   "value": "約 5.0"
+  },
+  {
+   "chgText": "下跌",
+   "dir": "dn",
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "note": "在 4 萬 5 千美元上下來回，一度跌破。波動比股票大很多。",
+   "pct": null,
+   "unit": "美元",
+   "value": "約 45,000"
+  }
+ ],
+ "quiz": [
+  {
+   "answer": 1,
+   "explain": "加權指數依公司市值計算，公司越大影響越大，所以台積電一跌，大盤和 0050 都很有感。",
+   "options": [
+    "每一檔股票對大盤的影響都一樣大",
+    "台積電占大盤比重很高，它的漲跌會明顯牽動指數",
+    "台積電是當天唯一下跌的股票"
+   ],
+   "q": "台積電跌 50 元，就拖累大盤近 390 點，這說明什麼？"
+  },
+  {
+   "answer": 0,
+   "explain": "不同指數裝的公司不一樣，大盤上漲時，某個產業還是可能下跌。",
+   "options": [
+    "大型科技股撐住大盤，但晶片股因管制消息走弱",
+    "兩個指數一定有一個算錯了",
+    "美國所有股票那天都在跌"
+   ],
+   "q": "12月21日美股 S&P 500 上漲、費城半導體卻下跌，比較合理的解讀是？"
+  },
+  {
+   "answer": 2,
+   "explain": "眾議院以 331 比 0 通過後送交川普簽署，還沒正式成為法律。",
+   "options": [
+    "已被眾議院否決",
+    "已經簽署並全面實施",
+    "國會已通過，等川普簽署"
+   ],
+   "q": "美國 AI 晶片出口管制法案，目前走到哪一步？"
+  },
+  {
+   "answer": 0,
+   "explain": "風險較低的公債就有約 5% 利息，投資人對股票的要求會變高，企業借錢也更貴。",
+   "options": [
+    "因為公債利息高，會吸引部分資金離開股票",
+    "因為殖利率升破 5% 股市就必須休市",
+    "因為公司從此不能再發股利"
+   ],
+   "q": "美國公債殖利率升破 5%，為什麼常被看成股市的壓力？"
+  },
+  {
+   "answer": 2,
+   "explain": "目前是預告階段，針對新保單，產險和壽險都適用，預期醫療險影響最大。",
+   "options": [
+    "所有舊保單明天起自動漲價",
+    "只有車險適用",
+    "新保單定價更有彈性，最快明年 3 月底上路"
+   ],
+   "q": "關於金管會預告的新保單定價規定，哪個說法正確？"
+  },
+  {
+   "answer": 1,
+   "explain": "它像外送的平台費和外送費，不同通路成本不同，保費也可能不同。",
+   "options": [
+    "保戶出事時領到的理賠金",
+    "保險公司營運和銷售的成本",
+    "政府發給保戶的補助"
+   ],
+   "q": "今天學的「附加費用」，指的是保費裡的哪一部分？"
+  },
+  {
+   "answer": 0,
+   "explain": "VOO 12/21 就遇到除息。錢從 ETF 價格移到你的帳戶，看成果要把價格和配息一起算。",
+   "options": [
+    "配息是從 ETF 資產裡發出來的，不是憑空多賺",
+    "代表這檔 ETF 出問題了",
+    "配息越多，總資產一定增加越多"
+   ],
+   "q": "ETF 除息當天，價格通常會扣掉配息的金額，新手該怎麼理解？"
+  }
+ ],
+ "sources": [
+  {
+   "name": "經濟日報：外資、投信同步轉賣！三大法人賣超191億元 台股回落853點失守3.9萬關",
+   "url": "https://money.udn.com/money/story/5607/9955656"
+  },
+  {
+   "name": "鉅亨網：美眾院331比0通過AI晶片管制法案 送交川普簽署",
+   "url": "https://news.cnyes.com/news/id/6701073"
+  },
+  {
+   "name": "經濟日報：美股收盤／標普連四漲創去年4月來最大四日漲幅 10年期殖利率突破5%",
+   "url": "https://money.udn.com/money/story/123398/9954464"
+  },
+  {
+   "name": "中央社：新保單定價鬆綁最快明年3月底上路 產壽險皆適用、醫療險影響大",
+   "url": "https://www.cna.com.tw/news/afe/202612220299.aspx"
+  },
+  {
+   "name": "經濟日報：找業務員買保單有望更便宜？金管會祭保費管理新規",
+   "url": "https://money.udn.com/money/story/5613/9956328"
+  },
+  {
+   "name": "中央社：青安貸款利率循中華郵政調整 財部促行庫留意還款能力",
+   "url": "https://www.cna.com.tw/news/afe/202612220261.aspx"
+  },
+  {
+   "name": "Yahoo新聞：11月失業率3.31%創26年同月新低 主計總處估12月續降",
+   "url": "https://tw.news.yahoo.com/11%E6%9C%88%E5%A4%B1%E6%A5%AD%E7%8E%873-31-%E5%89%B526%E5%B9%B4%E5%90%8C%E6%9C%88%E6%96%B0%E4%BD%8E-%E4%B8%BB%E8%A8%88%E7%B8%BD%E8%99%95%E4%BC%B012%E6%9C%88%E7%BA%8C%E9%99%8D-085842572.html"
+  },
+  {
+   "name": "ETtoday：台股收跌853點！月線、39都失守 台積電跌50元",
+   "url": "https://finance.ettoday.net/news/3292871"
+  },
+  {
+   "name": "經濟日報：台股重挫853點失守3萬9、月線 台積電跌50元",
+   "url": "https://money.udn.com/money/story/5607/9955424"
+  },
+  {
+   "name": "中央社：新台幣貶8.8分 收33.12元",
+   "url": "https://www.cna.com.tw/news/afe/202612220179.aspx"
+  },
+  {
+   "name": "MoneyDJ：12/22新台幣兌美元匯率以33.120元作收",
+   "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=4357f0d9-788e-4d0e-b784-f2bef77d4a20"
+  },
+  {
+   "name": "中央社：費半跌0.67% 投顧：台股聚焦量能與美通膨數據",
+   "url": "https://www.cna.com.tw/news/afe/202612220013.aspx"
+  },
+  {
+   "name": "Yahoo股市：《美股》耶誕前那指揚 費半、Anthropic逆勢承壓",
+   "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1-%E8%80%B6%E8%AA%95%E5%89%8D%E9%82%A3%E6%8C%87%E6%8F%9A-%E8%B2%BB%E5%8D%8A-anthropic%E9%80%86%E5%8B%A2%E6%89%BF%E5%A3%93-231300012.html"
+  },
+  {
+   "name": "CEO Economy：S&P 500 climbs 0.66% to 7,349.16",
+   "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-21"
+  },
+  {
+   "name": "Goodinfo：0050 元大台灣50 股價行情",
+   "url": "https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=0050"
+  },
+  {
+   "name": "豐存股：元大台灣50",
+   "url": "https://aiinvest.sinotrade.com.tw/Stock/Content/TW/0050"
+  },
+  {
+   "name": "Yahoo股市：國泰永續高股息(00878) 走勢圖",
+   "url": "https://tw.stock.yahoo.com/quote/00878.TW"
+  },
+  {
+   "name": "StockAnalysis：VOO 歷史股價",
+   "url": "https://stockanalysis.com/etf/voo/history/"
+  },
+  {
+   "name": "Yahoo Finance：VOO",
+   "url": "https://finance.yahoo.com/quote/VOO/performance/"
+  },
+  {
+   "name": "moomoo：Vanguard S&P 500 ETF 12/21 除息",
+   "url": "https://www.moomoo.com/news/post/1007969026/vanguard-s-p-500-etf-to-go-ex-dividend-on"
+  },
+  {
+   "name": "Morningstar：QQQ",
+   "url": "https://www.morningstar.com/etfs/xnas/qqq/quote"
+  },
+  {
+   "name": "StockAnalysis：QQQ",
+   "url": "https://stockanalysis.com/etf/qqq/"
+  },
+  {
+   "name": "FinScans：USD/JPY Holds at 161.70",
+   "url": "https://finscans.com/news/2026/12/22/usdjpy-holds-at-16170-as-markets-weigh-intervention-risk"
+  },
+  {
+   "name": "FXStreet：Japanese Yen holds steady as intervention caution persists",
+   "url": "https://www.fxstreet.com/news/japanese-yen-holds-steady-as-intervention-caution-persists-amid-thin-trading-202612220248"
+  },
+  {
+   "name": "Mitrade：10年期美債息率突破5%，WTI原油走強，黃金挫逾1%",
+   "url": "https://www.mitrade.com/zh/insights/more-analysis/morning-news/20261222B01"
+  },
+  {
+   "name": "Mitrade：今日黃金價格分析 2026年12月22日",
+   "url": "https://www.mitrade.com/zh/insights/commodity-analysis/xau/gold-nears-3600-yields-breach"
+  },
+  {
+   "name": "on.cc東網：油價微升 期金偏軟",
+   "url": "https://hk.on.cc/hk/bkn/cnt/finance/20261222/bkn-20261222075641201-1222_00842_001.html"
+  },
+  {
+   "name": "Why It Moved：S&P 500 gains 0.66% as Bitcoin slips to $44,995",
+   "url": "https://whyitmoved.substack.com/p/s-and-p-500-gains-066-for-a-fourth"
+  },
+  {
+   "name": "KuCoin：BTC 每日摘要",
+   "url": "https://kucoin.com/zh-hant/news/insight/BTC/6b2a649d33dda90007d3cec4"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "src": {
+    "name": "經濟日報：外資、投信同步轉賣！三大法人賣超191億元 台股回落853點失守3.9萬關",
+    "url": "https://money.udn.com/money/story/5607/9955656"
+   },
+   "tag": "台股",
+   "title": "台股跌 853 點，外資和投信由買轉賣",
+   "what": "12/22 加權指數回落 853 點，失守 3 萬 9 千點。三大法人合計賣超約 191 億元，其中外資賣超約 158 億元。",
+   "why": "昨天大買、今天就賣，說明法人的動作天天在變。只看一天的買賣超來決定進出，很容易追高殺低。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "鉅亨網：美眾院331比0通過AI晶片管制法案 送交川普簽署",
+    "url": "https://news.cnyes.com/news/id/6701073"
+   },
+   "tag": "晶片",
+   "title": "美國國會通過 AI 晶片出口管制法案，等川普簽署",
+   "what": "美國眾議院以 331 比 0 通過 AI 晶片管制法案，已送交川普簽署。",
+   "why": "台灣很多公司靠 AI 晶片供應鏈賺錢，規定變嚴會讓市場擔心訂單。法案還沒簽，實際影響要再看。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "經濟日報：美股收盤／標普連四漲創去年4月來最大四日漲幅 10年期殖利率突破5%",
+    "url": "https://money.udn.com/money/story/123398/9954464"
+   },
+   "tag": "美股",
+   "title": "S&P 500 連 4 漲，美債殖利率又突破 5%",
+   "what": "12/21 S&P 500 連續第 4 天上漲，創去年 4 月以來最大的四日漲幅。美國 10 年期公債殖利率同時升破 5%。",
+   "why": "買公債就有約 5% 利息，會有人覺得不必冒險買股票。所以殖利率升高，常被看成股市的壓力。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "中央社：新保單定價鬆綁最快明年3月底上路 產壽險皆適用、醫療險影響大",
+    "url": "https://www.cna.com.tw/news/afe/202612220299.aspx"
+   },
+   "tag": "監理",
+   "title": "新保單定價要鬆綁，醫療險影響最大",
+   "what": "金管會預告修正規定，新保單定價可以不受過去經驗資料的限制，產險、壽險都適用。最快明年 3 月底上路。",
+   "why": "以後可能會有更多新型醫療險，但保費會不會變貴還不知道。這是針對新保單，買之前一樣要比保障內容和保費。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "經濟日報：找業務員買保單有望更便宜？金管會祭保費管理新規",
+    "url": "https://money.udn.com/money/story/5613/9956328"
+   },
+   "tag": "保費",
+   "title": "保險通路費用要分開算，不能互相挪用",
+   "what": "金管會要求保險公司把業務員、銀行、保經代等通路的費用分開控管，不得互相流用。違規可罰 60 萬到 600 萬元。",
+   "why": "成本低的通路，保費有機會變便宜，但不是保證。同類保障可以多問幾個管道，比較保費和服務。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "中央社：青安貸款利率循中華郵政調整 財部促行庫留意還款能力",
+    "url": "https://www.cna.com.tw/news/afe/202612220261.aspx"
+   },
+   "tag": "房貸",
+   "title": "青安房貸利率跟著調升，財政部提醒量力而為",
+   "what": "央行升息半碼後，青安貸款利率將跟著中華郵政的利率調整。財政部要求公股銀行核貸時留意民眾的還款能力。",
+   "why": "有青安貸款的人，每月還款可能會變多。實際利率和調整時間，以貸款銀行的公告為準。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "Yahoo新聞：11月失業率3.31%創26年同月新低 主計總處估12月續降",
+    "url": "https://tw.news.yahoo.com/11%E6%9C%88%E5%A4%B1%E6%A5%AD%E7%8E%873-31-%E5%89%B526%E5%B9%B4%E5%90%8C%E6%9C%88%E6%96%B0%E4%BD%8E-%E4%B8%BB%E8%A8%88%E7%B8%BD%E8%99%95%E4%BC%B012%E6%9C%88%E7%BA%8C%E9%99%8D-085842572.html"
+   },
+   "tag": "就業",
+   "title": "11 月失業率 3.31%，創 26 年來同月最低",
+   "what": "主計總處 12/22 公布，11 月失業率 3.31%，是 26 年來同月最低。主計總處估計 12 月還會再降。",
+   "why": "失業率低，代表想工作的人比較容易找到工作。但它是整體平均，不代表每個行業或每個人的薪水都變好。"
+  }
+ ],
+ "summary": "台股回吐 853 點、跌破 3 萬 9，美股則連漲 4 天",
+ "term": {
+  "explain": "你繳的保費不是全部拿去當保障，有一部分是保險公司的營運和銷售成本，叫附加費用。就像外送餐點，除了餐費還有平台費和外送費。不同通路的成本不一樣，保費就可能不同。",
+  "word": "附加費用（保費裡的服務成本）"
+ },
+ "tip": "台股昨天漲上千點、今天又跌 853 點，兩天加起來其實變化不大。不必每天盯盤，先想好這筆錢多久用不到，再決定能不能承受這種起伏。",
+ "tw": {
+  "items": [
+   {
+    "chg": -853.2,
+    "name": "加權指數",
+    "note": "前一天大漲 1,083 點，今天吐回 853 點，又跌回月線和 3 萬 9 千點下面。",
+    "pct": -2.16,
+    "value": "38,667"
+   },
+   {
+    "chg": -50,
+    "name": "台積電",
+    "note": "跌 50 元。它占大盤比重很高，光這一檔就拖累指數近 390 點。",
+    "pct": -2.28,
+    "value": "2,145 元"
+   },
+   {
+    "chg": 0.088,
+    "name": "美元兌台幣",
+    "neutral": true,
+    "note": "台幣貶值 8.8 分，停止連 2 天升值。換美元出國或買美股，會稍微貴一點。",
+    "pct": 0.27,
+    "value": "33.12"
+   }
+  ],
+  "name": "台股"
+ },
+ "updated": "12月23日 00:15 更新",
+ "us": {
+  "items": [
+   {
+    "chg": 47.83,
+    "name": "S&P 500",
+    "note": "12/21（一）收盤，連續第 4 天上漲，由大型科技股帶動。12/22（二）的美股還在交易中。",
+    "pct": 0.66,
+    "value": "7,349"
+   },
+   {
+    "chg": 129.1,
+    "name": "那斯達克",
+    "note": "12/21（一）收盤，站上 2 萬 5 千點。",
+    "pct": 0.52,
+    "value": "25,017"
+   },
+   {
+    "chg": -68.8,
+    "name": "費城半導體",
+    "note": "12/21（一）收盤。大盤漲、晶片股卻跌，因為市場擔心晶片出口管制變嚴。",
+    "pct": -0.67,
+    "value": "10,126"
+   }
+  ],
+  "name": "美股"
+ },
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "note": "台積電占比很高，台積電跌，它跌得比大盤還多一點。",
+   "pct": -2.9,
+   "unit": "元",
+   "value": "90.45"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "note": "挑高股息股票的 ETF，今天也跌，但跌幅比大盤小。",
+   "pct": -1.06,
+   "unit": "元",
+   "value": "27.97"
+  },
+  {
+   "code": "VOO",
+   "name": "Vanguard 標普500",
+   "note": "12/21 收盤，當天剛好除息，每股配約 2.04 美元，所以帳面漲幅看起來比 S&P 500 小。",
+   "pct": 0.27,
+   "unit": "美元",
+   "value": "672.50"
+  },
+  {
+   "code": "QQQ",
+   "name": "Invesco 那斯達克100",
+   "note": "12/21 收盤，幾乎沒動。追蹤那斯達克 100 家大公司。",
+   "pct": 0.01,
+   "unit": "美元",
+   "value": "677.99"
+  }
+ ]
+}
