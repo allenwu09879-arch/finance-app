@@ -220,6 +220,16 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
 #wmsg[data-ok="1"],#bkmsg[data-ok="1"]{color:var(--brand)}
 .add2{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px;margin-top:6px}
 .msg{font-size:13px;color:var(--red);margin:6px 0 0}
+.ubar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:16px 0 6px}.ubar i{display:block;height:100%;width:0;background:var(--brand);border-radius:3px;transition:width .3s}
+.usteps{list-style:none;padding:0;margin:8px 0 0}.usteps li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.usteps li:last-child{border-bottom:0}.usteps .ic{width:20px;height:20px;border-radius:50%;border:2px solid var(--rule);display:grid;place-items:center;font-size:12px;font-weight:900}
+.usteps .run .ic{border-color:var(--brand);border-right-color:transparent;animation:spin .8s linear infinite}
+.usteps .ok .ic{border-color:var(--a-teal);color:var(--a-teal)}.usteps .ok .ic::after{content:"✓"}
+.usteps .bad .ic{border-color:var(--a-rose);color:var(--a-rose)}.usteps .bad .ic::after{content:"!"}
+.usteps small{color:var(--mut);font-size:12px;text-align:right}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.usteps .run .ic{animation:none}}
+.ures{margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--brand) 10%,var(--card));border:1px solid color-mix(in srgb,var(--brand) 35%,transparent);font-size:14px}
+.ures b{display:block;font-size:15px;margin-bottom:2px}.ures button{margin-top:10px}
 .syncb{display:block;width:100%;margin:12px 0 0;padding:10px 12px;border:1px dashed var(--a-rose);border-radius:10px;background:color-mix(in srgb,var(--a-rose) 8%,transparent);color:var(--a-rose);font-weight:700;font-size:13px;font-family:inherit;text-align:left}
 #smsg[data-ok="1"]{color:var(--brand)}
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.bk .sbtn{width:100%;height:44px}
@@ -251,6 +261,7 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
   <div class="top">
     <header class="bar">
       <h1><span id="apptitle">我的金融專區</span><small id="stat">每天晚上 12 點自動更新</small></h1>
+      <button class="ib" id="upd" aria-label="更新"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
       <button class="ib" id="pal" aria-label="換顏色"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></button>
     </header>
   </div>
@@ -279,6 +290,15 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
 </div></div>
 <div class="sheet" id="dsheet" hidden><div class="sh" role="dialog" aria-label="歷史表現" id="dbody"></div></div>
 <div class="sheet" id="msheet" hidden><div class="sh" role="dialog" aria-label="新增或編輯" id="mbody"></div></div>
+<div class="sheet" id="usheet" hidden><div class="sh" role="dialog" aria-label="更新">
+  <h2>更新</h2>
+  <p class="wait" style="margin:0">把最新的數字、新聞和考題下載到手機。</p>
+  <div class="ubar"><i id="ubarfill"></i></div>
+  <ol class="usteps" id="usteps"></ol>
+  <div class="ures" id="ures" hidden></div>
+  <button class="pri" id="uagain">再更新一次</button>
+  <button class="sbtn" data-close="1" style="width:100%;margin-top:8px">完成</button>
+</div></div>
 <div class="sheet" id="ssheet" hidden><div class="sh" role="dialog" aria-label="同步自選清單">
   <h2>讓每晚更新也查你的自選</h2>
   <p class="wait" style="margin:0">每晚 12 點的自動更新，只會查專案裡清單上的代號。你的自選清單有變動時，照下面兩步同步一次就好。</p>
@@ -843,27 +863,56 @@ render();show();
 const applyName=()=>{const n=(ls.get('brief-name')||'').trim(),t=n?n+'的金融專區':'我的金融專區';$('apptitle').textContent=t;document.title=t};
 $('nm').value=ls.get('brief-name')||'';applyName();
 $('nm').oninput=()=>{ls.set('brief-name',$('nm').value.trim());applyName()};
-/* ---------- 讀取每日資料 ---------- */
+/* ---------- 讀取每日資料（含更新畫面） ---------- */
 const okDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d);
-(async()=>{
+const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+let swReg=null,updating=false;
+const STEPS=[['net','連線到資料來源'],['idx','下載日期清單'],['days','下載每日內容'],['watch','讀取自選清單'],['app','檢查 app 新版本']];
+async function loadData(ui){
+  if(updating)return;updating=true;
+  const st={},set=(k,cls,note)=>{st[k]=[cls,note||''];if(ui)drawU()};
+  const drawU=()=>{const done=STEPS.filter(([k])=>st[k]&&st[k][0]!='run').length;$('ubarfill').style.width=(done/STEPS.length*100)+'%';
+    $('usteps').innerHTML=STEPS.map(([k,l])=>{const[c,n]=st[k]||['',''];return`<li class="${c}"><span class="ic"></span><span>${l}</span><small>${esc(n)}</small></li>`}).join('')};
+  if(ui){$('ures').hidden=true;$('uagain').disabled=true;drawU()}
+  const before=briefs[0]&&briefs[0].date,beforeUp=briefs[0]&&briefs[0].updated;
   $('stat').textContent='讀取最新內容…';
+  let ok=false,msg='';
   try{
-    const ix=await (await fetch('data/index.json',{cache:'no-cache'})).json();
+    set('net','run');set('idx','run');
+    const ix=await getJ('data/index.json?t='+Date.now());
+    set('net','ok');
     const dates=(Array.isArray(ix.dates)?ix.dates:[]).filter(okDate).slice(0,14);
-    const got=(await Promise.all(dates.map(d=>fetch('data/briefs/'+d+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))))
+    set('idx','ok',dates.length+' 天');
+    let n=0;set('days','run','0/'+dates.length);
+    const got=(await Promise.all(dates.map(d=>getJ('data/briefs/'+d+'.json').then(x=>{n++;set('days','run',n+'/'+dates.length);return x}).catch(()=>null))))
       .filter(x=>x&&typeof x.date=='string'&&x.summary).sort((a,b)=>a.date<b.date?1:-1);
-    if(got.length){briefs=got;if(sel)sel=briefs.find(x=>x.date==sel.date)||null;render()}
+    if(!got.length)throw new Error('empty');
+    briefs=got;if(sel)sel=briefs.find(x=>x.date==sel.date)||null;render();
+    set('days','ok',got.length+' 天');ok=true;
     $('stat').textContent='每天晚上 12 點自動更新';
-  }catch(e){$('stat').textContent='目前離線，先顯示上次的內容'}
-  try{
-    const w=await (await fetch('data/watchlist.json',{cache:'no-cache'})).json();
-    const it=Array.isArray(w.items)?w.items.filter(x=>x&&typeof x.code=='string'):[];
-    serverWatch=it.map(x=>x.code);
-    if(!ls.get('brief-watch')&&it.length){watch=it.map(x=>({code:x.code,name:String(x.name||'')}));saveWatch()}
-    renderNumbers();
-  }catch(e){}
-})();
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  }catch(e){
+    ['net','idx','days'].forEach(k=>{if(!st[k]||st[k][0]=='run')set(k,'bad',k=='net'?'連不上':'')});
+    $('stat').textContent='目前離線，先顯示上次的內容';msg='現在連不上網路，先顯示上次下載的內容。';
+  }
+  set('watch','run');
+  try{const w=await getJ('data/watchlist.json');const it=Array.isArray(w.items)?w.items.filter(x=>x&&typeof x.code=='string'):[];
+    serverWatch=it.map(x=>x.code);if(!ls.get('brief-watch')&&it.length){watch=it.map(x=>({code:x.code,name:String(x.name||'')}));saveWatch()}
+    renderNumbers();set('watch','ok',it.length+' 檔')}catch(e){set('watch','bad')}
+  set('app','run');let newApp=false;
+  try{if(swReg){await swReg.update();newApp=!!(swReg.waiting||swReg.installing)}set('app','ok',newApp?'有新版本':'已是最新')}catch(e){set('app','ok','略過')}
+  if(ui){
+    const b=briefs[0];
+    const head=!ok?'更新失敗':before&&b.date==before&&b.updated==beforeUp?'已經是最新的內容':'更新完成';
+    $('ures').innerHTML=`<b>${head}</b>${ok?`最新一份：${esc(b.label||b.date)}<br>${esc(b.updated||'')}`:esc(msg)}${ok?'<br><span class="wait">新的內容每天晚上 12 點產生，過了 12 點再更新就會看到。</span>':''}${newApp?'<button class="pri" id="ureload">app 有新版本，按這裡重新開啟</button>':''}`;
+    $('ures').hidden=false;$('uagain').disabled=false;
+  }
+  updating=false;
+}
+$('upd').onclick=()=>{$('usheet').hidden=false;loadData(true)};
+$('uagain').onclick=()=>loadData(true);
+$('usheet').addEventListener('click',e=>{if(e.target.id=='ureload'){if(swReg&&swReg.waiting)swReg.waiting.postMessage('skip');setTimeout(()=>location.reload(),300)}});
+loadData(false);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
 }
 </script>
 </body></html>
