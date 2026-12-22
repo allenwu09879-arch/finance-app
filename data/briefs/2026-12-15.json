@@ -1,0 +1,458 @@
+{
+ "date": "2026-12-15",
+ "label": "12月15日（二）台股收盤 · 美股為 12月14日（一）收盤",
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "note": "台灣上市股票的整體成績單；昨天小漲後，今天又跌回 3 萬 6 千點附近。",
+   "pct": -2.5,
+   "unit": "點",
+   "value": "36,102"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "note": "台股市值最大的公司，跟著美國晶片股一起下跌。",
+   "pct": -2.44,
+   "unit": "元",
+   "value": "2,000"
+  },
+  {
+   "group": "股市",
+   "name": "美股 S&P 500",
+   "note": "美國 500 家大公司的綜合表現，週一跌破 7,000 點。",
+   "pct": -1.15,
+   "unit": "點",
+   "value": "6,985"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "note": "科技股比重高的美股指數，週一跟著 AI 股走弱。",
+   "pct": -1.18,
+   "unit": "點",
+   "value": "23,309"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "note": "美國晶片股指數，週一跌約 3%，是台股電子股的重要風向球。",
+   "pct": -3.07,
+   "unit": "點",
+   "value": "8,886"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "neutral": true,
+   "note": "數字變大代表台幣變弱一點，1 美元約換 33.1 台幣。",
+   "pct": 0.24,
+   "unit": "台幣",
+   "value": "33.118"
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "neutral": true,
+   "note": "用兩個匯率換算，1 萬日圓約等於 2,040 台幣，日圓仍偏弱。",
+   "pct": null,
+   "unit": "台幣",
+   "value": "約 0.204"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "neutral": true,
+   "note": "1 美元換約 162 日圓；日本央行週五開會，市場普遍預期升息。",
+   "pct": null,
+   "unit": "日圓",
+   "value": "約 162"
+  },
+  {
+   "chgText": "先跌後反彈",
+   "group": "黃金與原油",
+   "name": "黃金",
+   "note": "週一金價跌近 2% 到 3,660 附近，週二早盤又反彈約 1%。",
+   "pct": null,
+   "unit": "美元/盎司",
+   "value": "約 3,700"
+  },
+  {
+   "chgText": "大致持平",
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "note": "油價停在近四個月的低檔附近，變動不大。",
+   "pct": null,
+   "unit": "美元/桶",
+   "value": "約 77.5"
+  },
+  {
+   "chgText": "大致持平",
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "neutral": true,
+   "note": "很多貸款利率的參考指標，仍在偏高的位置。",
+   "pct": null,
+   "unit": "%",
+   "value": "約 4.86"
+  },
+  {
+   "chgText": "下跌",
+   "dir": "dn",
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "note": "一天內在 4.4 萬到 4.7 萬美元間大幅震盪，波動比股票大很多。",
+   "pct": null,
+   "unit": "美元",
+   "value": "約 4.6 萬"
+  }
+ ],
+ "quiz": [
+  {
+   "answer": 1,
+   "explain": "加權指數跌 926 點、跌幅約 2.5%，收在 36,102 點。",
+   "options": [
+    "大漲超過 2%",
+    "下跌約 2.5%",
+    "幾乎沒變"
+   ],
+   "q": "12月15日（二）台股加權指數的表現比較接近哪一種？"
+  },
+  {
+   "answer": 0,
+   "explain": "1 美元要換的台幣變多，代表台幣貶值、變弱一點。",
+   "options": [
+    "台幣變弱，換美元要多付一點台幣",
+    "台幣變強，換美元比較便宜",
+    "美元和台幣都沒變"
+   ],
+   "q": "美元兌台幣從 33.04 變成 33.118，代表什麼？"
+  },
+  {
+   "answer": 2,
+   "explain": "投資人大量贖回 ETF，ETF 需要現金還給大家，只好賣股票。",
+   "options": [
+    "投信看好台股要大漲",
+    "政府要求投信賣股",
+    "投資人贖回 ETF，ETF 要賣股變現"
+   ],
+   "q": "根據今天的新聞，投信 15 日大賣股票，法人認為主要原因是什麼？"
+  },
+  {
+   "answer": 0,
+   "explain": "報導提到 AI 基礎建設高度依賴舉債，加上聯準會官員提到可能再升息。",
+   "options": [
+    "AI 資料中心太靠借錢蓋，加上可能再升息",
+    "晶片賣得太好、缺貨",
+    "美國要放假太久"
+   ],
+   "q": "週一美國晶片股大跌，新聞提到市場擔心什麼？"
+  },
+  {
+   "answer": 1,
+   "explain": "台股 11 月跌逾 9%，壽險公司投資的股票出現評價損失。",
+   "options": [
+    "理賠突然暴增",
+    "台股 11 月大跌，投資帳面虧損",
+    "保費收入變成零"
+   ],
+   "q": "6 大壽險 11 月合計虧損，報導說主要原因是什麼？"
+  },
+  {
+   "answer": 1,
+   "explain": "贖回就是把基金或 ETF 份額還給投信，換回現金。",
+   "options": [
+    "向銀行借錢買股票",
+    "把基金或 ETF 份額交回去換現金",
+    "公司發放股利給股東"
+   ],
+   "q": "今天學的「贖回」是什麼意思？"
+  },
+  {
+   "answer": 2,
+   "explain": "跟著恐慌賣常賣在低點，借錢加碼風險又太高；用閒錢、照計畫比較穩。",
+   "options": [
+    "一定要跟著大家一起賣才安全",
+    "借錢趁機全部買進",
+    "先確認是不是閒錢、照自己的長期計畫走"
+   ],
+   "q": "看到很多人在大跌時一起贖回、一起賣，新手比較合適的想法是？"
+  }
+ ],
+ "sources": [
+  {
+   "name": "NOWnews：台股終場重挫926點！盤中一度跌破3萬6千點 台積電收復2000元",
+   "url": "https://www.nownews.com/news/6900934"
+  },
+  {
+   "name": "中央社：台股量縮退守36000點 台積電撐住2000元大關",
+   "url": "https://www.cna.com.tw/news/afe/202612150167.aspx"
+  },
+  {
+   "name": "中央社：新台幣貶7.8分 收33.118元",
+   "url": "https://www.cna.com.tw/news/afe/202612150201.aspx"
+  },
+  {
+   "name": "經濟日報：新台幣貶7.8分 收33.118元",
+   "url": "https://money.udn.com/money/story/5612/9941631"
+  },
+  {
+   "name": "富富財經：美股盤後重點 2026/12/14 道瓊跌494點、費半重挫3.07%",
+   "url": "https://www.ffrich.com/%E5%9C%8B%E5%A4%96%E6%96%B0%E8%81%9E/us-stock-market-recap-2026-12-14/"
+  },
+  {
+   "name": "Portfolio Terminal：Stock Market Close December 14, 2026",
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-14-2026"
+  },
+  {
+   "name": "etf.net：Stock market today: S&P 500 falls 1.15% as chip stocks and banks slide",
+   "url": "https://etf.net/news/stocks-fall-on-ai-bank-worries-2026-12-14"
+  },
+  {
+   "name": "Trading Economics：Japanese Yen",
+   "url": "https://tradingeconomics.com/japan/currency"
+  },
+  {
+   "name": "FinScans：USD/JPY Trades at 161.90 as Markets Await BoJ Rate Decision on Friday",
+   "url": "https://finscans.com/news/2026/12/14/usdjpy-trades-at-16190-as-markets-await-boj-rate-decision"
+  },
+  {
+   "name": "Yahoo Finance：Gold Price Today on December 15, 2026",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-15-110831365.html"
+  },
+  {
+   "name": "Fortune：Current price of gold: December 15, 2026",
+   "url": "https://fortune.com/article/current-price-of-gold-12-15-2026"
+  },
+  {
+   "name": "World Oil Monitor：WTI Crude Oil Price",
+   "url": "https://worldoilmonitor.com/wti"
+  },
+  {
+   "name": "OilPriceAPI：Oil Prices Today",
+   "url": "https://www.oilpriceapi.com/oil-prices-today"
+  },
+  {
+   "name": "goldsilver.com：The Treasury Yield Curve Flattened",
+   "url": "https://goldsilver.com/industry-news/goldsilver-news/treasury-yield-curve-flattens-gold-december-2026/"
+  },
+  {
+   "name": "KuCoin：比特幣價格下跌 4.99%",
+   "url": "https://kucoin.com/zh-hant/news/flash/bitcoin-price-falls-4-99-as-longs-and-shorts-adjust-orders-forming-millions-in-buy-orders-at-key-level"
+  },
+  {
+   "name": "CoinGlass：Bitcoin 價格",
+   "url": "https://www.coinglass.com/currencies/BTC"
+  },
+  {
+   "name": "StockAnalysis：VOO",
+   "url": "https://stockanalysis.com/etf/voo/"
+  },
+  {
+   "name": "Macrotrends：Invesco QQQ Stock Price History",
+   "url": "https://www.macrotrends.net/stocks/charts/QQQ/invesco-qqq/stock-price-history"
+  },
+  {
+   "name": "中央社：台股跌926點投信賣超擴大 法人：因應ETF贖回變現",
+   "url": "https://cna.com.tw/news/afe/202612150289.aspx"
+  },
+  {
+   "name": "Yahoo股市：《美股》輝達摔1年半低、費半挫 耶誕行情恐落空",
+   "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1-%E8%BC%9D%E9%81%94%E6%91%941%E5%B9%B4%E5%8D%8A%E4%BD%8E-%E8%B2%BB%E5%8D%8A%E6%8C%AB-%E8%80%B6%E8%AA%95%E8%A1%8C%E6%83%85%E6%81%90%E8%90%BD%E7%A9%BA-230000739.html"
+  },
+  {
+   "name": "經濟日報：甲骨文財報超預期 在手訂單卻縮水 台廠供應鏈受影響",
+   "url": "https://money.udn.com/money/story/5612/9941126"
+  },
+  {
+   "name": "中央社：AI疑慮衝擊台股下跌逾9% 6大壽險11月合計虧52億元",
+   "url": "https://www.cna.com.tw/news/afe/202612150290.aspx"
+  },
+  {
+   "name": "經濟日報：投資型和分紅保單太熱銷！七大壽險前十一月新契約保費收入近兆元",
+   "url": "https://money.udn.com/money/story/5613/9942167"
+  },
+  {
+   "name": "中央社：國泰金上修台灣經濟成長率預測值至13.1% 估央行17日可能升息半碼",
+   "url": "https://www.cna.com.tw/news/afe/202612150210.aspx"
+  },
+  {
+   "name": "中央社：中國內需疲軟 11月社會消費品零售總額年增0.5%",
+   "url": "https://www.cna.com.tw/news/acn/202612150164.aspx"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "src": {
+    "name": "中央社：台股跌926點投信賣超擴大 法人：因應ETF贖回變現",
+    "url": "https://cna.com.tw/news/afe/202612150289.aspx"
+   },
+   "tag": "台股",
+   "title": "台股跌 926 點，投信單日賣超 214 億元創紀錄",
+   "what": "台股 15 日下跌 926 點，投信賣超約 214 億元，比外資賣得還多。法人解讀是投資人贖回 ETF 拿回現金，ETF 只好賣股票。",
+   "why": "很多人透過 ETF 投資，大家同時贖回，ETF 就得賣股，跌勢可能被放大。這也提醒新手：恐慌時跟著大家一起賣，常常賣在低點。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "Yahoo股市：《美股》輝達摔1年半低、費半挫 耶誕行情恐落空",
+    "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1-%E8%BC%9D%E9%81%94%E6%91%941%E5%B9%B4%E5%8D%8A%E4%BD%8E-%E8%B2%BB%E5%8D%8A%E6%8C%AB-%E8%80%B6%E8%AA%95%E8%A1%8C%E6%83%85%E6%81%90%E8%90%BD%E7%A9%BA-230000739.html"
+   },
+   "tag": "美股",
+   "title": "輝達跌到一年半低點，費半挫 3%，美股耶誕行情恐落空",
+   "what": "美股週一由晶片股帶頭下跌，輝達跌到約一年半來低點。市場擔心 AI 資料中心太靠借錢蓋，加上聯準會官員提到可能再升息。",
+   "why": "美國晶片股是台股電子股的風向球，前一晚美股大跌，隔天台股常跟著跌。看新聞時可以留意「AI 投資能不能回本」這個話題。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "經濟日報：甲骨文財報超預期 在手訂單卻縮水 台廠供應鏈受影響",
+    "url": "https://money.udn.com/money/story/5612/9941126"
+   },
+   "tag": "財報",
+   "title": "甲骨文財報優於預期，但在手訂單縮水",
+   "what": "甲骨文週一盤後公布財報，營收和雲端業務都比市場預期好。不過在手訂單不增反減，台灣供應鏈也受到關注。",
+   "why": "財報「超預期」不代表股價一定大漲，市場也會看未來訂單。新手看財報新聞，可以同時看好消息和隱憂。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "中央社：AI疑慮衝擊台股下跌逾9% 6大壽險11月合計虧52億元",
+    "url": "https://www.cna.com.tw/news/afe/202612150290.aspx"
+   },
+   "tag": "獲利",
+   "title": "台股 11 月大跌，6 大壽險單月合計虧 52 億元",
+   "what": "台股 11 月跌逾 9%，6 大壽險 11 月合計虧損約 52 億元，前 11 月累計仍賺約 2,197 億元。南山、富邦、凱基單月虧損，國泰小賺。",
+   "why": "壽險公司拿保費去投資，股市大跌時帳面會虧。單月虧損不等於保單出問題，保戶不用急著解約，但可以留意自己的保險公司體質。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "經濟日報：投資型和分紅保單太熱銷！七大壽險前十一月新契約保費收入近兆元",
+    "url": "https://money.udn.com/money/story/5613/9942167"
+   },
+   "tag": "保單",
+   "title": "投資型、分紅保單熱賣，七大壽險前 11 月新契約保費近兆元",
+   "what": "七大壽險前 11 個月新契約保費合計約 9,999 億元，年增約 65%。主要靠投資型保單帶動，分紅保單也大幅成長。",
+   "why": "投資型保單的錢會跟著市場漲跌，像最近股市下跌時價值也可能縮水。買之前先確認自己的基本保障夠不夠，再考慮投資功能。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "中央社：國泰金上修台灣經濟成長率預測值至13.1% 估央行17日可能升息半碼",
+    "url": "https://www.cna.com.tw/news/afe/202612150210.aspx"
+   },
+   "tag": "利率",
+   "title": "國泰金把今年經濟成長率上修到 13.1%，估央行 17 日升息半碼",
+   "what": "國泰金與台大團隊把今年台灣經濟成長率預測從 11.6% 調高到 13.1%，主要靠 AI 帶動出口和投資。團隊認為央行 17 日有升息半碼的空間。",
+   "why": "如果央行真的升息，房貸、信貸利息可能跟著變高，存款利率也可能小升。這只是預測，結果要看 17 日央行正式決定。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "中央社：中國內需疲軟 11月社會消費品零售總額年增0.5%",
+    "url": "https://www.cna.com.tw/news/acn/202612150164.aspx"
+   },
+   "tag": "產業",
+   "title": "中國內需疲軟，11 月零售額只年增 0.5%",
+   "what": "中國 11 月社會消費品零售總額只比去年同期多 0.5%，低於市場預期。汽車銷售下滑是主要拖累之一。",
+   "why": "中國是台灣重要的出口市場，那邊的人不太花錢，部分台灣產業的訂單可能受影響。看懂大國的消費數據，有助理解股市為什麼漲跌。"
+  }
+ ],
+ "summary": "美股晶片股重挫，台股再跌 926 點",
+ "term": {
+  "explain": "贖回就是把手上的基金或 ETF 份額交還給投信，換回現金，像把存在寄物櫃的東西領回來。很多人同時贖回時，投信得賣掉股票才有錢還給大家。所以大量贖回有時會讓股市跌得更兇。",
+  "word": "贖回"
+ },
+ "tip": "市場恐慌時常有人一起贖回、一起賣，用閒錢、照計畫長期投資，比較不會被一天的大跌牽著走。",
+ "tw": {
+  "items": [
+   {
+    "chg": -926.11,
+    "name": "加權指數",
+    "note": "美股晶片股前一晚大跌，台股跟著重挫，盤中一度跌破 3 萬 6 千點。投信單日賣超創紀錄。",
+    "pct": -2.5,
+    "value": "36,102"
+   },
+   {
+    "chg": -50,
+    "name": "台積電",
+    "note": "盤中一度跌到 1,995 元，收盤守住 2,000 元整數關卡。",
+    "pct": -2.44,
+    "value": "2,000 元"
+   },
+   {
+    "chg": 0.078,
+    "name": "美元兌台幣",
+    "neutral": true,
+    "note": "台幣小幅貶值，1 美元要多換一點台幣；換美元出國或買美股會稍微貴一些。",
+    "pct": 0.24,
+    "value": "33.118"
+   }
+  ],
+  "name": "台股"
+ },
+ "updated": "12月16日 00:10 更新",
+ "us": {
+  "items": [
+   {
+    "chg": -81.59,
+    "name": "S&P 500",
+    "note": "盤中一度上漲，尾盤翻黑，收盤跌破 7,000 點。",
+    "pct": -1.15,
+    "value": "6,985"
+   },
+   {
+    "chg": -279.21,
+    "name": "那斯達克",
+    "note": "科技股為主，市場又擔心 AI 投資的錢要怎麼還。",
+    "pct": -1.18,
+    "value": "23,309"
+   },
+   {
+    "chg": -281.76,
+    "name": "費城半導體",
+    "note": "晶片股跌最兇，輝達跌到約一年半來的低點，也拖累隔天台股。",
+    "pct": -3.07,
+    "value": "8,886"
+   }
+  ],
+  "name": "美股"
+ },
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "note": "追蹤台股前 50 大公司，跟著大盤下跌約 2%；精確收盤價只找到一個來源，先寫約略值。",
+   "pct": null,
+   "unit": "元",
+   "value": "約 85"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "note": "今天的收盤價找不到兩個一致的來源，先不列數字；昨天收約 27.47 元。",
+   "pct": null,
+   "unit": "元",
+   "value": ""
+  },
+  {
+   "code": "VOO",
+   "name": "Vanguard 標普500",
+   "note": "週一收盤；追蹤 S&P 500，跟著大盤跌約 1%。",
+   "pct": -1.14,
+   "unit": "美元",
+   "value": "641.02"
+  },
+  {
+   "code": "QQQ",
+   "name": "Invesco 那斯達克100",
+   "note": "週一收盤；科技股比重高，晶片股走弱時跌得比 VOO 多一點。",
+   "pct": -1.37,
+   "unit": "美元",
+   "value": "631.80"
+  }
+ ]
+}

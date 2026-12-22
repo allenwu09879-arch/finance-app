@@ -1,0 +1,456 @@
+{
+ "date": "2026-12-04",
+ "label": "12月4日（五）收盤",
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "note": "台灣上市公司的總分，看台股整體好不好。",
+   "pct": -2.57,
+   "unit": "點",
+   "value": "40,963"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "note": "台股最大的公司，一股的價格。",
+   "pct": -2.38,
+   "unit": "元",
+   "value": "2,260"
+  },
+  {
+   "group": "股市",
+   "hist": {
+    "basis": "以指數點數計算（不含股息），截至 12/4",
+    "src": "Macrotrends",
+    "y1": 6.4,
+    "y5": 61.05,
+    "y5a": 10
+   },
+   "name": "美股 S&P 500",
+   "note": "美國 500 家大公司的總分，最常代表美股。",
+   "pct": -1.47,
+   "unit": "點",
+   "value": "7,297"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "note": "科技公司比較多的美股指數。",
+   "pct": -2.37,
+   "unit": "點",
+   "value": "24,187"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "note": "晶片公司的指數，和台積電關係很密切，這天跌最兇。",
+   "pct": -6.4,
+   "unit": "點",
+   "value": "9,362"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "neutral": true,
+   "note": "1 美元換多少台幣。數字變大＝台幣變弱，買美國東西變貴。",
+   "pct": 0.11,
+   "unit": "台幣",
+   "value": "32.98"
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "neutral": true,
+   "note": "1 日圓換多少台幣。1 萬日圓大約 2,050 台幣，日圓很便宜。",
+   "pct": null,
+   "unit": "台幣",
+   "value": "約 0.205"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "neutral": true,
+   "note": "1 美元換 160 多日圓，日本政府已警告可能出手救日圓。",
+   "pct": null,
+   "unit": "日圓",
+   "value": "約 160.6"
+  },
+  {
+   "chgText": "上漲",
+   "group": "黃金與原油",
+   "name": "黃金",
+   "note": "市場不安時大家常買黃金避險，這週連續第二週上漲。1 盎司約 31 公克。",
+   "pct": null,
+   "unit": "美元/盎司",
+   "value": "約 3,790"
+  },
+  {
+   "chgText": "持平",
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "note": "油價會影響油錢、機票和物價，這天變化不大。",
+   "pct": null,
+   "unit": "美元/桶",
+   "value": "約 83"
+  },
+  {
+   "chgText": "降約 0.06 個百分點",
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "neutral": true,
+   "note": "可以想成美國借錢的利息。越高，股票通常壓力越大。",
+   "pct": null,
+   "unit": "%",
+   "value": "約 5.0"
+  },
+  {
+   "chgText": "跌破 5 萬",
+   "dir": "dn",
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "note": "兩年來第一次跌破 5 萬美元，價格起伏非常大，新手要特別小心。",
+   "pct": null,
+   "unit": "美元",
+   "value": "約 4.8～5 萬"
+  }
+ ],
+ "quiz": [
+  {
+   "answer": 1,
+   "explain": "加權指數這天跌了 1,079 點（−2.57%），收在 40,963 點。不過整週算起來還是漲了約 4.2%。",
+   "options": [
+    "漲了約 2.6%",
+    "跌了約 2.6%",
+    "幾乎沒變"
+   ],
+   "q": "12月4日，台股加權指數是漲還是跌？"
+  },
+  {
+   "answer": 1,
+   "explain": "台積電幫輝達生產晶片，是 AI 供應鏈的一環。輝達出狀況時，市場會連帶擔心台積電。",
+   "options": [
+    "輝達是台積電的子公司",
+    "輝達的 AI 晶片很多是台積電做的，市場會擔心訂單受影響",
+    "兩家公司用同一個股票代號"
+   ],
+   "q": "為什麼輝達（Nvidia）大跌，台積電也常跟著跌？"
+  },
+  {
+   "answer": 0,
+   "explain": "那斯達克科技股比重高，所以 AI 股一跌，它跌了 2.37%，比 S&P 500 的 1.47% 多。",
+   "options": [
+    "那斯達克裡科技股比較多，這天 AI 和科技股跌最兇",
+    "那斯達克只有 30 家公司",
+    "那斯達克是用台幣計價"
+   ],
+   "q": "那斯達克這天跌得比 S&P 500 多，主要原因是？"
+  },
+  {
+   "answer": 2,
+   "explain": "換 1 美元要付的台幣變多，就是台幣變弱（貶值），不過這天變化很小。",
+   "options": [
+    "台幣變強，出國更便宜",
+    "美國股市上漲",
+    "台幣變弱，買美國的東西要多付一點台幣"
+   ],
+   "q": "美元兌台幣從 32.95 變成 32.98，代表？"
+  },
+  {
+   "answer": 0,
+   "explain": "殖利率可以想成美國借錢的利息，現在大約 5%。利息高時，股票通常壓力比較大。",
+   "options": [
+    "美國政府借錢要付的利息",
+    "美國股市的總分",
+    "黃金一盎司的價格"
+   ],
+   "q": "美國 10 年期公債殖利率，比較像下面哪一個？"
+  },
+  {
+   "answer": 1,
+   "explain": "保單上有個資，外洩後最常見的風險是詐騙集團假冒保險公司聯絡你，要多確認對方身分。",
+   "options": [
+    "保單會自動失效",
+    "冒充保險公司的詐騙電話或簡訊",
+    "保費會馬上漲價"
+   ],
+   "q": "保險公司發生電子保單外洩，保戶比較該小心什麼？"
+  },
+  {
+   "answer": 2,
+   "explain": "單日大跌在股市很常見。用不會急用的閒錢、分批慢慢投入，比較不會被一天的漲跌影響心情和判斷。",
+   "options": [
+    "馬上全部賣掉，避免再跌",
+    "借錢趁低價大量買進",
+    "先了解原因，用閒錢、照原本的計畫慢慢來"
+   ],
+   "q": "看到股市一天大跌 2～3%，新手比較好的做法是？"
+  }
+ ],
+ "sources": [
+  {
+   "name": "中央社：台股開高走低 收跌1079點",
+   "url": "https://www.cna.com.tw/news/afe/202612040151.aspx"
+  },
+  {
+   "name": "經濟日報：台股收低1,079點 台積電下挫55元",
+   "url": "https://money.udn.com/money/story/5607/9920224"
+  },
+  {
+   "name": "中央社：新台幣貶3.5分 收32.981元",
+   "url": "https://www.cna.com.tw/news/afe/202612040173.aspx"
+  },
+  {
+   "name": "Swingfolio：US Close Dec 4, 2026: S&P 500 -1.47%, Nvidia -7.81%",
+   "url": "https://swingfolio.com/daily/us/2026-12-04/afternoon"
+  },
+  {
+   "name": "Business Recorder：Wall St slides as Nvidia, OpenAI fuel fresh AI jitters",
+   "url": "https://www.brecorder.com/news/40452176/wall-st-slides-as-nvidia-openai-fuel-fresh-ai-jitters"
+  },
+  {
+   "name": "Babypips：Japan and the U.S. Send a Warning as USD/JPY Nears 160",
+   "url": "https://www.babypips.com/news/headline-japan-us-send-warning-usd-jpy-nears-160-2026-12-04"
+  },
+  {
+   "name": "CNBC：Bitcoin drops below $50,000 for the first time in 2 years",
+   "url": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html"
+  },
+  {
+   "name": "公視新聞：新光人壽電子保單遭異常存取",
+   "url": "https://news.pts.org.tw/article/838597"
+  },
+  {
+   "name": "卡優新聞網：金管會 12 天內祭出 6 張罰單",
+   "url": "https://cardu.com.tw/news/detail.php?66991="
+  },
+  {
+   "name": "中央社：彭金隆 提高保險業投資額度上限",
+   "url": "https://cna.com.tw/news/aipl/202612040196.aspx"
+  },
+  {
+   "name": "中央社：1129-1205 一週大事",
+   "url": "https://cna.com.tw/news/ahel/202612055002.aspx"
+  },
+  {
+   "name": "聯合新聞網：金融業看央行12月升息機率高",
+   "url": "https://udn.com/news/story/7239/9922111"
+  },
+  {
+   "name": "MarketPulse：US payrolls fall by 6,000 in November",
+   "url": "https://www.marketpulse.com/markets/us-payrolls-fall-by-6000-in-november-weakening-the-case-for-rapid-fed-hikes/"
+  },
+  {
+   "name": "自由財經：川普出席台積電亞利桑那州擴廠動土",
+   "url": "https://ec.ltn.com.tw/article/breakingnews/5663551"
+  },
+  {
+   "name": "工商時報：央行 12 月會升息半碼？專家點出 3 大底氣",
+   "url": "https://www.ctee.com.tw/news/20261205700579-430301"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "src": {
+    "name": "Business Recorder：Wall St slides as Nvidia, OpenAI fuel fresh AI jitters",
+    "url": "https://www.brecorder.com/news/40452176/wall-st-slides-as-nvidia-openai-fuel-fresh-ai-jitters"
+   },
+   "tag": "美股",
+   "title": "輝達財報文件延後交，股價跌了約 8%",
+   "what": "全球最大的 AI 晶片公司輝達（Nvidia）被報導這一季的正式財報文件會延後送出，跟平常做法不同，股價一天跌了約 7.8%。",
+   "why": "輝達是 AI 熱潮的代表，它一跌，其他晶片股、還有供應鏈裡的台積電等台灣公司常常也會被拖累。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "Business Recorder：Wall St slides as Nvidia, OpenAI fuel fresh AI jitters",
+    "url": "https://www.brecorder.com/news/40452176/wall-st-slides-as-nvidia-openai-fuel-fresh-ai-jitters"
+   },
+   "tag": "全球",
+   "title": "OpenAI 營收不如預期，市場懷疑 AI 賺錢的速度",
+   "what": "《華爾街日報》報導，OpenAI 這一季的營收落後公司內部目標將近 20%。",
+   "why": "大家花很多錢投資 AI，如果 AI 公司賺錢比想像慢，市場就會擔心投資回本太慢，AI 相關股票就容易被賣。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "MarketPulse：US payrolls fall by 6,000 in November",
+    "url": "https://www.marketpulse.com/markets/us-payrolls-fall-by-6000-in-november-weakening-the-case-for-rapid-fed-hikes/"
+   },
+   "tag": "美國經濟",
+   "title": "美國 11 月工作機會意外減少，下週聯準會開會",
+   "what": "美國 11 月非農就業人數少了約 6,000 個，原本預期會增加。聯準會（美國央行）12 月 8～9 日開會，市場普遍預期會升息。",
+   "why": "升息代表借錢變貴，通常對股市是壓力。下週聯準會的決定，會影響接下來美股和台股的方向。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "公視新聞：新光人壽電子保單遭異常存取",
+    "url": "https://news.pts.org.tw/article/838597"
+   },
+   "tag": "資安",
+   "title": "新光人壽電子保單被異常下載，500 多位保戶受影響",
+   "what": "新光人壽有 500 多位保戶的電子保單，在沒經過簡訊驗證碼（OTP）的情況下被下載，公司已暫停電子保單系統。金管會要求它 12 月 8 日前交出調查報告。",
+   "why": "保單裡有姓名、身分證字號等個資。如果你是新光人壽保戶，留意公司通知，並小心冒充保險公司的詐騙電話或簡訊。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "卡優新聞網：金管會 12 天內祭出 6 張罰單",
+    "url": "https://cardu.com.tw/news/detail.php?66991="
+   },
+   "tag": "監理",
+   "title": "金管會 12 天內對 5 家保險公司開出 6 張罰單",
+   "what": "從 11 月下旬起，金管會短短 12 天就對 5 家保險公司開罰，罰款合計 782 萬元，其中遠雄人壽被罰 360 萬元最多。",
+   "why": "罰單代表公司在業務或管理上有缺失。買保險前可以順便查一下那家公司最近有沒有被罰，當作參考。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "中央社：彭金隆 提高保險業投資額度上限",
+    "url": "https://cna.com.tw/news/aipl/202612040196.aspx"
+   },
+   "tag": "政策",
+   "title": "保險公司可投資公共建設的上限，從 10% 提高到 15%",
+   "what": "金管會主委彭金隆 12 月 4 日表示，保險業資金投資公共建設、社會福利事業等項目的上限，會從可用資金的 10% 提高到 15%。",
+   "why": "你繳的保費，保險公司會拿去投資。可投資的範圍變多，對保險公司的收益和長期穩定都有影響。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "自由財經：川普出席台積電亞利桑那州擴廠動土",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5663551"
+   },
+   "tag": "產業",
+   "title": "川普出席台積電亞利桑那新廠動土",
+   "what": "美國總統川普 12 月 5 日出席台積電亞利桑那廠第 5 期工程的動土典禮。這是台積電在美國總投資 2,650 億美元計畫的一部分。",
+   "why": "台積電是台股最大的公司，它在海外的投資規模，會影響市場對它未來成本和賺錢能力的看法。看到新聞裡的投資金額時，以公司正式公布的數字為準。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "工商時報：央行 12 月會升息半碼？專家點出 3 大底氣",
+    "url": "https://www.ctee.com.tw/news/20261205700579-430301"
+   },
+   "tag": "利率",
+   "title": "金融業預期台灣央行 12 月可能升息",
+   "what": "台灣央行 12 月中會開理監事會決定利率。好幾家金控的經濟學家預期這次可能升息半碼（0.125 個百分點），但央行總裁楊金龍還沒表態。",
+   "why": "升息代表存款利息可能變多，但房貸、信貸的利息也可能變高。有貸款的人可以先留意每月要繳的錢會不會增加。"
+  }
+ ],
+ "summary": "AI 股票一起被賣，台股和美股都跌了不少",
+ "term": {
+  "explain": "把很多家公司的股價合在一起算出來的一個「總分」。看指數漲跌，就能快速知道整個市場今天是好是壞，不用一家一家看。",
+  "word": "指數"
+ },
+ "tip": "一天跌 2～3% 看起來很嚇人，但在股市很常見。像這週台股雖然週五大跌，整週算起來還是上漲。新手最重要的是用「閒錢」、分批慢慢投入，不要因為一天的漲跌就急著買或賣。",
+ "tw": {
+  "items": [
+   {
+    "chg": -1079.63,
+    "name": "加權指數",
+    "note": "台股整體的分數。一天跌了一千多點，跌回 41,000 點以下，但整週算起來還是漲了約 4.2%。",
+    "pct": -2.57,
+    "value": "40,963"
+   },
+   {
+    "chg": -55,
+    "name": "台積電",
+    "note": "台股裡最大的公司，早盤一度漲到 2,335 元後一路走低，它的漲跌會大大影響整個台股。",
+    "pct": -2.38,
+    "value": "2,260 元"
+   },
+   {
+    "chg": 0.035,
+    "name": "美元兌台幣",
+    "neutral": true,
+    "note": "1 美元換 32.98 台幣，盤中還一度超過 33 元。數字變大＝台幣變弱（貶值），出國或買美股要多付一點台幣。",
+    "pct": 0.11,
+    "value": "32.98"
+   }
+  ],
+  "name": "台股"
+ },
+ "updated": "12月7日 00:05 更新",
+ "us": {
+  "items": [
+   {
+    "chg": -108.91,
+    "name": "S&P 500",
+    "note": "美國 500 家大公司的綜合分數，最常拿來代表美股。一週下來幾乎沒漲沒跌。",
+    "pct": -1.47,
+    "value": "7,297"
+   },
+   {
+    "chg": -586.24,
+    "name": "那斯達克",
+    "note": "科技股比較多的指數，所以 AI 股一跌，它跌得比較兇。",
+    "pct": -2.37,
+    "value": "24,187"
+   },
+   {
+    "chg": -639.81,
+    "name": "費城半導體",
+    "note": "專門看晶片公司的指數。前一天才大漲 3.9%，這天又跌 6.4%，跌回 1 萬點以下，下週一台股晶片股可能受影響。",
+    "pct": -6.4,
+    "value": "9,362"
+   }
+  ],
+  "name": "美股"
+ },
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "note": "跟著台股大盤一起跌，台積電占比高所以跌幅和大盤差不多。",
+   "pct": -2.82,
+   "unit": "元",
+   "value": "96.40"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "note": "高股息 ETF 科技股比較少，這天跌得比大盤少。",
+   "pct": -1.71,
+   "unit": "元",
+   "value": "29.26"
+  },
+  {
+   "code": "VOO",
+   "hist": {
+    "basis": "含股息再投入的總報酬，截至 12/4",
+    "m1": -3,
+    "src": "Yahoo Finance",
+    "y1": 8.44,
+    "y3": 66.86,
+    "y3a": 18.61,
+    "y5": 72.34,
+    "y5a": 11.5
+   },
+   "name": "Vanguard 標普500",
+   "note": "跟著 S&P 500 走，這天跌約 1.5%。",
+   "pct": -1.49,
+   "unit": "美元",
+   "value": "669.37"
+  },
+  {
+   "code": "QQQ",
+   "hist": {
+    "basis": "含股息再投入的總報酬，截至 12/4",
+    "m1": -4.6,
+    "src": "Yahoo Finance",
+    "y1": 6.87,
+    "y3": 72.28,
+    "y3a": 19.88,
+    "y5": 72.57,
+    "y5a": 11.53
+   },
+   "name": "Invesco 那斯達克100",
+   "note": "科技股多，AI 股大跌時跌得比較兇。",
+   "pct": -2.64,
+   "unit": "美元",
+   "value": "654.41"
+  }
+ ]
+}

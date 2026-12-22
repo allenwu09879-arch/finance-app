@@ -1,0 +1,432 @@
+{
+ "date": "2026-12-20",
+ "label": "12月20日（日）· 數字為 12月18日（五）收盤",
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "note": "台灣上市股票的整體分數，週末休市，沿用週五收盤；整週算反彈。",
+   "pct": 0.44,
+   "unit": "點",
+   "value": "38,437"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "note": "台股最大的公司，它漲，加權指數通常也比較撐得住。",
+   "pct": 1.67,
+   "unit": "元",
+   "value": "2,125"
+  },
+  {
+   "group": "股市",
+   "name": "美股 S&P 500",
+   "note": "代表美國 500 家大公司，週五 11 大類股全部收紅。",
+   "pct": 1.46,
+   "unit": "點",
+   "value": "7,301"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "note": "科技股比重高，這週反彈幅度比 S&P 500 大。",
+   "pct": 1.92,
+   "unit": "點",
+   "value": "24,888"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "note": "晶片股指數，週五幾乎持平，但整週漲約 11%，重回 1 萬點。",
+   "pct": 0.14,
+   "unit": "點",
+   "value": "10,194"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "neutral": true,
+   "note": "1 美元約換 33.1 元台幣，單日變化很小。",
+   "pct": -0.05,
+   "unit": "台幣",
+   "value": "33.105"
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "neutral": true,
+   "note": "1 萬日圓約換 2,050 元台幣，去日本玩還是相對划算。",
+   "pct": null,
+   "unit": "台幣",
+   "value": "約 0.205"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "neutral": true,
+   "note": "日本央行週五升息，但日圓沒有變強，1 美元還是能換約 161 日圓以上。",
+   "pct": null,
+   "unit": "日圓",
+   "value": "約 161.6"
+  },
+  {
+   "chgText": "下跌",
+   "group": "黃金與原油",
+   "name": "黃金",
+   "note": "金價週五回落，各來源跌幅不一。美國利率高時，不會生利息的黃金比較沒吸引力。",
+   "pct": null,
+   "unit": "美元/盎司",
+   "value": "約 3,680"
+  },
+  {
+   "chgText": "小跌",
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "note": "油價在 80 美元附近，國內油價目前靠中油吸收、暫時沒漲。",
+   "pct": null,
+   "unit": "美元/桶",
+   "value": "約 81"
+  },
+  {
+   "chgText": "大致持平",
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "neutral": true,
+   "note": "一直在 5% 附近，代表借錢成本高，房貸、企業貸款都比較貴。",
+   "pct": null,
+   "unit": "%",
+   "value": "約 5.0"
+  },
+  {
+   "chgText": "小跌",
+   "dir": "dn",
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "note": "比特幣週末也在交易，這是 12/20 的價格。比 12 月初約 5.9 萬美元跌了不少，波動非常大。",
+   "pct": null,
+   "unit": "美元",
+   "value": "約 46,500"
+  }
+ ],
+ "quiz": [
+  {
+   "answer": 1,
+   "explain": "台股、美股週末休市，所以沿用最近一個交易日、也就是週五 12/18 的收盤。",
+   "options": [
+    "今天週日的收盤",
+    "12月18日（週五）的收盤",
+    "12月19日（週六）的收盤"
+   ],
+   "q": "今天（週日）頁面上的台股、美股數字，是哪一天的收盤？"
+  },
+  {
+   "answer": 0,
+   "explain": "12 月初約 5.9 萬美元，現在約 4.65 萬美元，跌了不少，也顯示加密貨幣波動很大。",
+   "options": [
+    "明顯下跌",
+    "明顯上漲",
+    "幾乎一樣"
+   ],
+   "q": "比特幣現在大約 4 萬 6 千多美元，跟 12 月初相比方向是？"
+  },
+  {
+   "answer": 2,
+   "explain": "PCE 是 Fed 很重視的通膨指標，數字高低會影響市場對升息的預期。",
+   "options": [
+    "企業的獲利",
+    "失業人數",
+    "物價（通膨）"
+   ],
+   "q": "本週美股的重要觀察數據 PCE，主要是在看什麼？"
+  },
+  {
+   "answer": 1,
+   "explain": "新聞提到現貨和期貨方向相反，可能是避險也可能是不同機構看法不同，不能只看一個數字下結論。",
+   "options": [
+    "外資一定很看好台股",
+    "可能是避險或看法分歧，單看一項難判斷方向",
+    "外資一定很看壞台股"
+   ],
+   "q": "外資一邊買超股票、一邊增加台指期空單，比較合理的解讀是？"
+  },
+  {
+   "answer": 0,
+   "explain": "分割只是張數變多、每單位價格變低，總價值不會因分割而改變。",
+   "options": [
+    "基本上不變",
+    "變成 6 倍",
+    "變成六分之一"
+   ],
+   "q": "006208 預計 1 拆 6，持有人分割後的總價值會怎樣？"
+  },
+  {
+   "answer": 2,
+   "explain": "前十月約 4,711 億元，已超過去年全年；但 10 月單月連三個月下滑。",
+   "options": [
+    "10 月單月創今年新高",
+    "今年已經停止銷售",
+    "前十月累計已超過去年全年"
+   ],
+   "q": "關於銀行通路賣保單的新聞，下列哪個說法正確？"
+  },
+  {
+   "answer": 0,
+   "explain": "保單不是存款，提早解約可能拿回比繳的少，先確認自己的需求和條款最重要。",
+   "options": [
+    "先搞清楚它是保險不是存款，看懂解約條件再決定",
+    "銀行賣的一定保本，直接買",
+    "只要宣告利率高就好，不必看條款"
+   ],
+   "q": "在銀行被推薦一張「像存款」的保單，新手比較好的觀念是？"
+  }
+ ],
+ "sources": [
+  {
+   "name": "ETtoday 財經雲：快訊／台股收漲170點、成交量破兆 台積電漲35元至2125",
+   "url": "https://finance.ettoday.net/news/3291047"
+  },
+  {
+   "name": "華視新聞（中央社）：股匯雙揚 新台幣小升1.5分仍難逃週線連3黑",
+   "url": "https://news.cts.com.tw/cna/money/202612/202612183113516.html"
+  },
+  {
+   "name": "新頭殼：美股連3紅！那指單週狂漲5.5% 台指期夜盤大漲842點",
+   "url": "https://newtalk.tw/news/view/2026-12-19/1077791"
+  },
+  {
+   "name": "FX168：道瓊、標普500、那斯達克 12月18日收盤",
+   "url": "https://www.fx168news.com/express/fastnews/1489114"
+  },
+  {
+   "name": "Yahoo Finance：Stock market today, Friday December 18",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-18-dow-sp-500-nasdaq-micron-141321197.html"
+  },
+  {
+   "name": "鉅亨網：費城半導體指數",
+   "url": "https://invest.cnyes.com/INDEX/GI/SOX"
+  },
+  {
+   "name": "HiStock：費城半導體指數走勢",
+   "url": "https://histock.tw/index/SOX"
+  },
+  {
+   "name": "Closing Tape: Friday, December 18, 2026",
+   "url": "https://www.marketalleys.com/post/marketalleys-closing-tape-2026-12-18"
+  },
+  {
+   "name": "Closing Look：Friday, December 18, 2026",
+   "url": "https://closinglook.substack.com/p/friday-december-18-2026"
+  },
+  {
+   "name": "Market notes, 18 Dec 2026: forex, gold, indices and crypto",
+   "url": "https://fxnx.com/en/analysis/archive/2026-12-18"
+  },
+  {
+   "name": "The Precious Metals Week in Review",
+   "url": "https://blog.pmi.ky/2026/12/18/the-precious-metals-week-in-review-december-18th-2026/"
+  },
+  {
+   "name": "Goodinfo：0050 元大台灣50",
+   "url": "https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=0050&REINIT=46374.6901736111"
+  },
+  {
+   "name": "Yahoo 股市：國泰永續高股息(00878.TW)",
+   "url": "https://tw.stock.yahoo.com/quote/00878.TW"
+  },
+  {
+   "name": "Stock Analysis：VOO",
+   "url": "https://stockanalysis.com/etf/voo/"
+  },
+  {
+   "name": "Market Chameleon：QQQ",
+   "url": "https://marketchameleon.com/Overview/QQQ/Summary/"
+  },
+  {
+   "name": "The Company Chronicle：Bitcoin slips to $46,522, Ether $1,556: crypto prices today, December 20, 2026",
+   "url": "https://thecompanychronicle.com/story/crypto-prices-today-december-20-2026"
+  },
+  {
+   "name": "FinanceFeeds：Bitcoin Price $46,600: Needs $47,601 for a Green Week",
+   "url": "https://financefeeds.com/bitcoin-price-46600-sunday-needs-47601-for-green-week-etf-outflows-end-bull-51000-bear-42500/"
+  },
+  {
+   "name": "YCharts：Bitcoin Price (Daily)",
+   "url": "https://ycharts.com/indicators/bitcoin_price"
+  },
+  {
+   "name": "優分析：美股一週回顧／費半週漲11%",
+   "url": "https://uanalyze.com.tw/articles/8093264346"
+  },
+  {
+   "name": "經濟日報：AI 投資疑慮緩解！美股連三漲 期待耶誕行情 本周盯 PCE 物價指數",
+   "url": "https://money.udn.com/money/story/123398/9950778"
+  },
+  {
+   "name": "Yahoo 股市：台指期夜盤又飆842點！外資買超207億卻連4日增空單 與投信上演10萬口多空對決",
+   "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E5%8F%88%E9%A3%86842%E9%BB%9E-%E5%A4%96%E8%B3%87%E8%B2%B7%E8%B6%85207%E5%84%84%E5%8D%BB%E9%80%A34%E6%97%A5%E5%A2%9E%E7%A9%BA%E5%96%AE-%E8%88%87%E6%8A%95%E4%BF%A1%E4%B8%8A%E6%BC%9410%E8%90%AC%E5%8F%A3%E5%A4%9A%E7%A9%BA%E5%B0%8D%E6%B1%BA-011756756.html"
+  },
+  {
+   "name": "鏡週刊：76萬股東看過來！006208分割案正式通過 拆分比例這天公布",
+   "url": "https://mirrormedia.mg/external/mnews_20261220nm002"
+  },
+  {
+   "name": "經濟日報：壽險業銀行通路 銷售告捷",
+   "url": "https://money.udn.com/money/story/122377/9950625"
+  },
+  {
+   "name": "世界日報：立院通過先動支 台春節前可望普發現金1萬",
+   "url": "https://www.worldjournal.com/wj/story/121218/9950064"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "src": {
+    "name": "經濟日報：AI 投資疑慮緩解！美股連三漲 期待耶誕行情 本周盯 PCE 物價指數",
+    "url": "https://money.udn.com/money/story/123398/9950778"
+   },
+   "tag": "美股",
+   "title": "聖誕週美股交易日變少，本週焦點是 PCE 通膨數據",
+   "what": "美股上週連三天上漲後，市場期待耶誕行情；本週美國將公布聯準會（Fed）最重視的通膨指標 PCE 物價指數。",
+   "why": "通膨數字如果比預期高，市場可能擔心 Fed 還要升息，股市容易波動。聖誕週交易日少、成交量小，價格有時會動得比較誇張。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "Yahoo 股市：台指期夜盤又飆842點！外資買超207億卻連4日增空單 與投信上演10萬口多空對決",
+    "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E6%8C%87%E6%9C%9F%E5%A4%9C%E7%9B%A4%E5%8F%88%E9%A3%86842%E9%BB%9E-%E5%A4%96%E8%B3%87%E8%B2%B7%E8%B6%85207%E5%84%84%E5%8D%BB%E9%80%A34%E6%97%A5%E5%A2%9E%E7%A9%BA%E5%96%AE-%E8%88%87%E6%8A%95%E4%BF%A1%E4%B8%8A%E6%BC%9410%E8%90%AC%E5%8F%A3%E5%A4%9A%E7%A9%BA%E5%B0%8D%E6%B1%BA-011756756.html"
+   },
+   "tag": "台股",
+   "title": "外資現貨買超 207 億，期貨空單卻連 4 天增加",
+   "what": "外資 12/18 在股票市場買超約 207 億元，但台指期淨空單連續 4 天增加、超過 10 萬口；投信的淨多單也破 10 萬口，雙方方向相反。",
+   "why": "同一群法人「買股票、又在期貨押跌」，可能是避險，也可能是看法不同，單看一個數字很難判斷方向。新手看籌碼新聞時，別只看標題就下結論。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "鏡週刊：76萬股東看過來！006208分割案正式通過 拆分比例這天公布",
+    "url": "https://mirrormedia.mg/external/mnews_20261220nm002"
+   },
+   "tag": "ETF",
+   "title": "富邦台50（006208）分割案通過，預計 1 拆 6",
+   "what": "近 76 萬人持有的 006208 召開受益人會議，通過分割案，預計採 1 拆 6，確切比例和時程之後公布。",
+   "why": "分割後每張價格變低、比較好入手，但你手上的總價值不會因此變多或變少。持有人不用另外申請，系統會自動換算。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "經濟日報：壽險業銀行通路 銷售告捷",
+    "url": "https://money.udn.com/money/story/122377/9950625"
+   },
+   "tag": "銷售通路",
+   "title": "銀行賣保單前十月破 4,700 億，但 10 月連三個月下滑",
+   "what": "壽險業銀行通路前十月新契約保費約 4,711 億元，已超過去年全年、創 2022 年以來新高，業者盼全年挑戰 5,000 億。不過 10 月單月降到約 377 億元，連續三個月下滑。",
+   "why": "在銀行櫃台常會被推薦保單，它是保險、不是存款，解約可能拿回比繳的少。投保前先想清楚自己要的是保障還是儲蓄，看懂條款再簽。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "世界日報：立院通過先動支 台春節前可望普發現金1萬",
+    "url": "https://www.worldjournal.com/wj/story/121218/9950064"
+   },
+   "tag": "補助",
+   "title": "立院通過先動支 2,357 億，普發現金 1 萬元可望春節前發",
+   "what": "立法院通過先動支 2,357 億元預算，用來普發每人現金 1 萬元，行政院表示會加速準備，目標在農曆春節前發放。",
+   "why": "實際登記方式、資格和入帳日期還沒正式公布，要以政府公告為準，小心假簡訊、假連結詐騙。"
+  }
+ ],
+ "summary": "週末休市，本週看美國通膨數據和聖誕行情",
+ "term": {
+  "explain": "就像把一張 1,000 元鈔票換成 10 張 100 元：張數變多、每張變便宜，但總金額一樣。ETF 分割後每單位價格變低，讓小資族比較好買，但你持有的總價值不會改變。",
+  "word": "ETF 分割（拆股）"
+ },
+ "tip": "聖誕週交易日少、消息又多，價格可能忽上忽下；分割、行情預測都不會讓資產憑空變多，用閒錢、長期分散，比追短線更踏實。",
+ "tw": {
+  "items": [
+   {
+    "chg": 170.15,
+    "name": "加權指數",
+    "note": "週末休市，這是週五（12/18）收盤。週五小漲 170 點，整週合計漲約 1,600 點。",
+    "pct": 0.44,
+    "value": "38,437"
+   },
+   {
+    "chg": 35,
+    "name": "台積電",
+    "note": "週末休市，數字為週五收盤，連漲三天。",
+    "pct": 1.67,
+    "value": "2,125 元"
+   },
+   {
+    "chg": -0.015,
+    "name": "美元兌台幣",
+    "neutral": true,
+    "note": "週末不交易，這是週五收盤。台幣週五小升，但整週仍連 3 週走弱，出國換美元稍微貴一點。",
+    "pct": -0.05,
+    "value": "33.105"
+   }
+  ],
+  "name": "台股"
+ },
+ "updated": "12月21日 00:10 更新",
+ "us": {
+  "items": [
+   {
+    "chg": 104.73,
+    "name": "S&P 500",
+    "note": "週末休市，數字為週五收盤；一週合計漲約 3.3%。這週聖誕節只交易 3 天半。",
+    "pct": 1.46,
+    "value": "7,301"
+   },
+   {
+    "chg": 468,
+    "name": "那斯達克",
+    "note": "週末休市，數字為週五收盤；科技股為主，一週大漲約 5.5%。",
+    "pct": 1.92,
+    "value": "24,888"
+   },
+   {
+    "chg": null,
+    "name": "費城半導體",
+    "note": "週末休市，數字為週五收盤；週五幾乎持平，但整週大漲約 11%。",
+    "pct": 0.14,
+    "value": "10,194"
+   }
+  ],
+  "name": "美股"
+ },
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "note": "追蹤台灣前 50 大公司，週五幾乎平盤（週末休市，沿用週五收盤）。",
+   "pct": 0.06,
+   "unit": "元",
+   "value": "90.00"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "note": "挑高股息股票的 ETF，週五小跌；這類 ETF 漲跌通常比大盤溫和。",
+   "pct": -0.25,
+   "unit": "元",
+   "value": "27.66"
+  },
+  {
+   "code": "VOO",
+   "name": "Vanguard 標普500",
+   "note": "追蹤 S&P 500，週五跟著大盤漲約 1.5%。",
+   "pct": 1.48,
+   "unit": "美元",
+   "value": "670.70"
+  },
+  {
+   "code": "QQQ",
+   "name": "Invesco 那斯達克100",
+   "note": "科技股比重高，週五漲約 1.6%，這週反彈力道強。",
+   "pct": 1.57,
+   "unit": "美元",
+   "value": "677.90"
+  }
+ ]
+}

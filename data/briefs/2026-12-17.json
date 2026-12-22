@@ -1,0 +1,466 @@
+{
+ "date": "2026-12-17",
+ "label": "12月17日（四）台股收盤 · 美股為 12月16日（三）收盤",
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "note": "代表台灣整體股市的分數，今天大漲、站回 3 萬 8。",
+   "pct": 3.8,
+   "unit": "點",
+   "value": "38,267"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "note": "台股裡最大的公司，它一動，大盤就跟著大動。",
+   "pct": 3.47,
+   "unit": "元",
+   "value": "2,090"
+  },
+  {
+   "group": "股市",
+   "name": "美股 S&P 500",
+   "note": "美國 500 家大公司的綜合表現，今天反彈。",
+   "pct": 1.17,
+   "unit": "點",
+   "value": "6,974"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "note": "以科技股為主的美國指數，今天漲得比大盤多。",
+   "pct": 1.48,
+   "unit": "點",
+   "value": "23,449"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "note": "美國晶片股的成績單，今天大漲近 6%，也帶動台股。",
+   "pct": 5.99,
+   "unit": "點",
+   "value": "9,370"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "neutral": true,
+   "note": "1 美元換 33.12 台幣，台幣小貶到 3 週多新低。",
+   "pct": 0.07,
+   "unit": "台幣",
+   "value": "33.12"
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "neutral": true,
+   "note": "用兩個匯率換算，1 萬日圓大約 2,040 台幣，日圓仍偏弱。",
+   "pct": null,
+   "unit": "台幣",
+   "value": "約 0.204"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "neutral": true,
+   "note": "日本央行 18 日開會，市場預期會升息，但日圓還是在弱勢區附近。",
+   "pct": null,
+   "unit": "日圓",
+   "value": "約 162"
+  },
+  {
+   "chgText": "大跌",
+   "group": "黃金與原油",
+   "name": "黃金",
+   "note": "美元走強、市場擔心美國再升息，金價跌到約兩週低點。",
+   "pct": null,
+   "unit": "美元/盎司",
+   "value": "約 3,650"
+  },
+  {
+   "chgText": "漲約 3%",
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "note": "中東油輪遇襲、美國庫存意外減少，油價反彈。",
+   "pct": null,
+   "unit": "美元/桶",
+   "value": "約 78"
+  },
+  {
+   "chgText": "升約 0.06 個百分點",
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "neutral": true,
+   "note": "可以想成美國長期借錢的利息水準，仍在偏高位置。",
+   "pct": null,
+   "unit": "%",
+   "value": "約 4.9"
+  },
+  {
+   "chgText": "偏弱",
+   "dir": "dn",
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "note": "盤中一度跌到約 4.25 萬美元，在三年低點附近震盪。",
+   "pct": null,
+   "unit": "美元",
+   "value": "約 4.4 萬"
+  }
+ ],
+ "quiz": [
+  {
+   "answer": 1,
+   "explain": "今天加權指數上漲 1400.71 點、漲約 3.8%，收 38,267 點。",
+   "options": [
+    "大跌超過一千點",
+    "大漲約 1400 點，站回 3 萬 8",
+    "幾乎沒有變動"
+   ],
+   "q": "12月17日台股加權指數的表現比較接近哪一種？"
+  },
+  {
+   "answer": 0,
+   "explain": "殖利率可以想成長期借錢的利息水準，升高代表借錢成本偏高。",
+   "options": [
+    "長期借錢的利息水準偏高",
+    "借錢變得完全免費",
+    "和利息一點關係都沒有"
+   ],
+   "q": "美國 10 年期公債殖利率升到約 4.9%，通常代表什麼？"
+  },
+  {
+   "answer": 2,
+   "explain": "新聞指出川普願擴大對陸出口晶片，費半因此大漲約 6%。",
+   "options": [
+    "美國宣布全面禁止晶片出口",
+    "輝達宣布下市",
+    "川普表態願意擴大對中國大陸出口晶片"
+   ],
+   "q": "12月16日美國晶片股大漲，新聞提到的利多之一是什麼？"
+  },
+  {
+   "answer": 1,
+   "explain": "台股漲 1400 點，但新台幣反而貶到 33.12 元、3 週多新低。",
+   "options": [
+    "台股和台幣一起大漲",
+    "台股大漲，新台幣卻走貶",
+    "台股大跌，台幣大升"
+   ],
+   "q": "新聞說 17 日「股匯不同調」，意思是？"
+  },
+  {
+   "answer": 0,
+   "explain": "保險局表示攻擊 IP 幾乎都來自境外，而且不只一個。",
+   "options": [
+    "境外的網路 IP",
+    "保戶自己洩漏",
+    "公司員工把資料賣掉"
+   ],
+   "q": "保險局說台壽、新壽個資外洩的攻擊來源主要是？"
+  },
+  {
+   "answer": 2,
+   "explain": "央行升息後，浮動利率的貸款利息通常會慢慢跟著調高。",
+   "options": [
+    "房貸會被銀行取消",
+    "完全沒有任何影響",
+    "之後房貸利息可能變多一點"
+   ],
+   "q": "今天學的「升息半碼」，對有浮動利率房貸的人最可能的影響是？"
+  },
+  {
+   "answer": 1,
+   "explain": "利率變化會影響借錢和存錢，先確認自己的負擔和預備金最實在。",
+   "options": [
+    "趁機多借錢來投資",
+    "檢查自己的貸款利息和緊急預備金",
+    "把存款全部領出來放家裡"
+   ],
+   "q": "央行開始升息時，新手比較合適的做法是？"
+  }
+ ],
+ "sources": [
+  {
+   "name": "華視新聞（中央社）：台股漲1400點收38267點 台積電收2090元",
+   "url": "https://news.cts.com.tw/cna/money/202612/202612173112930.html"
+  },
+  {
+   "name": "NOWnews：台股終場暴漲1400點！強勢站回38K 台積電收2090元",
+   "url": "https://www.nownews.com/news/6901562"
+  },
+  {
+   "name": "中央社：新台幣貶2.2分 收33.12元",
+   "url": "https://www.cna.com.tw/news/afe/202612170206.aspx"
+  },
+  {
+   "name": "MoneyDJ：12/17新台幣兌美元匯率以33.120元作收，貶值2.2分",
+   "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=a066c7ee-0672-4a85-92dc-d9560d02d4b9"
+  },
+  {
+   "name": "Yahoo Finance：How major US stock indexes fared Wednesday 12/16/2026",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212030028.html"
+  },
+  {
+   "name": "Chron：How major US stock indexes fared Wednesday 12/16/2026",
+   "url": "https://www.chron.com/business/article/how-major-us-stock-indexes-fared-wednesday-22584712.php"
+  },
+  {
+   "name": "聯合新聞網：美股收盤／川普願擴大對陸出口晶片 費半飆6% 美光大漲7.9%",
+   "url": "https://udn.com/news/story/6811/9945086"
+  },
+  {
+   "name": "中時新聞網：科技股領軍！費半大漲近6％、台積電ADR漲逾5％",
+   "url": "https://www.chinatimes.com/realtimenews/20261217000986-260410"
+  },
+  {
+   "name": "Investrade：Market Review: December 16, 2026",
+   "url": "https://investrade.com/market-review-december-16-2026/"
+  },
+  {
+   "name": "Trading Economics：Gold",
+   "url": "https://tradingeconomics.com/commodity/gold"
+  },
+  {
+   "name": "CNBC：Treasury yields rise as stocks recover and oil climbs",
+   "url": "https://www.cnbc.com/2026/12/17/treasury-yields-bonds-fed.html"
+  },
+  {
+   "name": "Archyde：10-Year Treasury Yield Rises to 4.899%",
+   "url": "https://www.archyde.com/10-year-treasury-yield-rises-to-4-899-on-flat-retail-sales-fed-rate-outlook/"
+  },
+  {
+   "name": "Babypips：Financial & Forex Market Recap: Dec. 16, 2026",
+   "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-16"
+  },
+  {
+   "name": "Investing.com：期貨上揚、AI股反彈，比特幣下跌——市場焦點一覽",
+   "url": "https://hk.investing.com/news/economy-news/article-1807495"
+  },
+  {
+   "name": "聯合新聞網：資金外流抵銷升息預期 國銀看日圓偏弱震盪、靜待日銀決議",
+   "url": "https://udn.com/news/story/7239/9943288"
+  },
+  {
+   "name": "Forex Forest：日本央行今日利率決策：美元兌日圓接近162.09",
+   "url": "https://forexforest.com/blog/forex-news/bank-of-japan-rate-decision-today-usd-jpy-near-162-09"
+  },
+  {
+   "name": "LIFE生活網：0050 元大台灣50 股價 12/17",
+   "url": "https://life.tw/etf/0050"
+  },
+  {
+   "name": "Yahoo股市：元大台灣50(0050.TW)",
+   "url": "https://tw.stock.yahoo.com/quote/0050.TW"
+  },
+  {
+   "name": "StockAnalysis：VOO Historical Stock Price Data",
+   "url": "https://stockanalysis.com/etf/voo/history/"
+  },
+  {
+   "name": "MarketChameleon：QQQ Stock Quote",
+   "url": "https://marketchameleon.com/Overview/QQQ/Summary/"
+  },
+  {
+   "name": "Macrotrends：Invesco QQQ Stock Price History",
+   "url": "https://www.macrotrends.net/stocks/charts/QQQ/invesco-qqq/stock-price-history"
+  },
+  {
+   "name": "聯合新聞網：股匯不同調 台股漲1400點新台幣收33.12元逾3週新低",
+   "url": "https://udn.com/news/story/7239/9946844"
+  },
+  {
+   "name": "壹蘋新聞網：台壽與新壽個資外洩原因出爐 保險局：民眾最高可獲2萬元賠償",
+   "url": "https://news.nextapple.com/finance/20261217/D12A5AE6F9606F218E6D718AEC60C7E9"
+  },
+  {
+   "name": "中央社：台壽新壽資安事件 金管會：來自境外IP攻擊",
+   "url": "https://www.cna.com.tw/news/afe/202612170337.aspx"
+  },
+  {
+   "name": "經濟日報：國內4起違法銷售境外保單遭偵辦 金管會呼籲民眾勿購買",
+   "url": "https://money.udn.com/money/story/5613/9946917"
+  },
+  {
+   "name": "中央社：央行升息半碼終結利率連10凍 房市管制再鬆綁",
+   "url": "https://www.cna.com.tw/news/afe/202612170233.aspx"
+  },
+  {
+   "name": "自由財經：好消息！經部允諾明年95汽油天花板價就是33.9元",
+   "url": "https://ec.ltn.com.tw/article/breakingnews/5674936"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "src": {
+    "name": "華視新聞（中央社）：台股漲1400點收38267點 台積電收2090元",
+    "url": "https://news.cts.com.tw/cna/money/202612/202612173112930.html"
+   },
+   "tag": "台股",
+   "title": "台股大漲 1400 點，站回 3 萬 8 千點",
+   "what": "17 日加權指數上漲 1400.71 點、漲幅 3.8%，收 38,267 點；台積電漲 70 元收 2,090 元。",
+   "why": "前兩天才大跌近千點，今天又大漲上千點，說明短期波動很大，單日漲跌不代表長期方向。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "聯合新聞網：美股收盤／川普願擴大對陸出口晶片 費半飆6% 美光大漲7.9%",
+    "url": "https://udn.com/news/story/6811/9945086"
+   },
+   "tag": "美股",
+   "title": "川普願擴大對陸出口晶片，費半大漲約 6%、美光漲 7.9%",
+   "what": "美國總統川普表態願意擴大對中國大陸出口晶片，16 日美國晶片股全面大漲，費城半導體指數漲約 6%，美光大漲 7.9%。",
+   "why": "台股裡半導體比重很高，美國晶片股的動向常常會影響隔天的台股和 0050 這類 ETF。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "聯合新聞網：股匯不同調 台股漲1400點新台幣收33.12元逾3週新低",
+    "url": "https://udn.com/news/story/7239/9946844"
+   },
+   "tag": "匯率",
+   "title": "股匯不同調：台股大漲，新台幣卻貶到 3 週多新低",
+   "what": "17 日台股大漲 1400 點，但新台幣兌美元反而貶值，收 33.12 元，是 3 週多來最弱。",
+   "why": "股市漲不一定代表台幣會變強；要換外幣或買美股的人，匯率也是成本的一部分。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "壹蘋新聞網：台壽與新壽個資外洩原因出爐 保險局：民眾最高可獲2萬元賠償",
+    "url": "https://news.nextapple.com/finance/20261217/D12A5AE6F9606F218E6D718AEC60C7E9"
+   },
+   "tag": "資安",
+   "title": "台壽、新壽個資外洩，保險局：確定是境外駭客",
+   "what": "保險局說明，台壽和新壽遭駭的攻擊來源大多是境外 IP；台壽約 54.5 萬筆個資外洩，新壽則是電子保單下載有漏洞。",
+   "why": "個資外洩後要特別小心冒名電話、簡訊；依個資法，難證明實際損害的受害者每人每事件可求償 500 元到 2 萬元。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "經濟日報：國內4起違法銷售境外保單遭偵辦 金管會呼籲民眾勿購買",
+    "url": "https://money.udn.com/money/story/5613/9946917"
+   },
+   "tag": "監理",
+   "title": "4 起違法銷售境外保單遭偵辦，金管會呼籲別買",
+   "what": "金管會表示，國內有 4 起違法銷售境外保單的案件正被偵辦，並呼籲民眾不要購買。",
+   "why": "在台灣私下賣的境外保單不是合法管道，出事時很難求助；買保險要認明合法的保險公司和業務員。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "中央社：央行升息半碼終結利率連10凍 房市管制再鬆綁",
+    "url": "https://www.cna.com.tw/news/afe/202612170233.aspx"
+   },
+   "tag": "利率",
+   "title": "央行升息半碼，結束利率連 10 季凍結，房貸管制同步放寬",
+   "what": "央行 17 日決議把政策利率調升半碼（0.125 個百分點），重貼現率變 2.125%，18 日起生效；同時放寬多項房貸限制，例如取消第二戶房貸成數上限。",
+   "why": "升息後，房貸、信貸等浮動利率的借款利息可能慢慢變高，存款利率也可能跟著小升。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "自由財經：好消息！經部允諾明年95汽油天花板價就是33.9元",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5674936"
+   },
+   "tag": "物價",
+   "title": "經濟部：無重大意外，明年 95 汽油最高 33.9 元",
+   "what": "經濟部表示，若沒有國際重大意外，明年 95 無鉛汽油價格以今年最高的每公升 33.9 元為上限。",
+   "why": "油價會影響通勤和物價，政府設上限可以讓家庭開銷比較好預估，但前提是國際情勢沒有大變化。"
+  }
+ ],
+ "summary": "晶片股大反彈，台股狂漲 1400 點；央行升息半碼",
+ "term": {
+  "explain": "「一碼」是 0.25 個百分點，「半碼」就是 0.125 個百分點。可以想成借錢的「租金」稍微調漲一點點，借錢的人利息變多、存錢的人利息也可能多一點。央行用升息來給太熱的物價降溫。",
+  "word": "升息半碼"
+ },
+ "tip": "一天跌近千點、隔天又漲上千點很常見，與其追著單日漲跌跑，不如固定用閒錢、分散投資，照自己的計畫走。",
+ "tw": {
+  "items": [
+   {
+    "chg": 1400.71,
+    "name": "加權指數",
+    "note": "跟著美國晶片股反彈，台股大漲約 3.8%，重新站回 3 萬 8 千點。前幾天大跌、這兩天大漲，波動非常大。",
+    "pct": 3.8,
+    "value": "38,267"
+   },
+   {
+    "chg": 70,
+    "name": "台積電",
+    "note": "美國掛牌的台積電 ADR 前一晚大漲約 5%，台積電今天也跟著漲 70 元。",
+    "pct": 3.47,
+    "value": "2,090 元"
+   },
+   {
+    "chg": 0.022,
+    "name": "美元兌台幣",
+    "neutral": true,
+    "note": "數字變大＝台幣小貶，來到 3 週多來最弱。股市大漲但台幣沒跟著變強，換美元要多付一點點台幣。",
+    "pct": 0.07,
+    "value": "33.12"
+   }
+  ],
+  "name": "台股"
+ },
+ "updated": "12月18日 00:05 更新",
+ "us": {
+  "items": [
+   {
+    "chg": 80.62,
+    "name": "S&P 500",
+    "note": "前一天被物價數據嚇跌後，今天大型股反彈，科技類股領漲。",
+    "pct": 1.17,
+    "value": "6,974"
+   },
+   {
+    "chg": 342.07,
+    "name": "那斯達克",
+    "note": "科技股多的指數，漲得比 S&P 500 多。",
+    "pct": 1.48,
+    "value": "23,449"
+   },
+   {
+    "chg": 529.74,
+    "name": "費城半導體",
+    "note": "晶片股集體大漲近 6%，美光漲約 7.9%，是今天最大的亮點。",
+    "pct": 5.99,
+    "value": "9,370"
+   }
+  ],
+  "name": "美股"
+ },
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "note": "追蹤台灣前 50 大公司，台積電占比高，今天跟著大盤大漲。",
+   "pct": 3.99,
+   "unit": "元",
+   "value": "89.95"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "note": "今天查不到兩個來源一致的收盤價，先留空；它是以高股息股票為主的 ETF。",
+   "pct": null,
+   "unit": "元",
+   "value": ""
+  },
+  {
+   "code": "VOO",
+   "name": "Vanguard 標普500",
+   "note": "追蹤 S&P 500，12月16日跟著美股大盤反彈。",
+   "pct": 1.08,
+   "unit": "美元",
+   "value": "639.83"
+  },
+  {
+   "code": "QQQ",
+   "name": "Invesco 那斯達克100",
+   "note": "科技股比重高，晶片股大漲讓它漲得比 VOO 多。",
+   "pct": 1.98,
+   "unit": "美元",
+   "value": "638.94"
+  }
+ ]
+}

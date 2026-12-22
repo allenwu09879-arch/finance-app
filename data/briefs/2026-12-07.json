@@ -1,0 +1,446 @@
+{
+ "date": "2026-12-07",
+ "label": "12月7日（一）收盤 · 美股為 12月4日（五）收盤",
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "note": "代表台灣上市股票整體表現；今天是史上第 4 大跌點。",
+   "pct": -5.07,
+   "unit": "點",
+   "value": "38,886"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "note": "台股最大權值股，今天創史上第 3 大跌點。",
+   "pct": -5.31,
+   "unit": "元",
+   "value": "2,140"
+  },
+  {
+   "group": "股市",
+   "name": "美股 S&P 500",
+   "note": "美國 500 家大公司的綜合表現（12/4 收盤）。",
+   "pct": -1.47,
+   "unit": "點",
+   "value": "7,297"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "note": "科技股為主的指數，AI 股賣壓讓它跌得比較多（12/4 收盤）。",
+   "pct": -2.37,
+   "unit": "點",
+   "value": "24,187"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "note": "全球晶片股的溫度計，12/4 大跌，台股半導體跟著受傷。",
+   "pct": -6.4,
+   "unit": "點",
+   "value": "9,362"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "neutral": true,
+   "note": "台幣小升 2.6 分，股市大跌但匯率沒有大動。",
+   "pct": -0.08,
+   "unit": "台幣",
+   "value": "32.955"
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "neutral": true,
+   "note": "1 萬日圓約可換 2,050 台幣，日圓仍然偏便宜。",
+   "pct": null,
+   "unit": "台幣",
+   "value": "約 0.205"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "neutral": true,
+   "note": "1 美元換約 161 日圓，日圓很弱，市場在猜日本會不會出手干預。",
+   "pct": null,
+   "unit": "日圓",
+   "value": "約 160.8"
+  },
+  {
+   "chgText": "小漲",
+   "group": "黃金與原油",
+   "name": "黃金",
+   "note": "股市不安時，有些人會把錢移到黃金避險。",
+   "pct": null,
+   "unit": "美元/盎司",
+   "value": "約 3,800"
+  },
+  {
+   "chgText": "持平",
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "note": "油價大致沒變，國內汽柴油這週也不調整。",
+   "pct": null,
+   "unit": "美元/桶",
+   "value": "約 83"
+  },
+  {
+   "chgText": "維持在 5% 附近",
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "neutral": true,
+   "note": "利率高，借錢成本就高；市場預期聯準會這週升息。",
+   "pct": null,
+   "unit": "%",
+   "value": "約 5.0"
+  },
+  {
+   "chgText": "小幅反彈",
+   "dir": "up",
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "note": "週末一度跌破 4.1 萬美元後反彈，但比起一週前還是大跌，波動非常大。",
+   "pct": null,
+   "unit": "美元",
+   "value": "約 4.7 萬"
+  }
+ ],
+ "quiz": [
+  {
+   "answer": 1,
+   "explain": "加權指數跌 2,077 點、跌幅 5.07%，收 38,886 點。",
+   "options": [
+    "大漲超過 5%",
+    "大跌約 5%，是史上第 4 大跌點",
+    "幾乎沒動"
+   ],
+   "q": "12 月 7 日台股的表現是？"
+  },
+  {
+   "answer": 0,
+   "explain": "數字變小代表台幣小升，而且只動了 2.6 分，變化很小。",
+   "options": [
+    "台幣稍微變強，1 美元換到的台幣少一點",
+    "台幣大幅貶值",
+    "美元變得更值錢很多"
+   ],
+   "q": "台股大跌這天，美元兌台幣從約 32.98 變成 32.955，代表什麼？"
+  },
+  {
+   "answer": 2,
+   "explain": "綠委版本 1 兆、藍委版本 2 兆，程序上還有爭議，所以先開公聽會。",
+   "options": [
+    "已三讀通過擴大到 2 兆元",
+    "國安基金被取消",
+    "朝野沒共識，決定下週先開公聽會"
+   ],
+   "q": "12 月 7 日立法院審查國安基金擴編，結果是？"
+  },
+  {
+   "answer": 1,
+   "explain": "市場普遍預期這次升息，但之後還會不會再升，看法分歧。",
+   "options": [
+    "大幅降息",
+    "升息",
+    "宣布停止開會"
+   ],
+   "q": "市場預期美國聯準會這週開會會做什麼？"
+  },
+  {
+   "answer": 2,
+   "explain": "這個案子就是用「免手續費、每月配息」的話術騙走客戶的錢。",
+   "options": [
+    "保費交給熟悉的業務員個人比較方便",
+    "有熟人介紹就不用看合約",
+    "保費要繳進保險公司帳戶，聽到保證配息、免手續費要先查證"
+   ],
+   "q": "從前業務員用假保單吸金的案子，保戶最該注意什麼？"
+  },
+  {
+   "answer": 0,
+   "explain": "國安基金像股市滅火器，可以幫忙穩住市場，但不能保證不跌。",
+   "options": [
+    "政府在市場恐慌大跌時，可以進場穩定市場的資金",
+    "專門借錢給勞工的紓困貸款",
+    "健保用來付住院費的基金"
+   ],
+   "q": "今天學的「國安基金」比較像什麼？"
+  },
+  {
+   "answer": 1,
+   "explain": "像今天大跌時，如果剛好急用錢又沒有預備金，就可能只能低價賣掉。",
+   "options": [
+    "因為緊急預備金的報酬率最高",
+    "因為急需用錢時，才不會被迫在股市大跌時賣出",
+    "因為投資一定會虧錢"
+   ],
+   "q": "為什麼常建議新手先存好緊急預備金，再開始投資？"
+  }
+ ],
+ "sources": [
+  {
+   "name": "中央社：台股跌2077.18點",
+   "url": "https://www.cna.com.tw/news/afe/202612070113.aspx"
+  },
+  {
+   "name": "經濟日報：台積電跌120元 台股重挫2077點寫史上收盤第4大跌點",
+   "url": "https://money.udn.com/money/story/5607/9924940"
+  },
+  {
+   "name": "ETtoday：國安基金銀彈卡關！台股收跌2077點史上第4慘 台積電收最低",
+   "url": "https://finance.ettoday.net/news/3284708"
+  },
+  {
+   "name": "中央社：新台幣升2.6分 收32.955元",
+   "url": "https://www.cna.com.tw/news/afe/202612070172.aspx"
+  },
+  {
+   "name": "聯合報：新台幣升2.6分 收32.955元",
+   "url": "https://udn.com/news/story/7239/9925272"
+  },
+  {
+   "name": "Portfolio Terminal：Stock Market Close December 4, 2026",
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-4-2026"
+  },
+  {
+   "name": "CEO Economy：S&P 500 drops 1.47% as Nasdaq falls 2.37% and chip stocks tumble",
+   "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-04"
+  },
+  {
+   "name": "Yahoo Finance：VOO Historical Prices",
+   "url": "https://finance.yahoo.com/quote/VOO/history/"
+  },
+  {
+   "name": "StockInvest.us：QQQ",
+   "url": "https://stockinvest.us/stock/QQQ"
+  },
+  {
+   "name": "Yahoo股市：元大台灣50(0050.TW)",
+   "url": "https://tw.stock.yahoo.com/quote/0050.TW"
+  },
+  {
+   "name": "Yahoo股市：國泰永續高股息(00878.TW) 技術分析",
+   "url": "https://tw.stock.yahoo.com/quote/00878.TW/technical-analysis"
+  },
+  {
+   "name": "Journal Arta：US 10-Year Treasury Yield Forms Bullish Pattern Before Fed, CPI",
+   "url": "https://journalarta.com/en/2026/12/07/us-10-year-treasury-yield-bullish-pattern-fed-decision-inflation-data/"
+  },
+  {
+   "name": "Palma Futures：Sunday Post - Recap & Week Ahead 12/6/2026",
+   "url": "https://palmafutures.substack.com/p/sunday-post-recap-and-week-ahead-bc0"
+  },
+  {
+   "name": "Globicus：Markets on December 4, 2026",
+   "url": "https://globicus.com/daily-markets-2026-12-04/"
+  },
+  {
+   "name": "CoinDesk：Bitcoin price",
+   "url": "https://www.coindesk.com/price/1"
+  },
+  {
+   "name": "Binance：Bitcoin Price",
+   "url": "https://www.binance.com/en/price/bitcoin"
+  },
+  {
+   "name": "華視新聞：台股盤中狂跌逾2千點！ 國安基金擴編案卡關",
+   "url": "https://news.cts.com.tw/cts/money/202612/202612073109456.html"
+  },
+  {
+   "name": "Yahoo Finance：The Fed is set to raise rates this week. Its next move is less clear.",
+   "url": "https://finance.yahoo.com/economy/article/the-fed-is-set-to-raise-rates-this-week-its-next-move-is-less-clear-120000855.html"
+  },
+  {
+   "name": "經濟日報：金管會：業者14項資安自評先從四大面向補破口 OTP明年首季底開始退場",
+   "url": "https://money.udn.com/money/story/5613/9925614"
+  },
+  {
+   "name": "ETtoday：假保單詐走1398萬！前保險襄理遭追討 法官判再還699萬",
+   "url": "https://www.ettoday.net/news/20261206/3284224.htm"
+  },
+  {
+   "name": "聯合報：安心過年！勞保紓困貸款最高10萬元 12月18日開辦",
+   "url": "https://udn.com/news/story/7239/9924815"
+  },
+  {
+   "name": "聯合報：衛福部調高明年住院自行負擔費用 「增6千元至6.3萬元」預計元旦上路",
+   "url": "https://udn.com/news/story/7266/9923375"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "src": {
+    "name": "經濟日報：台積電跌120元 台股重挫2077點寫史上收盤第4大跌點",
+    "url": "https://money.udn.com/money/story/5607/9924940"
+   },
+   "tag": "台股",
+   "title": "台股一天重挫 2,077 點，台積電跌 120 元",
+   "what": "12 月 7 日加權指數跌 5.07%，收 38,886 點，是史上第 4 大跌點；台積電收 2,140 元。報導指出，美股重挫、輝達延後提交季報與重查供應出貨等消息衝擊台股。",
+   "why": "一天跌 5% 很少見，持有台股 ETF 的人帳面會明顯縮水。這時更要記得：帳面虧損不等於真的賠，關鍵是那筆錢是不是閒錢。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "華視新聞：台股盤中狂跌逾2千點！ 國安基金擴編案卡關",
+    "url": "https://news.cts.com.tw/cts/money/202612/202612073109456.html"
+   },
+   "tag": "政策",
+   "title": "國安基金加碼銀彈卡關，下週先開公聽會",
+   "what": "立法院財委會 7 日審查國安基金擴編，民進黨版本擴大到 1 兆元、國民黨版本 2 兆元，目前規模 5,000 億元。朝野對程序沒共識，決定下週先開公聽會。",
+   "why": "國安基金是政府在股市恐慌時進場穩定市場的錢。它能不能加碼，會影響市場信心，但不保證股價不跌。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "Yahoo Finance：The Fed is set to raise rates this week. Its next move is less clear.",
+    "url": "https://finance.yahoo.com/economy/article/the-fed-is-set-to-raise-rates-this-week-its-next-move-is-less-clear-120000855.html"
+   },
+   "tag": "利率",
+   "title": "聯準會這週開會，市場預期會升息",
+   "what": "美國聯準會 12 月 8～9 日開會，市場普遍預期這次會升息。至於之後還會不會繼續升，看法比較分歧。",
+   "why": "美國升息通常讓借錢變貴、股市承壓，也會影響美元和台幣匯率。週四凌晨（台灣時間）公布結果時，市場可能波動。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "經濟日報：金管會：業者14項資安自評先從四大面向補破口 OTP明年首季底開始退場",
+    "url": "https://money.udn.com/money/story/5613/9925614"
+   },
+   "tag": "資安",
+   "title": "金管會：保險業也要盤點 OTP 驗證，防止被冒用",
+   "what": "金管會宣布網銀非約定轉帳的簡訊 OTP 明年第 1 季底起逐步退場，並要求保險業、證券期貨業盤點用 OTP 驗證的業務、研議防冒用措施。背景是近期壽險公司接連發生電子保單等資安事件。",
+   "why": "之後保險 App 或線上服務的登入、驗證方式可能改變。保戶收到驗證碼千萬別給別人，看到不明的登入通知要馬上聯絡保險公司。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "ETtoday：假保單詐走1398萬！前保險襄理遭追討 法官判再還699萬",
+    "url": "https://www.ettoday.net/news/20261206/3284224.htm"
+   },
+   "tag": "業務員",
+   "title": "前保險襄理用「免手續費、每月配息」話術吸金，法院判再還 699 萬",
+   "what": "一名前壽險業務襄理以投資型保單免手續費、每月配息約 0.4% 等說法，向客戶拿走約 1,398 萬元，還偽造文件掩飾。台南地院判他要返還 699 萬多元，案件仍可上訴。",
+   "why": "保費應該繳進保險公司帳戶，不要交給業務員個人。聽到「保證配息、免手續費」這類太好的條件，先向保險公司查證保單是否真的存在。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "聯合報：安心過年！勞保紓困貸款最高10萬元 12月18日開辦",
+    "url": "https://udn.com/news/story/7239/9924815"
+   },
+   "tag": "貸款",
+   "title": "勞保紓困貸款 12/18 開辦，每人最高 10 萬",
+   "what": "勞動部公告新一年度勞保紓困貸款，每人最高 10 萬元、期限 3 年、目前年利率 2.335%，12 月 18 日到明年 1 月 4 日受理。需勞保年資滿 15 年等條件。",
+   "why": "這是借款不是補助，借了就要還本付息。先算清楚自己每月還得起多少，再決定要不要申請。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "聯合報：衛福部調高明年住院自行負擔費用 「增6千元至6.3萬元」預計元旦上路",
+    "url": "https://udn.com/news/story/7266/9923375"
+   },
+   "tag": "健保",
+   "title": "健保住院自付額上限明年擬調高到 6.3 萬",
+   "what": "衛福部預告，同一疾病每次住院的自行負擔上限從 5.7 萬元提高到 6.3 萬元，全年上限也調高，預計明年元旦上路。重大傷病和低收入戶不受影響。",
+   "why": "萬一住院，自己要付的錢可能變多。這也提醒大家：先確認自己的基本醫療保障和緊急預備金夠不夠。"
+  }
+ ],
+ "summary": "台股暴跌 2,077 點，史上第 4 大跌點",
+ "term": {
+  "explain": "可以想成政府準備的「股市滅火器」。當市場因恐慌大跌、不是公司本身出問題時，它可以進場買股票穩住場面。但它只能幫忙降溫，不能保證股價不跌。",
+  "word": "國安基金"
+ },
+ "tip": "像今天這種一天跌 5% 的日子最考驗心態：只用閒錢投資、先備好緊急預備金和基本保障，就不會被迫在低點賣出。",
+ "tw": {
+  "items": [
+   {
+    "chg": -2077.18,
+    "name": "加權指數",
+    "note": "一天跌超過 5%，跌破 4 萬和 3 萬 9 兩個關卡。主因是上週五美股 AI 股重挫、輝達財報延後的壞消息延燒。",
+    "pct": -5.07,
+    "value": "38,886"
+   },
+   {
+    "chg": -120,
+    "name": "台積電",
+    "note": "台積電在大盤裡占比很高，它一跌 120 元，就把整個台股往下拉。",
+    "pct": -5.31,
+    "value": "2,140 元"
+   },
+   {
+    "chg": -0.026,
+    "name": "美元兌台幣",
+    "neutral": true,
+    "note": "股市大跌，台幣反而小升一點（1 美元換到的台幣少一點），盤中一度貶破 33 元又拉回，對換匯影響很小。",
+    "pct": -0.08,
+    "value": "32.955"
+   }
+  ],
+  "name": "台股"
+ },
+ "updated": "12月8日 00:10 更新",
+ "us": {
+  "items": [
+   {
+    "chg": null,
+    "name": "S&P 500",
+    "note": "這是上週五（12/4）的收盤，週一美股要台灣深夜才收盤。AI 相關股大跌拖累大盤。",
+    "pct": -1.47,
+    "value": "7,297"
+   },
+   {
+    "chg": null,
+    "name": "那斯達克",
+    "note": "科技股比較多，輝達、AI 股一跌，它就跌得比 S&P 500 兇。",
+    "pct": -2.37,
+    "value": "24,187"
+   },
+   {
+    "chg": null,
+    "name": "費城半導體",
+    "note": "晶片股指數一天跌 6.4%，這也是週一台股、台積電大跌的重要原因。",
+    "pct": -6.4,
+    "value": "9,362"
+   }
+  ],
+  "name": "美股"
+ },
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "note": "跟著大盤一起大跌，台積電占比高，所以跌幅接近大盤。",
+   "pct": -4.93,
+   "unit": "元",
+   "value": "約 91.65"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "note": "高股息 ETF 科技股較少，跌得比大盤少，但大跌日也躲不掉。",
+   "pct": -3.01,
+   "unit": "元",
+   "value": "28.38"
+  },
+  {
+   "code": "VOO",
+   "name": "Vanguard 標普500",
+   "note": "12/4 收盤，跟著 S&P 500 走；週一美股還沒收盤。",
+   "pct": -1.49,
+   "unit": "美元",
+   "value": "669.37"
+  },
+  {
+   "code": "QQQ",
+   "name": "Invesco 那斯達克100",
+   "note": "12/4 收盤，科技股多，AI 股大跌時跌得比較兇。",
+   "pct": -2.64,
+   "unit": "美元",
+   "value": "654.41"
+  }
+ ]
+}

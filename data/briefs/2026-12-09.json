@@ -1,0 +1,458 @@
+{
+ "date": "2026-12-09",
+ "label": "12月9日（三）收盤 · 美股為 12月8日（二）收盤",
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "note": "代表台灣上市股票的整體表現，今天小跌、量縮，大家在觀望。",
+   "pct": -0.88,
+   "unit": "點",
+   "value": "38,633"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "note": "台股市值最大的公司，隔天（12/10）除息，配每股 7 元。",
+   "pct": -0.47,
+   "unit": "元",
+   "value": "2,120"
+  },
+  {
+   "group": "股市",
+   "name": "美股 S&P 500",
+   "note": "美國 500 家大公司的綜合表現，週二小幅反彈。",
+   "pct": 0.48,
+   "unit": "點",
+   "value": "7,257"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "note": "科技股比較多的指數，這天三大指數裡漲最多。",
+   "pct": 0.84,
+   "unit": "點",
+   "value": "24,026"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "note": "看晶片股的指數，大盤漲它還是小跌，晶片股情緒仍偏弱。",
+   "pct": -0.65,
+   "unit": "點",
+   "value": "8,934"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "neutral": true,
+   "note": "1 美元要 33.016 台幣，數字變大代表台幣變弱。",
+   "pct": 0.11,
+   "unit": "台幣",
+   "value": "33.016"
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "neutral": true,
+   "note": "1 萬日圓大約可換 2,050 台幣，日圓還是很便宜。",
+   "pct": null,
+   "unit": "台幣",
+   "value": "約 0.205"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "neutral": true,
+   "note": "1 美元換約 161 日圓，日圓偏弱，市場擔心日本政府可能出手干預。",
+   "pct": null,
+   "unit": "日圓",
+   "value": "約 161.2"
+  },
+  {
+   "chgText": "小跌",
+   "group": "黃金與原油",
+   "name": "黃金",
+   "note": "市場在等美國利率決定，金價小幅回落。",
+   "pct": null,
+   "unit": "美元/盎司",
+   "value": "約 3,765"
+  },
+  {
+   "chgText": "小漲",
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "note": "油價影響加油、運輸成本，這天小幅上漲。",
+   "pct": null,
+   "unit": "美元/桶",
+   "value": "約 82"
+  },
+  {
+   "chgText": "小升，站在 5% 附近",
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "neutral": true,
+   "note": "可看成美國長期借錢的成本，維持在 5% 左右的高檔。",
+   "pct": null,
+   "unit": "%",
+   "value": "約 5.0"
+  },
+  {
+   "chgText": "小跌",
+   "dir": "dn",
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "note": "價格大約在 4.7 萬美元附近震盪，波動仍大。",
+   "pct": null,
+   "unit": "美元",
+   "value": "約 4.7 萬"
+  }
+ ],
+ "quiz": [
+  {
+   "answer": 0,
+   "explain": "加權指數跌 343 點、約 0.88%，而且成交量萎縮，市場在觀望。",
+   "options": [
+    "小跌不到 1%，成交量變少",
+    "大漲超過 2%",
+    "休市沒有交易"
+   ],
+   "q": "12 月 9 日台股的表現比較接近哪一種？"
+  },
+  {
+   "answer": 1,
+   "explain": "大盤靠微軟等科技股反彈，但晶片股偏弱，費半小跌約 0.65%。",
+   "options": [
+    "也一起大漲",
+    "小幅下跌",
+    "那天休市"
+   ],
+   "q": "12 月 8 日美股三大指數上漲，那費城半導體指數呢？"
+  },
+  {
+   "answer": 2,
+   "explain": "殖利率可以看成長期借錢的成本，5% 左右算是高檔。",
+   "options": [
+    "美國借錢幾乎不用利息",
+    "股市一定會大漲",
+    "美國長期借錢的成本偏高"
+   ],
+   "q": "美國 10 年期公債殖利率站在 5% 左右，比較接近什麼意思？"
+  },
+  {
+   "answer": 1,
+   "explain": "輝達沒能準時交出季報，補交期限 12 月 9 日，還傳出部分董事擔心太趕。",
+   "options": [
+    "宣布要被別家公司收購",
+    "正式季報延遲交，補交期限到 12 月 9 日",
+    "決定退出 AI 晶片市場"
+   ],
+   "q": "輝達最近被市場盯著的原因之一是？"
+  },
+  {
+   "answer": 0,
+   "explain": "資金回流大型科技股，微軟漲近 4%，但輝達還是連 5 跌。",
+   "options": [
+    "微軟等大型科技股",
+    "能源和石油股",
+    "只有小型股"
+   ],
+   "q": "12 月 8 日美股反彈，主要是哪一類股票帶動？"
+  },
+  {
+   "answer": 2,
+   "explain": "配息後股價會先扣掉配出去的金額，所以配息不是白賺。",
+   "options": [
+    "公司把股票免費加倍送你",
+    "股價因為壞消息突然暴跌",
+    "從存錢筒拿錢分給你，存錢筒就少了那些錢"
+   ],
+   "q": "今天學的「除息」，比較像哪一種情況？"
+  },
+  {
+   "answer": 1,
+   "explain": "金管會表示會督促業者在一個月內提出保障方案，包括是否理賠。",
+   "options": [
+    "要保戶自己想辦法，政府不管",
+    "業者一個月內提出保戶權益保障方案",
+    "全部保單立刻解約退費"
+   ],
+   "q": "有壽險公司發生個資外洩，金管會這次的要求是？"
+  }
+ ],
+ "sources": [
+  {
+   "name": "華視新聞網（中央社）：台股跌343點收38633點 台積電拉尾盤收2120元",
+   "url": "https://news.cts.com.tw/cna/money/202612/202612093110098.html"
+  },
+  {
+   "name": "ETtoday財經雲：台股量縮收跌344點 台積電跌10元至2120",
+   "url": "https://finance.ettoday.net/news/3285937"
+  },
+  {
+   "name": "中央社：Fed決策前夕市場觀望 新台幣連2貶收33.016元",
+   "url": "https://www.cna.com.tw/news/afe/202612090255.aspx"
+  },
+  {
+   "name": "華視新聞網（中央社）：新台幣貶破33元 挫3.7分收33.016元",
+   "url": "https://news.cts.com.tw/cna/money/202612/202612093110187.html"
+  },
+  {
+   "name": "世界日報：美股三大指數收紅 資金回流科技股 Nvidia連五跌 費半小幅收黑",
+   "url": "https://www.worldjournal.com/wj/story/121208/9928584"
+  },
+  {
+   "name": "FX168：道瓊斯指數12月8日收盤",
+   "url": "https://www.fx168news.com/express/fastnews/1482227"
+  },
+  {
+   "name": "CEO Economy：S&P 500 climbs 0.48% to 7,257.08 as Nasdaq gains 0.84%",
+   "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-08"
+  },
+  {
+   "name": "方格子：美股 12/8 科技股反彈、費半仍跌 0.65%",
+   "url": "https://vocus.cc/article/6b189b41fd89780001496d88"
+  },
+  {
+   "name": "口袋學堂：【12/8 美股盤後焦點】資安股大漲，費半仍收黑",
+   "url": "https://www.pocket.tw/school/articles/article-mxfl3fx8/"
+  },
+  {
+   "name": "Babypips：Financial & Forex Market Recap: Dec. 8, 2026",
+   "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-08"
+  },
+  {
+   "name": "Global Markets Daily Digest：8 December 2026",
+   "url": "https://intelligenceoriginal.com/2026/12/08/global-markets-daily-digest-8-december-2026/"
+  },
+  {
+   "name": "BTCC News：Bitcoin Holds $47,000, FOMC Decision Set to Shape Market Volatility",
+   "url": "https://www.btcc.com/en-CA/news/deep-article/16011"
+  },
+  {
+   "name": "Caleb & Brown：Weekly rollup December 8, 2026",
+   "url": "https://calebandbrown.com/blog/weekly-rollup-december-8-2026/"
+  },
+  {
+   "name": "Eurasia Business News：Stock Market Today, December 8, 2026",
+   "url": "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-u-s-stocks-edge-higher-before-the-fed-as-teslas-slide-deepens-oil-price-at-82/"
+  },
+  {
+   "name": "中日新聞：ＮＹ円、１６１円台前半",
+   "url": "https://chunichi.co.jp/article/1351393"
+  },
+  {
+   "name": "みんかぶ：円売り継続、ドル円１６１円台前半＝ロンドン為替概況",
+   "url": "https://fx.minkabu.jp/news/386687"
+  },
+  {
+   "name": "鉅亨網：元大台灣50 0050 總覽",
+   "url": "https://www.cnyes.com/twstock/0050"
+  },
+  {
+   "name": "Gotrade：Stock Market Today, QQQ Rises 0.86% as Stocks Close Higher",
+   "url": "https://www.heygotrade.com/en/news/stock-market-today-dec-8-2026-close/"
+  },
+  {
+   "name": "MarketChameleon：VOO Stock Quote",
+   "url": "https://marketchameleon.com/Overview/VOO/Summary/"
+  },
+  {
+   "name": "中央社：輝達財報補交期限將至 傳部分董事對倉促交件有疑慮",
+   "url": "https://www.cna.com.tw/news/aopl/202612080163.aspx"
+  },
+  {
+   "name": "中央社：壽險業遭駭客入侵個資外洩 金管會促1個月內提權益保障方案",
+   "url": "https://www.cna.com.tw/news/afe/202612090155.aspx"
+  },
+  {
+   "name": "華視新聞網（中央社）：老保單門診手術融通無統一標準 金管會允諾3個月內提共識",
+   "url": "https://news.cts.com.tw/cna/money/202612/202612093110194.html"
+  },
+  {
+   "name": "中央社：11月出口連37紅寫史上最長紀錄 前11月破8千億美元創高",
+   "url": "https://www.cna.com.tw/news/afe/202612090258.aspx"
+  },
+  {
+   "name": "東森財經新聞：央行決議倒數9天！利率凍漲、房貸鬆綁兩大利多受矚目",
+   "url": "https://fnc.ebc.net.tw/fncnews/business/224328"
+  },
+  {
+   "name": "民視新聞網：台積電除息配7元！最後上車日在「這天」",
+   "url": "https://www.ftvnews.com.tw/news/detail/2026C05W0220"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "src": {
+    "name": "華視新聞網（中央社）：台股跌343點收38633點 台積電拉尾盤收2120元",
+    "url": "https://news.cts.com.tw/cna/money/202612/202612093110098.html"
+   },
+   "tag": "台股",
+   "title": "台股跌 343 點、量縮，台積電尾盤拉回收 2,120 元",
+   "what": "12 月 9 日加權指數收在 38,633 點，跌 343 點，成交量萎縮。台積電一度跌更多，尾盤被拉回，收跌 10 元。",
+   "why": "大跌後幾天上下震盪很常見，成交量變少代表很多人在觀望。新手不用每天追著漲跌做決定。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "世界日報：美股三大指數收紅 資金回流科技股 Nvidia連五跌 費半小幅收黑",
+    "url": "https://www.worldjournal.com/wj/story/121208/9928584"
+   },
+   "tag": "美股",
+   "title": "美股反彈：微軟大漲、輝達連 5 跌，費半仍收黑",
+   "what": "12 月 8 日美股三大指數都收紅，資金回到大型科技股。不過輝達連續 5 天下跌，費城半導體指數小跌。",
+   "why": "同一天裡「大盤漲、晶片股跌」是常有的事，所以分散投資在不同產業，能降低單一產業的影響。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "中央社：輝達財報補交期限將至 傳部分董事對倉促交件有疑慮",
+    "url": "https://www.cna.com.tw/news/aopl/202612080163.aspx"
+   },
+   "tag": "科技",
+   "title": "輝達季報補交期限到了，傳部分董事擔心太趕",
+   "what": "輝達先前沒能準時交出正式季報，補交期限到 12 月 9 日。外電傳出部分董事對倉促交件有疑慮。",
+   "why": "公司財報能不能準時、可靠，會直接影響投資人信心，也會牽動台灣的 AI 供應鏈股票。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "中央社：壽險業遭駭客入侵個資外洩 金管會促1個月內提權益保障方案",
+    "url": "https://www.cna.com.tw/news/afe/202612090155.aspx"
+   },
+   "tag": "資安",
+   "title": "壽險個資外洩新進度：金管會要業者 1 個月內提保戶保障方案",
+   "what": "台灣人壽約 54 萬筆、新光人壽約 540 位保戶的資料外洩。金管會表示會督促業者在一個月內提出保戶權益保障方案，包括是否理賠。",
+   "why": "如果你是這兩家保戶，留意公司的正式通知，並小心假冒保險公司的電話或簡訊，不要給出驗證碼或密碼。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "華視新聞網（中央社）：老保單門診手術融通無統一標準 金管會允諾3個月內提共識",
+    "url": "https://news.cts.com.tw/cna/money/202612/202612093110194.html"
+   },
+   "tag": "理賠",
+   "title": "老醫療險「沒住院不賠」？金管會允諾 3 個月內提出共識",
+   "what": "早期醫療險常寫要住院才賠，但現在很多手術改成門診做，各家保險公司通融的標準不一樣。金管會允諾 3 個月內提出共識。",
+   "why": "有買舊醫療險的人，可以先翻保單看看「住院」和「門診手術」怎麼寫，有疑問就問保險公司。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "中央社：11月出口連37紅寫史上最長紀錄 前11月破8千億美元創高",
+    "url": "https://www.cna.com.tw/news/afe/202612090258.aspx"
+   },
+   "tag": "產業",
+   "title": "11 月出口 927 億美元、史上次高，連 37 個月成長",
+   "what": "財政部公布 11 月出口 927.3 億美元，比去年同期多 44.8%。AI 相關產品帶動，已經連續 37 個月成長。",
+   "why": "出口好代表台灣產業接單多，對經濟和就業是加分，但也很集中在 AI 和科技產業。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "東森財經新聞：央行決議倒數9天！利率凍漲、房貸鬆綁兩大利多受矚目",
+    "url": "https://fnc.ebc.net.tw/fncnews/business/224328"
+   },
+   "tag": "利率",
+   "title": "央行 12 月 17 日開會，利率和房貸限制動向受關注",
+   "what": "台灣央行下週四（12/17）開理監事會，會決定利率要不要調整。房貸相關的限制會不會放寬，也是大家關注的焦點。",
+   "why": "央行利率會影響房貸、信貸利息和存款利息，有貸款的人可以先留意結果。"
+  }
+ ],
+ "summary": "台股量縮小跌，大家在等美國利率決定",
+ "term": {
+  "explain": "公司把賺的錢分給股東（配息），分完那天股價會先扣掉配出去的金額，這叫除息。就像存錢筒裡拿出 7 元給你，存錢筒本身就少了 7 元。所以配息不是「白賺」，要看之後股價能不能漲回來（填息）。",
+  "word": "除息"
+ },
+ "tip": "今晚美國公布利率決定、下週台灣央行也要開會，市場可能變動比較大；用閒錢、長期投資，就不用被一兩天的漲跌牽著走。",
+ "tw": {
+  "items": [
+   {
+    "chg": -343.52,
+    "name": "加權指數",
+    "note": "前一天剛收小紅，今天又小跌不到 1%，成交量也變少，市場在觀望美國聯準會的利率決定。",
+    "pct": -0.88,
+    "value": "38,633"
+   },
+   {
+    "chg": -10,
+    "name": "台積電",
+    "note": "盤中一度跌更多，尾盤有買盤拉回。台積電 12 月 10 日除息，每股配 7 元。",
+    "pct": -0.47,
+    "value": "2,120 元"
+   },
+   {
+    "chg": 0.037,
+    "name": "美元兌台幣",
+    "neutral": true,
+    "note": "台幣連 2 天變弱，跌破 33 元，是近半個月新低。台幣變弱時，換美元、出國刷卡會稍微貴一點。",
+    "pct": 0.11,
+    "value": "33.016"
+   }
+  ],
+  "name": "台股"
+ },
+ "updated": "12月10日 00:20 更新",
+ "us": {
+  "items": [
+   {
+    "chg": null,
+    "name": "S&P 500",
+    "note": "前一天跌了 1%，這天反彈回來一部分。",
+    "pct": 0.48,
+    "value": "7,257"
+   },
+   {
+    "chg": 200.07,
+    "name": "那斯達克",
+    "note": "科技股反彈，微軟漲近 4% 出力最多。",
+    "pct": 0.84,
+    "value": "24,026"
+   },
+   {
+    "chg": null,
+    "name": "費城半導體",
+    "note": "大盤反彈，但晶片股還是小跌，輝達連 5 天下跌。",
+    "pct": -0.65,
+    "value": "8,934"
+   }
+  ],
+  "name": "美股"
+ },
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "note": "一次買進台灣前 50 大公司，台積電占比高，今天跟著大盤小跌。",
+   "pct": -0.93,
+   "unit": "元",
+   "value": "90.45"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "note": "今天查不到兩個一致的收盤資料，先不放數字。這季每股配 1.25 元，預計 12 月 11 日發放。",
+   "pct": null,
+   "unit": "元",
+   "value": ""
+  },
+  {
+   "code": "VOO",
+   "name": "Vanguard 標普500",
+   "note": "追蹤 S&P 500，跟著美股週二反彈。",
+   "pct": 0.5,
+   "unit": "美元",
+   "value": "約 666"
+  },
+  {
+   "code": "QQQ",
+   "name": "Invesco 那斯達克100",
+   "note": "科技股比重高，微軟等大型科技股反彈帶動上漲。",
+   "pct": 0.86,
+   "unit": "美元",
+   "value": "約 649.7"
+  }
+ ]
+}
