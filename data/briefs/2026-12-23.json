@@ -1,0 +1,497 @@
+{
+ "date": "2026-12-23",
+ "label": "12月23日（三）台股收盤 · 美股為 12月22日（二）收盤",
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "note": "台灣上市股票的整體分數，今天跌幅很大，跌破 3 萬 8 千點。",
+   "pct": -3.61,
+   "unit": "點",
+   "value": "37,271"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "note": "台股最大的公司，今天跟著全球晶片股一起跌。",
+   "pct": -3.73,
+   "unit": "元",
+   "value": "2,065"
+  },
+  {
+   "group": "股市",
+   "name": "美股 S&P 500",
+   "note": "美國 500 家大公司的分數，12/22 收盤小跌，比晶片股穩很多。",
+   "pct": -0.42,
+   "unit": "點",
+   "value": "7,318"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "note": "科技股比重高，12/22 收盤又跌回 2 萬 5 千點下面。",
+   "pct": -1.08,
+   "unit": "點",
+   "value": "24,746"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "note": "晶片股指數，12/22 收盤大跌，隔天台灣電子股也重挫。",
+   "pct": -4.57,
+   "unit": "點",
+   "value": "9,663"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "neutral": true,
+   "note": "1 美元換約 33.1 元台幣，數字變小代表台幣變強一點點。",
+   "pct": -0.07,
+   "unit": "台幣",
+   "value": "33.096"
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "neutral": true,
+   "note": "用兩個匯率換算，1 萬日圓約 2,050 元台幣；銀行現鈔賣出價會再貴一點。",
+   "pct": null,
+   "unit": "台幣",
+   "value": "約 0.205"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "neutral": true,
+   "note": "12/23 晚間報價。日圓仍然偏弱，逼近 162，市場在防日本政府出手干預。",
+   "pct": null,
+   "unit": "日圓",
+   "value": "約 161.8"
+  },
+  {
+   "group": "黃金與原油",
+   "name": "黃金",
+   "note": "12/22 收盤，連跌 3 天，在近三週低點附近。利率高時，不生利息的黃金比較不吃香。",
+   "pct": -0.6,
+   "unit": "美元/盎司",
+   "value": "約 3,600"
+  },
+  {
+   "chgText": "漲逾 3%",
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "note": "12/22 收盤。中東油輪和能源設施遇襲，市場擔心供應；12/23 盤中有回落。",
+   "pct": null,
+   "unit": "美元/桶",
+   "value": "約 84"
+  },
+  {
+   "chgText": "大致持平",
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "neutral": true,
+   "note": "12/22 收盤約 5.02%。它像全球借錢成本的基準，停在高檔代表借錢還是貴。",
+   "pct": null,
+   "unit": "%",
+   "value": "約 5.0"
+  },
+  {
+   "chgText": "反彈",
+   "dir": "up",
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "note": "12/23 報價，從 4 萬 5 千美元附近彈上來。一天漲跌好幾個百分點很常見，風險高。",
+   "pct": null,
+   "unit": "美元",
+   "value": "約 47,200"
+  }
+ ],
+ "quiz": [
+  {
+   "answer": 1,
+   "explain": "費半跌 4.57%，S&P 500 只跌 0.42%，代表壞消息主要打在晶片產業，其他產業相對穩。",
+   "options": [
+    "美國 500 家大公司全部都跌了一樣多",
+    "這次賣壓主要集中在晶片股",
+    "S&P 500 裡面完全沒有科技股"
+   ],
+   "q": "12月22日費城半導體跌得比 S&P 500 重很多，最能說明什麼？"
+  },
+  {
+   "answer": 0,
+   "explain": "美元兌台幣從 33.12 變成 33.096，台幣小升 2.4 分。股市和匯率不一定同方向。",
+   "options": [
+    "小幅升值，沒有跟著股市一起跌",
+    "跟著大貶，創下新低",
+    "當天匯市休市，沒有數字"
+   ],
+   "q": "12月23日台股重挫，台幣的表現如何？"
+  },
+  {
+   "answer": 2,
+   "explain": "AA- 仍屬高評等，這次主要是點名高層監督與公司治理的缺失。",
+   "options": [
+    "輝達已經付不出錢",
+    "輝達的股票從此不能買賣",
+    "等級仍然很高，但機構認為風險比以前多了一點"
+   ],
+   "q": "標普把輝達的評等降到 AA-，比較正確的理解是？"
+  },
+  {
+   "answer": 1,
+   "explain": "升息是壓低物價的常用工具。利率越高，企業和個人借錢越貴，股市通常有壓力。",
+   "options": [
+    "因為物價高，美國就會停止股市交易",
+    "因為聯準會更可能繼續升息，借錢成本變高",
+    "因為 PCE 高代表失業的人變多"
+   ],
+   "q": "美國 11 月 PCE 物價比預期高，市場為什麼會緊張？"
+  },
+  {
+   "answer": 2,
+   "explain": "名單是衛福部盤點的，金管會還要釐清統計數據和手術對應的病症，目前不能當作一定會賠。",
+   "options": [
+    "直接當作 71 項都一定會賠",
+    "馬上把舊保單解約",
+    "先看條款並詢問保險公司，因為理賠方式還沒定案"
+   ],
+   "q": "看到「71 項單日手術」的新聞，有舊醫療險的人該怎麼做？"
+  },
+  {
+   "answer": 0,
+   "explain": "合計費率從 12.5% 升到 13%，勞工要負擔其中一部分，所以薪資單的扣款可能變多。",
+   "options": [
+    "每月實領薪水可能少一點點",
+    "勞保從此不用自己付錢",
+    "薪水會自動增加 13%"
+   ],
+   "q": "明年元旦起勞保費率調高，對沒有加薪的上班族，最可能的影響是？"
+  },
+  {
+   "answer": 1,
+   "explain": "0050 裡台積電占比很高，今天兩者跌幅幾乎一樣。分散要看持有的內容，不是看買了幾檔。",
+   "options": [
+    "買兩種就一定夠分散",
+    "兩者都很受台積電影響，風險其實重疊",
+    "ETF 不會跌，所以不用擔心"
+   ],
+   "q": "有人同時持有 0050 和台積電股票，覺得自己已經很分散，哪個提醒最合理？"
+  }
+ ],
+ "sources": [
+  {
+   "name": "經濟日報：台積電跌80元 台股重挫1396點終場失守38000點",
+   "url": "https://money.udn.com/money/story/5607/9957769"
+  },
+  {
+   "name": "華視新聞網：高價電子股倒一片 台股重挫1396點失守38000點",
+   "url": "https://news.cts.com.tw/cna/money/202612/202612233115030.html"
+  },
+  {
+   "name": "life.tw：台股收盤暴跌1396點失守3萬8！台積電重挫80元 兩天狂跌2249點",
+   "url": "https://life.tw/article/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4%E6%9A%B4%E8%B7%8C1396%E9%BB%9E%E5%A4%B1%E5%AE%883%E8%90%AC8-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%87%8D%E6%8C%AB80%E5%85%83-%E5%85%A9%E5%A4%A9%E7%8B%82%E8%B7%8C-3279637"
+  },
+  {
+   "name": "經濟日報：台股跌1,396點、外資卻買超103億元 籌碼背離原因找到了！",
+   "url": "https://money.udn.com/money/story/5607/9958367"
+  },
+  {
+   "name": "中央社：新台幣升2.4分 收33.096元",
+   "url": "https://www.cna.com.tw/news/afe/202612230212.aspx"
+  },
+  {
+   "name": "經濟日報：新台幣升2.4分 收33.096元",
+   "url": "https://money.udn.com/money/story/5616/9958173"
+  },
+  {
+   "name": "CEO Economy：S&P 500 falls 0.42% to 7,318.07 as semiconductor index drops 4.57%",
+   "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-22"
+  },
+  {
+   "name": "Yahoo股市：〈美股盤後〉輝達遭標普降評重挫4.6% 費半摔逾4% 那指終結連四紅",
+   "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-%E8%BC%9D%E9%81%94%E9%81%AD%E6%A8%99%E6%99%AE%E9%99%8D%E8%A9%95%E9%87%8D%E6%8C%AB4-6-%E8%B2%BB%E5%8D%8A%E6%91%94%E9%80%BE4-%E9%82%A3%E6%8C%87%E7%B5%82%E7%B5%90%E9%80%A3%E5%9B%9B%E7%B4%85-221102900.html"
+  },
+  {
+   "name": "Mitrade：輝達遭標普降評 AA-、費半暴跌 4.57% 失守萬點",
+   "url": "https://www.mitrade.com/zh/insights/shares-analysis/more/20261223J01"
+  },
+  {
+   "name": "聯合新聞網：標普將輝達信評降1級至AA-展望負面 點名監督與治理缺失",
+   "url": "https://udn.com/news/story/6811/9956721"
+  },
+  {
+   "name": "經濟日報：美國11月PCE年增率3.8%高於預期 為聯準會添升息壓力",
+   "url": "https://money.udn.com/money/story/5599/9958863"
+  },
+  {
+   "name": "聯合新聞網：美11月核心PCE年升3.4%超預期 聯準會明年升息壓力加劇",
+   "url": "https://udn.com/news/story/6811/9958844"
+  },
+  {
+   "name": "經濟日報：71項單日手術能否理賠？金管會揭兩大關卡",
+   "url": "https://money.udn.com/money/story/5613/9958836"
+  },
+  {
+   "name": "中央社：保發中心：保險業營運正往好的方向 明年為厚實經營年",
+   "url": "https://www.cna.com.tw/news/afe/202612230186.aspx"
+  },
+  {
+   "name": "新頭殼：懶人包》一次看2027年元旦勞工新制（最低工資、保險篇）",
+   "url": "https://newtalk.tw/news/view/2026-12-23/1077702"
+  },
+  {
+   "name": "中央社：AI需求仍強勁 11月工業生產指數年增29.38%連21紅",
+   "url": "https://www.cna.com.tw/news/afe/202612230220.aspx"
+  },
+  {
+   "name": "Yahoo股市：元大台灣50(0050)",
+   "url": "https://tw.stock.yahoo.com/quote/0050.TW/technical-analysis"
+  },
+  {
+   "name": "方格子：今天大盤跌1400 點，0050 重挫 3.76%",
+   "url": "https://vocus.cc/article/6b2b97fdfd89780001b3b19e"
+  },
+  {
+   "name": "Yahoo股市：國泰永續高股息(00878) 走勢圖",
+   "url": "https://tw.stock.yahoo.com/quote/00878.TW"
+  },
+  {
+   "name": "方格子：今日台股ETF 2026/12/23",
+   "url": "https://vocus.cc/article/6b2b1500fd897800018f728f"
+  },
+  {
+   "name": "Yahoo Finance：VOO",
+   "url": "https://finance.yahoo.com/quote/VOO/"
+  },
+  {
+   "name": "Yahoo Finance：QQQ",
+   "url": "https://ca.finance.yahoo.com/quote/QQQ/"
+  },
+  {
+   "name": "Macrotrends：QQQ 歷史股價",
+   "url": "https://www.macrotrends.net/stocks/charts/QQQ/invesco-qqq/stock-price-history"
+  },
+  {
+   "name": "Alain Guillot：Stock Market Recap, December 22, 2026",
+   "url": "https://www.alainguillot.com/stock-market-recap-u-s-and-canada-december-22-2026/"
+  },
+  {
+   "name": "FXStreet：日圓逼近162.00",
+   "url": "https://fxstreet.hk/news/ri-yuan-bi-jin-16200-yin-mei-guo-pce-shu-ju-ling-mei-lian-chu-1-yue-jia-xi-reng-you-ke-neng-202612231532"
+  },
+  {
+   "name": "Yahoo股市：外匯",
+   "url": "https://tw.stock.yahoo.com/currencies"
+  },
+  {
+   "name": "EBC：2026年12月23日黃金ETF持倉報告解讀",
+   "url": "https://www.ebc.com/zh/jinrong/323621.html"
+  },
+  {
+   "name": "TVBS：黃金狂跌摔至近3周低點",
+   "url": "https://news.tvbs.com.tw/money/4068910"
+  },
+  {
+   "name": "DTN：WTI, Brent Rally Over 3% on Basra Tanker Strike",
+   "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/22/wti-brent-rally-3-basra-tanker"
+  },
+  {
+   "name": "The Nation：Oil jumps over 3% on Dec 22 as attacks on Gulf tankers mount",
+   "url": "https://www.nationthailand.com/news/world/40074950"
+  },
+  {
+   "name": "ZeroHedge：Oil Slides Ahead Of PCE",
+   "url": "https://www.zerohedge.com/markets/futures-edge-higher-trump-dithers-chip-curbs-oil-slides-ahead-pce"
+  },
+  {
+   "name": "CEO Economy：WTI crude jumps as Treasury yields hold steady",
+   "url": "https://ceoeconomy.com/article/markets-wrap-2026-12-22"
+  },
+  {
+   "name": "The Mortgage Reports：10-Year Treasury Yield Rises to 5.022%",
+   "url": "https://themortgagereports.com/mortgage-rates-now/mortgage-rates-today-december-22-2026"
+  },
+  {
+   "name": "Fortune：Current price of Bitcoin for Dec. 23, 2026",
+   "url": "https://fortune.com/article/price-of-bitcoin-12-23-2026/"
+  },
+  {
+   "name": "Yahoo Finance：Bitcoin (BTC-USD)",
+   "url": "https://finance.yahoo.com/quote/BTC-USD/"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "src": {
+    "name": "經濟日報：台股跌1,396點、外資卻買超103億元 籌碼背離原因找到了！",
+    "url": "https://money.udn.com/money/story/5607/9958367"
+   },
+   "tag": "台股",
+   "title": "台股重挫 1,396 點，外資卻逆勢買超百億",
+   "what": "12/23 加權指數跌 1,396 點，外資卻買超約 103 億元，和大盤走勢相反。",
+   "why": "外資買超不代表股市一定會漲，大跌也不代表外資都在賣。單看一個籌碼數字就決定買賣，很容易誤判。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "聯合新聞網：標普將輝達信評降1級至AA-展望負面 點名監督與治理缺失",
+    "url": "https://udn.com/news/story/6811/9956721"
+   },
+   "tag": "晶片",
+   "title": "輝達信用評等被標普調降一級到 AA-",
+   "what": "標普把輝達的信用評等從 AA 降到 AA-，展望為負面，理由包括高層監督和公司治理有缺失。",
+   "why": "AA- 還是很高的等級，不是說輝達快還不出錢。但它是 AI 股的指標，消息會影響整個供應鏈的股價情緒，台股也受波及。"
+  },
+  {
+   "cat": "投資",
+   "src": {
+    "name": "經濟日報：美國11月PCE年增率3.8%高於預期 為聯準會添升息壓力",
+    "url": "https://money.udn.com/money/story/5599/9958863"
+   },
+   "tag": "美國通膨",
+   "title": "美國 11 月 PCE 物價年增 3.8%，比預期高",
+   "what": "美國 12/23 公布 11 月 PCE 物價年增 3.8%，高於市場預期。扣掉食品和能源的核心數字年增 3.4%。",
+   "why": "物價降不下來，聯準會就更可能繼續升息。利率高，借錢變貴，股票和黃金通常都會有壓力。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "經濟日報：71項單日手術能否理賠？金管會揭兩大關卡",
+    "url": "https://money.udn.com/money/story/5613/9958836"
+   },
+   "tag": "理賠",
+   "title": "71 項單日手術名單出爐，能不能賠還沒定案",
+   "what": "衛福部盤點出 71 項當天或隔天就能出院的手術，交給金管會研議。金管會說，還要釐清統計數據，以及手術和病症怎麼對應。",
+   "why": "舊醫療險若寫明要住院才賠，現在還不能當作一定會賠。手術前先問保險公司，並翻一下保單條款。"
+  },
+  {
+   "cat": "保險",
+   "src": {
+    "name": "中央社：保發中心：保險業營運正往好的方向 明年為厚實經營年",
+    "url": "https://www.cna.com.tw/news/afe/202612230186.aspx"
+   },
+   "tag": "產業",
+   "title": "保發中心：保險業接軌新制後，營運往好的方向走",
+   "what": "保發中心董事長黃泓智 12/23 表示，保險業今年接軌新制後，營運正往好的方向發展。他也提醒，資安是未來的重大挑戰。",
+   "why": "保單常常一放就是幾十年，保險公司體質穩不穩很重要。這是對整體產業的看法，不代表每一家都一樣好。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "新頭殼：懶人包》一次看2027年元旦勞工新制（最低工資、保險篇）",
+    "url": "https://newtalk.tw/news/view/2026-12-23/1077702"
+   },
+   "tag": "勞保",
+   "title": "元旦起勞保費率調高，薪水單會有變化",
+   "what": "2027 年 1 月 1 日起，勞保加就業保險的合計費率從 12.5% 升到 13%。以月投保薪資 30,900 元計算，勞工每月自付 804 元。",
+   "why": "如果明年沒加薪，實領薪水可能會少一點點。領到 1 月薪水時，記得看一下薪資單的扣款項目。"
+  },
+  {
+   "cat": "時事",
+   "src": {
+    "name": "中央社：AI需求仍強勁 11月工業生產指數年增29.38%連21紅",
+    "url": "https://www.cna.com.tw/news/afe/202612230220.aspx"
+   },
+   "tag": "產業",
+   "title": "AI 需求旺，11 月工業生產年增 29.38%",
+   "what": "經濟部 12/23 公布，11 月工業生產指數比去年同月增加 29.38%，主要靠 AI 需求帶動。",
+   "why": "工廠很忙、股市卻大跌，兩件事可以同時發生。生產數字講的是過去一個月，股價反映的是大家對未來的擔心。"
+  }
+ ],
+ "summary": "台股再跌 1,396 點、失守 3 萬 8，晶片股是重災區",
+ "term": {
+  "explain": "專業機構幫公司或國家打的「還錢能力」分數，就像銀行看你的信用分數決定要不要借錢。AAA 最高，往下是 AA、A、BBB。分數被調降，借錢的利息可能變高，但不等於馬上會倒。",
+  "word": "信用評等"
+ },
+ "tip": "0050 名字裡有 50 家公司，但台積電占比很高，今天跌幅幾乎跟台積電一樣。檔數多不等於夠分散，要看錢實際集中在哪裡；大跌時先檢查自己的配置，不用急著做決定。",
+ "tw": {
+  "items": [
+   {
+    "chg": -1396.36,
+    "name": "加權指數",
+    "note": "連跌兩天，合計少了約 2,250 點。美國晶片管制和輝達被降信評，讓 AI 相關股票賣壓很重。",
+    "pct": -3.61,
+    "value": "37,271"
+   },
+   {
+    "chg": -80,
+    "name": "台積電",
+    "note": "跌 80 元，跌幅和大盤差不多。它占大盤比重高，一跌指數就很難撐住。",
+    "pct": -3.73,
+    "value": "2,065 元"
+   },
+   {
+    "chg": -0.024,
+    "name": "美元兌台幣",
+    "neutral": true,
+    "note": "台幣小升 2.4 分，沒有跟著股市一起跌。換美元的成本和昨天差不多。",
+    "pct": -0.07,
+    "value": "33.096"
+   }
+  ],
+  "name": "台股"
+ },
+ "updated": "12月24日 00:20 更新",
+ "us": {
+  "items": [
+   {
+    "chg": -31.09,
+    "name": "S&P 500",
+    "note": "12/22（二）收盤，結束連 4 漲。12/23（三）的美股還在交易中。",
+    "pct": -0.42,
+    "value": "7,318"
+   },
+   {
+    "chg": null,
+    "name": "那斯達克",
+    "note": "12/22（二）收盤，科技股多，跌得比 S&P 500 重。",
+    "pct": -1.08,
+    "value": "24,746"
+   },
+   {
+    "chg": null,
+    "name": "費城半導體",
+    "note": "12/22（二）收盤，跌破 1 萬點。晶片出口管制和輝達降評同時衝擊。",
+    "pct": -4.57,
+    "value": "9,663"
+   }
+  ],
+  "name": "美股"
+ },
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "note": "台積電占比很高，今天跌幅和台積電幾乎一樣。",
+   "pct": -3.76,
+   "unit": "元",
+   "value": "87.05"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "note": "挑高股息股票的 ETF，今天也跌，但跌幅約是大盤的一半。",
+   "pct": -1.86,
+   "unit": "元",
+   "value": "27.45"
+  },
+  {
+   "code": "VOO",
+   "name": "Vanguard 標普500",
+   "note": "12/22 收盤，跟著 S&P 500 小跌。",
+   "pct": -0.38,
+   "unit": "美元",
+   "value": "約 670"
+  },
+  {
+   "code": "QQQ",
+   "name": "Invesco 那斯達克100",
+   "note": "12/22 收盤。科技股比重高，晶片股大跌時受傷比 VOO 重。",
+   "pct": -1.3,
+   "unit": "美元",
+   "value": "約 669"
+  }
+ ]
+}
