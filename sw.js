@@ -1,8 +1,8 @@
 // 離線快取：app 本體先用快取，每日資料先抓網路、失敗才用快取
-const VER = 'v6';
+const VER = 'v7';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open('shell-' + VER).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open('shell-' + VER).then(c => c.addAll(SHELL.map(x => new Request(x, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !k.endsWith(VER)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -12,7 +12,9 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   if (u.pathname.includes('/data/') || e.request.mode === 'navigate') {
     // 網路優先：拿到新的就更新快取
-    e.respondWith(fetch(e.request).then(r => {
+    // 不用瀏覽器快取，確保拿到剛部署的新版
+    const req = e.request.mode === 'navigate' ? new Request(u.href, { cache: 'no-store' }) : new Request(e.request, { cache: 'no-store' });
+    e.respondWith(fetch(req).then(r => {
       const copy = r.clone();
       caches.open('data-' + VER).then(c => c.put(e.request, copy));
       return r;

@@ -1088,7 +1088,12 @@ $('ulive').onclick=async()=>{const b=$('ulive');b.disabled=true;$('ulivest').tex
   b.disabled=false};
 $('usheet').addEventListener('click',e=>{if(e.target.id=='ureload'){if(swReg&&swReg.waiting)swReg.waiting.postMessage('skip');setTimeout(()=>location.reload(),300)}});
 loadData(false);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
+if('serviceWorker' in navigator){
+  const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded){reloaded=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r;r.update().catch(()=>{})}).catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})});
+}
 }
 </script>
 </body></html>
