@@ -220,6 +220,16 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
 #wmsg[data-ok="1"],#bkmsg[data-ok="1"]{color:var(--brand)}
 .add2{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px;margin-top:6px}
 .msg{font-size:13px;color:var(--red);margin:6px 0 0}
+.ub{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 12px;border-radius:20px;border:1px solid light-dark(color-mix(in srgb,var(--on) 30%,transparent),color-mix(in srgb,var(--brand) 55%,transparent));background:color-mix(in srgb,var(--on) 10%,transparent);color:light-dark(var(--on),var(--brand));font-size:14px;font-weight:700}
+.ub svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.uopt{margin-top:12px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 8%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.uopt>b{font-size:16px}.uopt>p{margin:4px 0 10px;font-size:13px;color:var(--mut);line-height:1.55}.uopt .pri{margin-top:0}
+.sbtn.wide{width:100%;height:46px;font-size:14px;font-weight:700}
+.ustat{margin:8px 0 0;font-size:13px;color:var(--ink)}.ustat:empty{display:none}
+.nmode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;margin:2px 0 10px;border-radius:12px;background:color-mix(in srgb,var(--on) 8%,transparent)}
+.nmode button{height:34px;border:0;border-radius:9px;background:none;color:var(--on);opacity:.75;font-size:13px;font-weight:700}
+.nmode button[aria-pressed=true]{opacity:1;background:light-dark(var(--bg),color-mix(in srgb,var(--brand) 20%,#14171c));color:light-dark(var(--ink),var(--brand))}
+.ltag{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:color-mix(in srgb,var(--brand) 18%,transparent);color:light-dark(var(--brl),var(--brand));vertical-align:middle}
 .ubar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:16px 0 6px}.ubar i{display:block;height:100%;width:0;background:var(--brand);border-radius:3px;transition:width .3s}
 .usteps{list-style:none;padding:0;margin:8px 0 0}.usteps li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .usteps li:last-child{border-bottom:0}.usteps .ic{width:20px;height:20px;border-radius:50%;border:2px solid var(--rule);display:grid;place-items:center;font-size:12px;font-weight:900}
@@ -261,7 +271,7 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
   <div class="top">
     <header class="bar">
       <h1><span id="apptitle">我的金融專區</span><small id="stat">每天晚上 12 點自動更新</small></h1>
-      <button class="ib" id="upd" aria-label="更新"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button>
+      <button class="ub" id="upd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>更新</button>
       <button class="ib" id="pal" aria-label="換顏色"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></button>
     </header>
   </div>
@@ -291,13 +301,21 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
 <div class="sheet" id="dsheet" hidden><div class="sh" role="dialog" aria-label="歷史表現" id="dbody"></div></div>
 <div class="sheet" id="msheet" hidden><div class="sh" role="dialog" aria-label="新增或編輯" id="mbody"></div></div>
 <div class="sheet" id="usheet" hidden><div class="sh" role="dialog" aria-label="更新">
-  <h2>更新</h2>
-  <p class="wait" style="margin:0">把最新的數字、新聞和考題下載到手機。</p>
-  <div class="ubar"><i id="ubarfill"></i></div>
-  <ol class="usteps" id="usteps"></ol>
-  <div class="ures" id="ures" hidden></div>
-  <button class="pri" id="uagain">再更新一次</button>
-  <button class="sbtn" data-close="1" style="width:100%;margin-top:8px">完成</button>
+  <h2>要更新什麼？</h2>
+  <div class="uopt" style="--ac:var(--a-gold)">
+    <b>⚡ 即時行情</b>
+    <p>台股、美股指數、台積電、匯率、黃金、原油、美債殖利率、比特幣，還有你的自選 ETF 的最新價格。盤中每 10 分鐘更新一次，比實際約慢 15～20 分鐘。</p>
+    <button class="pri" id="ulive">查即時行情</button>
+    <p class="ustat" id="ulivest" aria-live="polite"></p>
+  </div>
+  <div class="uopt" style="--ac:var(--a-blue)">
+    <b>📰 今日內容</b>
+    <p>新聞、每個數字的白話說明、考考你的題目。每天晚上 12 點後產生一份新的，白天按不會多出新聞。</p>
+    <button class="sbtn wide" id="uagain">下載最新內容</button>
+    <p class="ustat" id="ucontst"></p>
+    <div id="uprog" hidden><div class="ubar"><i id="ubarfill"></i></div><ol class="usteps" id="usteps"></ol><div class="ures" id="ures" hidden></div></div>
+  </div>
+  <button class="sbtn wide" data-close="1" style="margin-top:12px">關閉</button>
 </div></div>
 <div class="sheet" id="ssheet" hidden><div class="sh" role="dialog" aria-label="同步自選清單">
   <h2>讓每晚更新也查你的自選</h2>
@@ -495,10 +513,32 @@ function numbersOf(b){
   return[...((b.tw&&b.tw.items)||[]).map(i=>({...i,group:'台股'})),...((b.us&&b.us.items)||[]).map(i=>({...i,group:'美股'}))];
 }
 
+/* ---------- 即時行情 ---------- */
+const LIVE_URL='https://raw.githubusercontent.com/'+REPO+'/live/live.json';
+let live=null;try{const x=JSON.parse(ls.get('brief-live')||'null');if(x&&x.items)live=x}catch(e){}
+let nmode=ls.get('brief-nmode')||'live';
+const fmtT=t=>{if(!t)return'';const d=new Date(t*1000),p=n=>String(n).padStart(2,'0');return`${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const liveOn=()=>nmode=='live'&&!!live&&(!sel||sel===briefs[0]);
+function withLive(o,nm,wc){
+  if(!liveOn())return o;
+  const L=wc?(live.watch||{})[String(wc).toUpperCase()]:(live.items||{})[nm];
+  if(!L||!L.value)return o;
+  return{...o,value:L.value,unit:o.unit||L.unit,pct:typeof L.pct=='number'?L.pct:null,chg:typeof L.chg=='number'?L.chg:null,chgText:undefined,dir:undefined,lt:L.time,isLive:1};
+}
+async function loadLive(){
+  const r=await fetch(LIVE_URL+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
+  const x=await r.json();
+  if(!x||typeof x.t!='number'||!x.items||typeof x.items!='object')throw new Error('bad');
+  live=x;ls.set('brief-live',JSON.stringify(x));renderNumbers();return x;
+}
+loadLive().catch(()=>{});
+
 /* ---------- 行情 ---------- */
 let ngrp=null;
 function renderNumbers(){
-  const b=cur(),N=numbersOf(b),groups=[],W=Array.isArray(b.watch)?b.watch:[];
+  const b=cur(),N=numbersOf(b).map(n=>withLive(n,n.name)),groups=[],W0=Array.isArray(b.watch)?b.watch:[],LV=liveOn();
+  const W=watch.map(w=>withLive(W0.find(x=>String(x.code).toUpperCase()==String(w.code).toUpperCase())||{code:w.code},null,w.code));
   N.forEach(n=>{let g=groups.find(x=>x[0]==(n.group||'其他'));if(!g)groups.push(g=[n.group||'其他',[]]);g[1].push(n)});
   const pick=k=>N.find(n=>String(n.name).includes(k));
   const quick=[['台股',pick('加權')],['美股',pick('S&P')],['美元',pick('美元兌台幣')],['黃金',pick('黃金')]].filter(x=>x[1]);
@@ -510,16 +550,20 @@ function renderNumbers(){
     return `<div class="row tap" tabindex="0" role="button" data-dw="${esc(w.code)}"><span class="nm"><code>${esc(w.code)}</code>${esc(nm)}</span><span class="val">${d&&d.value?`<span><b>${esc(d.value)}</b><small>${esc(d.unit||'')}</small></span>${pill(d)}`:'<span class="wait">下次更新</span>'}${wEdit?`<button class="x" data-rm="${esc(w.code)}" aria-label="移除 ${esc(w.code)}">×</button>`:''}</span></div>`};
   const rows=ngrp=='我的自選'?(watch.length?watch.map(wrow).join(''):'<p class="empty">還沒有自選。按「＋ 加入」挑幾檔想追蹤的 ETF 或基金。</p>')
     :(groups.find(g=>g[0]==ngrp)||[0,[]])[1].map(n=>line(`data-dn="${esc(n.name)}"`,esc(n.name),n.value,n.unit,pill(n))).join('');
-  $('v-numbers').innerHTML=`<section class="hero"><p class="when"><b>今天的重要數字</b> · ${esc(b.label||b.date)}</p>
+  const latest=!sel||sel===briefs[0],old=live&&Date.now()/1000-live.t>3*3600;
+  const when=LV?`<b>即時行情</b> · ${fmtT(live.t)} 更新 · 約慢 15～20 分${old?'（資料有點舊，按「更新」再查）':''}`
+    :nmode=='live'&&latest?`<b>今天的重要數字</b> · 還沒有即時資料，按右上角「更新」→ 查即時行情`:`<b>昨晚收盤整理</b> · ${esc(b.label||b.date)}`;
+  $('v-numbers').innerHTML=`<section class="hero">${latest?`<div class="nmode" role="group" aria-label="數字來源"><button data-nm="live" aria-pressed="${nmode=='live'}">⚡ 即時行情</button><button data-nm="close" aria-pressed="${nmode!='live'}">昨晚收盤整理</button></div>`:''}<p class="when">${when}</p>
     <div class="sumrow">${quick.map(([k,n])=>`<div class="tap" tabindex="0" role="button" data-dn="${esc(n.name)}"><span>${k}</span><b class="num">${esc(n.value)||'—'}</b><br>${pill(n)}</div>`).join('')}</div></section>
     <div class="gseg" role="tablist">${segs.map(([g,a,ic])=>`<button role="tab" data-g="${esc(g)}" aria-selected="${g==ngrp}" style="--ac:var(--a-${a})"><i aria-hidden="true">${ic}</i>${esc(g=='我的自選'?'自選':g)}</button>`).join('')}</div>
     <section class="card" style="--ac:var(--a-${ac})">${ngrp=='我的自選'&&watchDiff()?`<button class="syncb" id="wsync">自選清單有變動，按這裡同步到每晚更新 ›</button>`:''}${ngrp=='我的自選'?`<div class="ctl"><b class="ctt">我的自選<small>${watch.length} 檔</small></b>${watch.length?`<button class="sbtn" id="wed">${wEdit?'完成':'編輯'}</button>`:''}<button class="sbtn pri" id="wopen">＋ 加入</button></div>`:''}${rows}</section>
     <p class="hint">點任何一個數字，看白話說明和 1 天～5 年的變化 ›</p>
-    <p class="fine">▲▼ 和前一個交易日比。標「約」的數字各來源略有差異。只供學習參考，不是投資建議。</p>`;
+    <p class="fine">${LV?'即時行情來自 Yahoo Finance，休市中的市場顯示最後收盤價。':''}▲▼ 和前一個交易日比。標「約」的數字各來源略有差異。只供學習參考，不是投資建議。</p>`;
 }
 $('v-numbers').onclick=e=>{
   const t=e.target.closest('button');
   if(!t){const r=e.target.closest('.tap');if(r)openD(r.dataset.dn,r.dataset.dw);return}
+  if(t.dataset.nm){nmode=t.dataset.nm;ls.set('brief-nmode',nmode);renderNumbers();if(nmode=='live'&&(!live||Date.now()/1000-live.t>600))loadLive().catch(()=>{});return}
   if(t.dataset.g){ngrp=t.dataset.g;wEdit=false;renderNumbers();return}
   if(t.id=='wopen')openW();
   if(t.id=='wsync')openSync();
@@ -552,8 +596,8 @@ const PER=[['d1','1天',1/365],['d3','3天',3/365],['m1','1個月',1/12],['y1','
 let dSel=null,dPer='d1';
 function itemFor(nm,wc){
   const b=cur();
-  if(wc){const W=Array.isArray(b.watch)?b.watch:[],d=W.find(x=>String(x.code).toUpperCase()==String(wc).toUpperCase())||{},c=catOf(wc),w=watch.find(x=>x.code==wc)||{};return{...d,name:(w.name||d.name||(c&&c[1])||wc),code:wc,note:d.note||(c&&c[3])||''}}
-  return numbersOf(b).find(n=>n.name==nm);
+  if(wc){const W=Array.isArray(b.watch)?b.watch:[],d=W.find(x=>String(x.code).toUpperCase()==String(wc).toUpperCase())||{},c=catOf(wc),w=watch.find(x=>x.code==wc)||{};return withLive({...d,name:(w.name||d.name||(c&&c[1])||wc),code:wc,note:d.note||(c&&c[3])||''},null,wc)}
+  const n=numbersOf(b).find(n=>n.name==nm);return n&&withLive(n,nm);
 }
 function histOf(it){
   const h=Object.assign({},it.hist||{});
@@ -568,7 +612,7 @@ function renderD(){
   const ann=dPer=='y3'?h.y3a:dPer=='y5'?h.y5a:null;
   const money=has&&!neu?Math.round(10000*(1+v/100)):null;
   $('dbody').innerHTML=`<div class="dh"><div><h2>${it.code?`<code class="cd">${esc(it.code)}</code>`:''}${esc(it.name)}</h2><p class="wait" style="margin:0">${esc(it.note||'')}</p></div><button class="x" data-close="1" aria-label="關閉">×</button></div>
-    <div class="dv"><b class="num">${esc(it.value)||'—'}</b><small>${esc(it.unit||'')}</small></div>
+    <div class="dv"><b class="num">${esc(it.value)||'—'}</b><small>${esc(it.unit||'')}</small>${it.isLive?`<span class="ltag">即時 ${fmtT(it.lt)}</span>`:''}</div>
     <div class="per" role="tablist">${PER.map(([k,l])=>`<button role="tab" data-p="${k}" aria-selected="${k==dPer}"${typeof h[k]=='number'?'':' class="na"'}>${l}</button>`).join('')}</div>
     <div class="big-ch ${neu?'':d?'c-'+d:''}">${has?`<span class="num">${d=='up'?'▲':d=='dn'?'▼':''}${v>0?'+':''}${v.toFixed(2)}%</span>`:'<span class="na-t">暫時沒有這段期間的資料</span>'}</div>
     <p class="expl">${has?`過去${sp[1]}${neu?`變動 ${Math.abs(v).toFixed(2)}%`:(v>=0?`漲了 ${v.toFixed(2)}%`:`跌了 ${Math.abs(v).toFixed(2)}%`)}${ann!=null?`，平均每年約 ${ann.toFixed(2)}%`:''}。${money!=null?`<br>如果${sp[1]}前放 <b>10,000 元</b>，現在大約是 <b class="num ${d?'c-'+d:''}">${money.toLocaleString('zh-TW')} 元</b>。`:''}`:'下一次更新資料時會補上。'}</p>
@@ -903,13 +947,20 @@ async function loadData(ui){
   if(ui){
     const b=briefs[0];
     const head=!ok?'更新失敗':before&&b.date==before&&b.updated==beforeUp?'已經是最新的內容':'更新完成';
-    $('ures').innerHTML=`<b>${head}</b>${ok?`最新一份：${esc(b.label||b.date)}<br>${esc(b.updated||'')}`:esc(msg)}${ok?'<br><span class="wait">新的內容每天晚上 12 點產生，過了 12 點再更新就會看到。</span>':''}${newApp?'<button class="pri" id="ureload">app 有新版本，按這裡重新開啟</button>':''}`;
+    $('ures').innerHTML=`<b>${head}</b>${ok?`最新一份：${esc(b.label||b.date)}<br>${esc(b.updated||'')}`:esc(msg)}${ok?'<br><span class="wait">新的內容每天晚上 12 點產生，約 12:40 後就下載得到。已經看完了？到「今日資訊」點上方前幾天的日期，看還沒看過的內容。</span>':''}${newApp?'<button class="pri" id="ureload">app 有新版本，按這裡重新開啟</button>':''}`;
     $('ures').hidden=false;$('uagain').disabled=false;
   }
   updating=false;
 }
-$('upd').onclick=()=>{$('usheet').hidden=false;loadData(true)};
-$('uagain').onclick=()=>loadData(true);
+function contStat(){const b=briefs[0];$('ucontst').textContent=b?`手機上最新一份：${b.label||b.date}。下一份約今晚 12:40 後。`:''}
+function liveStat(){$('ulivest').textContent=live?`目前顯示的是 ${fmtT(live.t)} 的行情。`:''}
+$('upd').onclick=()=>{$('uprog').hidden=true;contStat();liveStat();$('usheet').hidden=false};
+$('uagain').onclick=()=>{$('uprog').hidden=false;loadData(true)};
+$('ulive').onclick=async()=>{const b=$('ulive');b.disabled=true;$('ulivest').textContent='查詢中…';
+  try{const x=await loadLive();nmode='live';ls.set('brief-nmode','live');sel=null;render();
+    $('ulivest').textContent=`完成：已換成 ${fmtT(x.t)} 的行情。`;setTimeout(()=>{closeSheets();location.hash='#numbers'},700)}
+  catch(e){$('ulivest').textContent='現在連不上，先顯示上次的行情。'+(live?`（${fmtT(live.t)}）`:'')}
+  b.disabled=false};
 $('usheet').addEventListener('click',e=>{if(e.target.id=='ureload'){if(swReg&&swReg.waiting)swReg.waiting.postMessage('skip');setTimeout(()=>location.reload(),300)}});
 loadData(false);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{});
