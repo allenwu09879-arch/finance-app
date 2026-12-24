@@ -1,0 +1,483 @@
+{
+ "date": "2026-12-24",
+ "label": "12月24日（四）台股收盤 · 美股為 12月23日（三）收盤",
+ "updated": "12月25日 00:04 更新",
+ "summary": "連假前台股反彈 769 點、站回 3 萬 8，但前兩天的跌幅還沒補完",
+ "tw": {
+  "name": "台股",
+  "items": [
+   {
+    "name": "加權指數",
+    "value": "38,040",
+    "chg": 768.89,
+    "pct": 2.06,
+    "note": "連跌兩天後反彈，大約補回前兩天跌點的三分之一。成交量縮小，12/25（五）休市。"
+   },
+   {
+    "name": "台積電",
+    "value": "2,120 元",
+    "chg": 55,
+    "pct": 2.66,
+    "note": "漲 55 元，漲幅比大盤大，是今天指數反彈的主力。"
+   },
+   {
+    "name": "美元兌台幣",
+    "value": "33.043",
+    "chg": -0.053,
+    "pct": -0.16,
+    "note": "台幣升值 5.3 分，換美元稍微便宜一點，但差距很小。",
+    "neutral": true
+   }
+  ]
+ },
+ "us": {
+  "name": "美股",
+  "items": [
+   {
+    "name": "S&P 500",
+    "value": "7,378",
+    "chg": 60.37,
+    "pct": 0.82,
+    "note": "12/23（三）收盤，把前一天的跌幅都漲回來了。12/24 的美股還在交易中。"
+   },
+   {
+    "name": "那斯達克",
+    "value": "25,029",
+    "chg": 282.98,
+    "pct": 1.14,
+    "note": "12/23（三）收盤，重回 2 萬 5 千點，科技股領漲。"
+   },
+   {
+    "name": "費城半導體",
+    "value": "9,831",
+    "chg": null,
+    "pct": 1.75,
+    "note": "12/23（三）收盤反彈，但前一天重挫 4.57%，只補回一部分。"
+   }
+  ]
+ },
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "value": "38,040",
+   "unit": "點",
+   "pct": 2.06,
+   "note": "台灣上市股票的整體分數。今天反彈，站回 3 萬 8 千點。"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "value": "2,120",
+   "unit": "元",
+   "pct": 2.66,
+   "note": "台股最大的公司，今天跟著美國晶片股一起反彈。"
+  },
+  {
+   "group": "股市",
+   "name": "美股 S&P 500",
+   "value": "7,378",
+   "unit": "點",
+   "pct": 0.82,
+   "note": "美國 500 家大公司的分數，12/23 收盤上漲。"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "value": "25,029",
+   "unit": "點",
+   "pct": 1.14,
+   "note": "科技股比重高的指數，12/23 收盤漲得比 S&P 500 多。"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "value": "9,831",
+   "unit": "點",
+   "pct": 1.75,
+   "note": "晶片股指數，12/23 收盤反彈，但還沒回到 1 萬點。"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "value": "33.043",
+   "unit": "台幣",
+   "pct": -0.16,
+   "neutral": true,
+   "note": "1 美元約換 33 元台幣。數字變小，代表台幣變強一點。"
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "value": "約 0.204",
+   "unit": "台幣",
+   "pct": null,
+   "neutral": true,
+   "note": "用兩個匯率換算，1 萬日圓約 2,040 元台幣；銀行現鈔賣出價會再貴一點。"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "value": "約 161.8",
+   "unit": "日圓",
+   "pct": null,
+   "neutral": true,
+   "note": "12/24 東京早盤報價。平安夜交易清淡，日圓仍然偏弱。"
+  },
+  {
+   "group": "黃金與原油",
+   "name": "黃金",
+   "value": "約 3,600",
+   "unit": "美元/盎司",
+   "pct": null,
+   "chgText": "震盪",
+   "note": "12/23 行情，各家收盤報價略有出入，大致在 3,600 附近。利率高，不生利息的黃金比較吃虧。"
+  },
+  {
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "value": "約 81",
+   "unit": "美元/桶",
+   "pct": null,
+   "chgText": "跌逾 3%",
+   "dir": "dn",
+   "note": "12/23 收盤。川普談到伊朗後，市場對供油的擔心降溫，油價回落。"
+  },
+  {
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "value": "約 5.0",
+   "unit": "%",
+   "pct": null,
+   "chgText": "大致持平",
+   "neutral": true,
+   "note": "12/23 約 5.02%。它像全球借錢成本的基準，停在高檔代表借錢還是貴。"
+  },
+  {
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "value": "約 48,000",
+   "unit": "美元",
+   "pct": null,
+   "chgText": "小漲",
+   "dir": "up",
+   "note": "12/24 晚間報價，各平台略有差異。一天漲跌好幾個百分點很常見，風險高。"
+  }
+ ],
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "value": "89.25",
+   "unit": "元",
+   "pct": 2.53,
+   "note": "台積電占比高，台積電漲得多，它今天也漲得比大盤多。"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "value": "",
+   "unit": "元",
+   "pct": null,
+   "note": "今天的收盤價還沒查到可靠來源，先留空。它是挑高股息股票的 ETF。"
+  },
+  {
+   "code": "VOO",
+   "name": "Vanguard 標普500",
+   "value": "675.39",
+   "unit": "美元",
+   "pct": 0.8,
+   "note": "12/23 收盤，跟著 S&P 500 一起上漲。"
+  },
+  {
+   "code": "QQQ",
+   "name": "Invesco 那斯達克100",
+   "value": "約 677",
+   "unit": "美元",
+   "pct": 1.2,
+   "note": "12/23 收盤。科技股比重高，反彈時漲得比 VOO 多。"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "tag": "台股",
+   "title": "連假前台股漲 769 點，外資連 2 天買超",
+   "what": "12/24 三大法人合計買超約 247 億元，其中外資買超約 253 億元，是連續第 2 天買進。投信則連 3 天賣超。",
+   "why": "外資和投信做的事常常相反，沒有誰一定對。看到「外資買超」不用急著跟，那只是一天的紀錄。",
+   "src": {
+    "name": "風傳媒：三大法人》買超246億！外資連2買大舉加碼253億，台股強彈769點、投信逆勢連3賣",
+    "url": "https://www.storm.mg/article/11194186"
+   }
+  },
+  {
+   "cat": "投資",
+   "tag": "國際貿易",
+   "title": "美中貿易休戰再延半年，到明年 7 月 10 日",
+   "what": "中國商務部 12/24 宣布，美中貿易休戰協議再延 6 個月，到 2027 年 7 月 10 日。美方前一天也宣布了同樣的決定。",
+   "why": "兩大經濟體暫時不加碼關稅，市場會比較安心。不過這是「延後」不是「解決」，到期前仍可能有變化。",
+   "src": {
+    "name": "中央社：中國商務部：中美貿易休戰協議再延6個月至2027/7/10",
+    "url": "https://www.cna.com.tw/news/acn/202612240142.aspx"
+   }
+  },
+  {
+   "cat": "投資",
+   "tag": "晶片",
+   "title": "晶片管制法案卡在川普手上，1 月 1 日前要決定",
+   "what": "美國國會已通過限制 AI 晶片出口的法案。川普說它可能引發貿易戰，是否動用否決權，要在 1 月 1 日前決定。",
+   "why": "台股電子股多，這個結果可能影響元旦前後的股價。新手不用猜結果，先知道這段時間波動可能變大就好。",
+   "src": {
+    "name": "StockAnalysis：Trump calls unanimous chip export bill a trade war risk, with veto decision due by January 1",
+    "url": "https://stockanalysis.com/news/trump-chip-export-bill-trade-war-veto/"
+   }
+  },
+  {
+   "cat": "保險",
+   "tag": "監理",
+   "title": "凱基人壽被金管會罰 240 萬元",
+   "what": "凱基金 12/24 公告，子公司凱基人壽因違反保險法相關規定，被罰 240 萬元。問題出在業務員涉及挪用保費等事件時，公司的評估作業。",
+   "why": "繳保費盡量用轉帳或刷卡，直接付給保險公司，不要把現金交給個人。也可以定期向公司客服核對保單和繳費紀錄。",
+   "src": {
+    "name": "MoneyDJ：凱基金：凱基人壽因違反保險法相關規定，遭金管會核處罰鍰240萬元",
+    "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=1e19cfeb-1305-4815-8eab-a5ddb9145092"
+   }
+  },
+  {
+   "cat": "保險",
+   "tag": "科技",
+   "title": "34 家保險公司合作，做一個看得懂保單的 AI",
+   "what": "產、壽險共 34 家業者 12/23 啟動保險 AI 專案，要讓 AI 讀懂台灣的保單條款和爭議案例。首版拚明年第 4 季完成。",
+   "why": "以後問保單問題可能更快有答案，但現在還沒上線。能不能賠，仍以保單條款和保險公司的正式回覆為準。",
+   "src": {
+    "name": "新頭殼：保單爭議未來有解？34業者聯手打造保險AI 林宜敬喊「算力有問題來找我」",
+    "url": "https://newtalk.tw/news/view/2026-12-23/1078471"
+   }
+  },
+  {
+   "cat": "時事",
+   "tag": "稅務",
+   "title": "明年 5 月報稅，免稅額和基本生活費都調高",
+   "what": "財政部 12/24 公布 9 項新制。一般免稅額從 9.7 萬元調到 10.1 萬元，每人基本生活費從 21.3 萬元調到 22 萬元。",
+   "why": "不用繳稅的部分變多，薪水沒變的人稅可能少一點。明年 5 月申報今年所得時就適用。",
+   "src": {
+    "name": "自由財經：全民減稅！財部明年9大新制上路 綜所稅免稅額、基本生活費調高",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5682783"
+   }
+  },
+  {
+   "cat": "時事",
+   "tag": "補助",
+   "title": "0～18 歲成長津貼排定元旦上路，但預算還沒過",
+   "what": "行政院 12/24 說明元旦新制，包括 0～18 歲成長津貼和軍公教調薪。中央政府總預算還沒審完，部分措施的時程會受影響。",
+   "why": "家裡有小孩的人先別把這筆錢算進每月預算。等正式公告和實際入帳，再安排怎麼用。",
+   "src": {
+    "name": "中央社：2027年元旦新制 最低工資破3萬、軍公教調薪與成長津貼上路",
+    "url": "https://www.cna.com.tw/news/aipl/202612240169.aspx"
+   }
+  }
+ ],
+ "term": {
+  "word": "免稅額",
+  "explain": "政府讓你「先不用算稅」的一塊收入。就像吃到飽餐廳先送你一張折抵券，結帳時先扣掉這張券，剩下的才開始算錢。免稅額調高，等於折抵券面額變大，要算稅的收入就變少。"
+ },
+ "tip": "今天漲 2%，前兩天的跌幅還是沒補完：跌掉 10%，要漲約 11% 才回得到原點。所以先想好自己能承受多少虧損，比猜明天漲跌更重要。",
+ "quiz": [
+  {
+   "q": "費城半導體前一天跌 4.57%，隔天漲 1.75%，哪個說法正確？",
+   "options": [
+    "已經完全漲回來了",
+    "只補回一部分，還低於大跌前",
+    "漲跌互相抵銷，等於沒變"
+   ],
+   "answer": 1,
+   "explain": "漲幅比跌幅小很多，所以還沒回到大跌前的位置，指數也還在 1 萬點以下。"
+  },
+  {
+   "q": "12月23日國際油價跌超過 3%，對一般人比較可能的意義是？",
+   "options": [
+    "油價和運輸成本的壓力有機會減輕",
+    "房貸利率會立刻下降",
+    "台幣一定會跟著貶值"
+   ],
+   "answer": 0,
+   "explain": "原油是汽油和運輸的重要成本，跌了有助減輕物價壓力，但反映到生活價格需要時間。"
+  },
+  {
+   "q": "12月24日台股反彈時，外資和投信的動作是？",
+   "options": [
+    "兩者都大買",
+    "兩者都大賣",
+    "外資買超，投信賣超"
+   ],
+   "answer": 2,
+   "explain": "外資連 2 天買超，投信卻連 3 天賣超。專業機構的看法也常常不同。"
+  },
+  {
+   "q": "美中貿易休戰延長半年，比較正確的理解是？",
+   "options": [
+    "兩國的貿易問題已經全部解決",
+    "關稅升級的壓力暫時延後，之後仍可能有變化",
+    "兩國從此取消所有關稅"
+   ],
+   "answer": 1,
+   "explain": "這次是把期限延到明年 7 月 10 日，屬於延後，不是問題消失。"
+  },
+  {
+   "q": "看到業務員挪用保費的相關新聞，保戶怎麼繳保費比較安全？",
+   "options": [
+    "把現金交給熟識的業務員",
+    "匯到業務員的個人帳戶",
+    "轉帳或刷卡直接付給保險公司，並核對紀錄"
+   ],
+   "answer": 2,
+   "explain": "錢直接進保險公司，又留有紀錄，比較不會被中途挪用。"
+  },
+  {
+   "q": "明年報稅的「免稅額」調高，代表什麼？",
+   "options": [
+    "不用算稅的收入變多，稅可能少一點",
+    "政府會直接發一筆現金",
+    "所有人都不用再報稅"
+   ],
+   "answer": 0,
+   "explain": "免稅額是先從收入扣掉、不用算稅的部分。它變大，要算稅的收入就變少。"
+  },
+  {
+   "q": "關於「定期定額」投資，哪個說法正確？",
+   "options": [
+    "保證不會虧錢",
+    "固定時間投入固定金額，分散買進的時間點",
+    "只能在股市上漲時使用"
+   ],
+   "answer": 1,
+   "explain": "它讓你不用猜高低點，價格低時會買到比較多單位，但市場下跌時仍然可能虧損。"
+  }
+ ],
+ "sources": [
+  {
+   "name": "風傳媒：三大法人》買超246億！外資連2買大舉加碼253億，台股強彈769點、投信逆勢連3賣",
+   "url": "https://www.storm.mg/article/11194186"
+  },
+  {
+   "name": "中央社：中國商務部：中美貿易休戰協議再延6個月至2027/7/10",
+   "url": "https://www.cna.com.tw/news/acn/202612240142.aspx"
+  },
+  {
+   "name": "StockAnalysis：Trump calls unanimous chip export bill a trade war risk, with veto decision due by January 1",
+   "url": "https://stockanalysis.com/news/trump-chip-export-bill-trade-war-veto/"
+  },
+  {
+   "name": "MoneyDJ：凱基金：凱基人壽因違反保險法相關規定，遭金管會核處罰鍰240萬元",
+   "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=1e19cfeb-1305-4815-8eab-a5ddb9145092"
+  },
+  {
+   "name": "新頭殼：保單爭議未來有解？34業者聯手打造保險AI 林宜敬喊「算力有問題來找我」",
+   "url": "https://newtalk.tw/news/view/2026-12-23/1078471"
+  },
+  {
+   "name": "自由財經：全民減稅！財部明年9大新制上路 綜所稅免稅額、基本生活費調高",
+   "url": "https://ec.ltn.com.tw/article/breakingnews/5682783"
+  },
+  {
+   "name": "中央社：2027年元旦新制 最低工資破3萬、軍公教調薪與成長津貼上路",
+   "url": "https://www.cna.com.tw/news/aipl/202612240169.aspx"
+  },
+  {
+   "name": "中央社：台積電上漲55元 台股收漲768點站穩38000點大關",
+   "url": "https://www.cna.com.tw/news/afe/202612240146.aspx"
+  },
+  {
+   "name": "ETtoday：台股量縮漲769點收復38K 台積電漲55元至2120",
+   "url": "https://finance.ettoday.net/news/3294168"
+  },
+  {
+   "name": "5news：台股加權指數升超過2% 收市報38040點",
+   "url": "https://5news.com.hk/taiwan-stock-market-update-20261224"
+  },
+  {
+   "name": "中央社：三大法人買超台股246.59億元",
+   "url": "https://www.cna.com.tw/news/afe/202612240187.aspx"
+  },
+  {
+   "name": "中央社：新台幣升5.3分 收33.043元",
+   "url": "https://www.cna.com.tw/news/afe/202612240209.aspx"
+  },
+  {
+   "name": "MoneyDJ：12/24新台幣兌美元匯率以33.043元作收、升值5.3分",
+   "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=93123fe2-8386-4db2-b121-ab3360b2e17c"
+  },
+  {
+   "name": "自由財經：美股收盤》美中貿易休戰延長！道瓊重返5萬點 台積電ADR走揚",
+   "url": "https://ec.ltn.com.tw/article/breakingnews/5682147"
+  },
+  {
+   "name": "TheStreet Pro：Stock Market Today: December 23, 2026",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-23"
+  },
+  {
+   "name": "CT Post：How major US stock indexes fared Wednesday 12/23/2026",
+   "url": "https://www.ctpost.com/business/article/how-major-us-stock-indexes-fared-wednesday-22595812.php"
+  },
+  {
+   "name": "Yahoo股市：輝達強彈逾4%領軍反攻！美股四大指數走高，道瓊重返5萬、費半漲1.75%",
+   "url": "https://tw.stock.yahoo.com/news/%E8%BC%9D%E9%81%94%E5%BC%B7%E5%BD%88%E9%80%BE4-%E9%A0%98%E8%BB%8D%E5%8F%8D%E6%94%BB-%E7%BE%8E%E8%82%A1%E5%9B%9B%E5%A4%A7%E6%8C%87%E6%95%B8%E8%B5%B0%E9%AB%98-%E9%81%93%E7%93%8A%E9%87%8D%E8%BF%945%E8%90%AC-%E8%B2%BB%E5%8D%8A%E6%BC%B21-002145439.html"
+  },
+  {
+   "name": "方格子：2026-12-24 財經重點整理：道瓊重返5萬點費半彈1.75%",
+   "url": "https://vocus.cc/article/6b2ca658fd89780001f39178"
+  },
+  {
+   "name": "BigGo 財經：東京匯市平安夜交易清淡，美元兌日圓在161日圓後半區間震盪",
+   "url": "https://finance.biggo.com.tw/news/3874f4e3-937c-4bd8-aeb8-6ae975175c38"
+  },
+  {
+   "name": "Rio Times：Gold Slips 0.19% to US$3,600 as US Yields Top 5%",
+   "url": "https://www.riotimesonline.com/gold-silver-precious-metals-wednesday-december-23-2026/"
+  },
+  {
+   "name": "FinanceFeeds：Gold Price Today $3,599: Flat After Core PCE Hits 3.4%",
+   "url": "https://financefeeds.com/gold-price-today-3599-wednesday-flat-after-core-pce-hits-3-4-percent-bull-3745-bear-3515/"
+  },
+  {
+   "name": "Babypips：Financial & Forex Market Recap: Dec. 23, 2026",
+   "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-23"
+  },
+  {
+   "name": "21財經：国际金价银价上涨，国际油价显著下跌",
+   "url": "https://m.21jingji.com/article/20261224/herald/bb093beb88efacd95bea6bf6c341ddac.html"
+  },
+  {
+   "name": "CoinDesk：Bitcoin price today",
+   "url": "https://www.coindesk.com/price/bitcoin"
+  },
+  {
+   "name": "Fortune：Current price of Bitcoin for Dec. 24, 2026",
+   "url": "https://fortune.com/article/price-of-bitcoin-12-24-2026/"
+  },
+  {
+   "name": "Yahoo股市：元大台灣50(0050.TW) 走勢圖",
+   "url": "https://tw.stock.yahoo.com/quote/0050.TW"
+  },
+  {
+   "name": "Goodinfo：0050 元大台灣50 股價行情概況",
+   "url": "https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=0050&REINIT=46380.7784143519"
+  },
+  {
+   "name": "Yahoo Finance：Vanguard S&P 500 ETF (VOO)",
+   "url": "https://finance.yahoo.com/quote/VOO/"
+  },
+  {
+   "name": "MarketChameleon：VOO Stock Quote",
+   "url": "https://marketchameleon.com/Overview/VOO/Summary/"
+  },
+  {
+   "name": "MarketChameleon：QQQ Stock Quote",
+   "url": "https://marketchameleon.com/Overview/QQQ/Summary/"
+  },
+  {
+   "name": "Macrotrends：Invesco QQQ Stock Price History",
+   "url": "https://www.macrotrends.net/stocks/charts/QQQ/invesco-qqq/stock-price-history"
+  }
+ ]
+}
