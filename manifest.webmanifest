@@ -1,7 +1,7 @@
 {
  "name": "Allen",
  "short_name": "Allen",
- "description": "Allen 的生活圈：個人資產、每日財經，之後還會有更多專區。",
+ "description": "Allen 的生活圈：個人資產、金融專區，之後還會有更多專區。",
  "lang": "zh-Hant-TW",
  "start_url": "./",
  "scope": "./",
