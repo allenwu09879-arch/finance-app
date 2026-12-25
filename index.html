@@ -346,6 +346,10 @@ body{-webkit-font-smoothing:antialiased;letter-spacing:-.01em;background:var(--p
 .ib,.ub{background:var(--glass);border:0;box-shadow:0 1px 8px rgba(0,0,0,.08),inset 0 0 0 .5px light-dark(rgba(0,0,0,.06),rgba(255,255,255,.14))}
 .ib:hover{background:var(--glass)}.ib:active,.ub:active{transform:scale(.95)}
 .ub{height:44px;border-radius:22px;padding:0 16px 0 13px;color:var(--brand);font-weight:600}
+.ib,.ub{flex:none}.ub{white-space:nowrap}
+/* 手機上方有四顆按鈕，專區裡就不放副標題，標題才不會被擠到換行 */
+@media(max-width:480px){.back:not([hidden])~h1 small{display:none}}
+@media(max-width:360px){.ub{font-size:0;gap:0;width:44px;padding:0;justify-content:center}}
 .hero,.prof{background:none;border:0}
 .prof{padding:14px 20px 8px}.pav{border:0;width:76px;height:76px;background:light-dark(#d1d1d6,#3a3a3c)}.pav i{border-color:var(--page)}
 .prof h2{font-weight:700;letter-spacing:-.02em}.cv-d{font-weight:600;color:var(--mut);opacity:1}.cv-s{color:var(--mut);opacity:1}
@@ -452,6 +456,7 @@ h3.sec{margin:30px 4px 10px}h3.sec::before,.gh h3::before{display:none}
       <a class="ib back" id="back" href="#home" aria-label="回 Allen 首頁" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
       <h1><span id="apptitle">Allen</span><small id="stat">每天晚上 12 點自動更新</small></h1>
       <button class="ub" id="upd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>更新</button>
+      <button class="ib" id="thb"></button>
       <button class="ib" id="pal" aria-label="換顏色"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></button>
     </header>
   </div>
@@ -581,7 +586,19 @@ function applyColor(h){
   s.setProperty('--brd',br);
   root.dataset.color=h.toLowerCase();
 }
-root.dataset.theme=ls.get('brief-theme')||'dark';if(root.dataset.theme=='auto')delete root.dataset.theme;
+// 深色／淺色：上方按鈕一按就換；外觀設定裡還可以選「跟手機」
+const sysDark=matchMedia('(prefers-color-scheme:dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme=='dark':sysDark.matches;
+function applyTheme(){
+  const t=ls.get('brief-theme')||'dark';if(t=='auto')delete root.dataset.theme;else root.dataset.theme=t;
+  const d=isDark();document.querySelector('meta[name=theme-color]').content=d?'#000000':'#f2f2f7';
+  $('thb').setAttribute('aria-label',d?'換成淺色背景':'換成深色背景');
+  $('thb').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/>':'<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/>'}</svg>`;
+}
+const setTheme=t=>{ls.set('brief-theme',t);applyTheme()};
+applyTheme();sysDark.addEventListener('change',applyTheme);
+$('thb').onclick=()=>setTheme(isDark()?'light':'dark');
+
 applyColor(ls.get('brief-hex'));if(ls.get('brief-us')=='1')root.dataset.us='1';
 
 /* ---------- 自選 ---------- */
@@ -997,7 +1014,7 @@ $('pal').onclick=()=>{renderSheet();$('csheet').hidden=false};
 $('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;setColor(b.dataset.h);renderSheet()};
 $('sw').addEventListener('input',e=>{if(e.target.id=='cpick'){applyColor(e.target.value);const l=e.target.closest('.cus');l.querySelector('i').style.background=e.target.value}});
 $('sw').addEventListener('change',e=>{if(e.target.id=='cpick'){setColor(e.target.value);renderSheet()}});
-$('thm').onclick=e=>{const b=e.target.closest('button');if(!b)return;ls.set('brief-theme',b.dataset.th);if(b.dataset.th=='auto')delete root.dataset.theme;else root.dataset.theme=b.dataset.th;renderSheet()};
+$('thm').onclick=e=>{const b=e.target.closest('button');if(!b)return;setTheme(b.dataset.th);renderSheet()};
 $('ud').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.us=='1')root.dataset.us='1';else delete root.dataset.us;ls.set('brief-us',b.dataset.us);renderSheet()};
 const closeSheets=()=>{document.querySelectorAll('.sheet').forEach(s=>s.hidden=true)};
 document.querySelectorAll('.sheet').forEach(s=>s.onclick=e=>{if(e.target==s||e.target.dataset.close)closeSheets()});
