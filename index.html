@@ -1415,25 +1415,26 @@ async function loadJobs(){
   if(curPage()=='jobs')drawJobs();
 }
 const jobDay=s=>/^\d{8}$/.test(s)?`${+s.slice(4,6)}/${+s.slice(6)}`:'';
-// 第一次抓到的三天內標「新」；剛開始使用時全部都是第一次，不標
-const isNew=x=>{const f=String(x.first),d=Date.UTC(+f.slice(0,4),+f.slice(4,6)-1,+f.slice(6)),o=Math.min(...jobs.items.map(i=>+i.first));return +f>o&&Date.now()-d<3*864e5};
+// 第一次抓到的三天內標「新」
+const isNew=x=>{const f=String(x.first),d=Date.UTC(+f.slice(0,4),+f.slice(4,6)-1,+f.slice(6));return Date.now()-d<3*864e5};
 function drawJobs(){
   const old=jobs&&Date.now()/1000-jobs.t>3*86400;
   $('jlist').innerHTML=!jobs?`<p class="empty">${jobsErr?'現在讀不到職缺，請稍後再打開。':'讀取中…'}</p>`:
     (jobs.items.length?`<section class="card">${jobs.items.map(x=>`<a class="row tap jbr" href="${href(x.url)}" target="_blank" rel="noopener"><span class="nm">${isNew(x)?'<span class="pill">新</span> ':''}${esc(x.title)}</span><span class="val"></span><span class="nt">${esc(x.org)}<br>${[x.city,x.pay,x.exp&&x.exp!='無'?'經驗 '+x.exp:'',x.edu].filter(Boolean).map(esc).join(' · ')}<br>${(x.cats||[]).map(c=>JCAT[c]).filter(Boolean).join('、')}${jobDay(x.upd)?' · '+jobDay(x.upd)+' 更新':''}</span></a>`).join('')}</section>`
-      :'<p class="empty">今天沒有符合的職缺，明天會再查一次。</p>')+
-    `<p class="empty">${old?'已經超過三天沒更新，職缺可能有變動。':''}${fmtT(jobs.t)} 更新，從全台 ${money(jobs.total||0)} 筆職缺挑出 ${jobs.items.length} 筆。</p>`;
+      :'<p class="empty">台中目前沒有符合的職缺，每天早上會再查一次。</p>')+
+    `<p class="empty">${old?'已經超過三天沒更新，職缺可能有變動。':''}${fmtT(jobs.t)} 更新，從台中 ${money(jobs.total||0)} 筆職缺挑出 ${jobs.items.length} 筆。</p>`;
 }
 // 104 不支援程式自動讀取，所以只放搜尋連結，由使用者自己點開
 const JOBQ=[['銀行保險通路','保險公司派在銀行通路的服務、輔銷、督導',['銀行保險通路','銀保 通路服務','保險 輔銷']],
  ['經代通路','服務保險經紀人、代理人公司的窗口',['保險 經代通路','保經代 通路服務']],
  ['教育訓練','保險公司內外勤的課程、講師、訓練企劃',['保險 教育訓練','壽險 訓練講師']],
  ['IC 保險顧問','駐點銀行、協助理專的保險顧問',['銀行 保險顧問 IC','Insurance Consultant']]];
-const jobUrl=q=>'https://www.104.com.tw/jobs/search/?keyword='+encodeURIComponent(q);
+// area=6001008000 是 104 的台中市代碼
+const jobUrl=q=>'https://www.104.com.tw/jobs/search/?area=6001008000&keyword='+encodeURIComponent(q);
 function renderJobs(){
-  $('v-jobs').innerHTML=`<section class="hero"><p class="when"><b>找職缺</b> · 保險通路、教育訓練、IC</p></section>
+  $('v-jobs').innerHTML=`<section class="hero"><p class="when"><b>找職缺</b> · 台中的保險通路、教育訓練、IC</p></section>
     <h3 class="sec">台灣就業通 · 每天更新</h3><div id="jlist"></div>
-    <h3 class="sec">到 104 搜尋</h3><p class="empty" style="padding:0 4px">104 不能自動列在這裡，點關鍵字直接看現在的職缺。</p>
+    <h3 class="sec">到 104 搜尋台中職缺</h3><p class="empty" style="padding:0 4px">104 不能自動列在這裡，點關鍵字直接看現在的職缺。</p>
     ${JOBQ.map(([n,d,qs])=>`<h3 class="sec">${n}</h3><section class="card"><p class="empty" style="padding-bottom:4px">${d}</p>${qs.map(q=>`<a class="row tap" style="color:inherit;text-decoration:none" href="${esc(jobUrl(q))}" target="_blank" rel="noopener"><span class="nm">${esc(q)}</span><span class="val"></span></a>`).join('')}</section>`).join('')}
     <p class="fine">搜尋結果由 104 提供，可能還是會出現保險業務員的職缺，看到「承攬」「無底薪」「增員」要留意。每天更新的職缺來自勞動部台灣就業通公開資料，已先排除業務員，一年以上沒更新的也不列。</p>`;
   drawJobs();loadJobs();
