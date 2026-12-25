@@ -434,6 +434,15 @@ h3.sec{margin:30px 4px 10px}h3.sec::before,.gh h3::before{display:none}
 .pc{padding:12px 16px 10px}.pch{position:relative;margin-top:10px;touch-action:pan-y}.pch svg{display:block}.pch text{font:11px var(--f);fill:var(--mut)}.pch .e{font-size:13px;font-weight:600;fill:var(--ink)}
 .pch .g{stroke:var(--rule);stroke-width:1}.pch .l{fill:none;stroke:var(--a-blue);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.pch .a{fill:var(--a-blue);opacity:.1}.pch circle{fill:var(--a-blue);stroke:var(--card);stroke-width:2}.pch .c{stroke:var(--mut);stroke-width:1}
 .ptip{position:absolute;top:-6px;padding:4px 10px;border-radius:10px;background:light-dark(#fff,#3a3a3c);box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:12px;line-height:1.4;pointer-events:none;white-space:nowrap}.ptip b{display:block;font-size:14px;font-weight:600}.ptip span{color:var(--mut)}
+.kl{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));align-items:start}.kl figure{margin:0;padding:12px}
+.kb{display:block;width:100%;padding:0;border:0;background:none}.kb img{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:12px}.kb:active{opacity:.7}
+.kl figcaption{display:flex;align-items:center;gap:12px;padding:10px 4px 0}.kl figcaption span{flex:1}.kl b{display:block;font-weight:600;font-size:16px;overflow-wrap:anywhere}.kl small{color:var(--mut);font-size:13px}
+.kss{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.ks p{margin:0 4px 6px;font-size:13px;color:var(--mut)}
+.sh label.kp{position:relative;display:grid;place-items:center;margin:0;min-height:110px;border-radius:14px;background:var(--bg);overflow:hidden;cursor:pointer;color:var(--brand);font-weight:600;text-align:center}.kp img{display:block;width:100%;max-height:260px;object-fit:contain}.kp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.kp:focus-within{outline:3px solid var(--brand)}
+.ka{display:flex;gap:6px;margin-top:8px}.ka .sbtn{flex:1;padding:0 4px}
+.kview{background:#000;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;padding:calc(env(safe-area-inset-top,0px)*1.5 + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.kvs{position:relative;flex:1;min-height:0;container-type:size}.kvs img{position:absolute;left:50%;top:50%;width:100cqw;height:100cqh;object-fit:contain;transform:translate(-50%,-50%)}.kview.rot .kvs img{width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
+.kvb{display:flex;justify-content:center;gap:10px;padding-top:14px}.kvb button{height:46px;padding:0 20px;border:0;border-radius:23px;background:#2c2c2e;color:#fff;font-weight:600}
 .in.ta{height:auto;padding:12px;line-height:1.5;resize:vertical;font-family:inherit}
 #jbody .yn [aria-pressed=true]{background:light-dark(var(--band),var(--brand));color:light-dark(#fff,#101318)}
 .bkmsg[data-ok="1"]{color:var(--brand)}
@@ -494,6 +503,8 @@ h3.sec{margin:30px 4px 10px}h3.sec::before,.gh h3::before{display:none}
 <div class="sheet" id="dsheet" hidden><div class="sh" role="dialog" aria-label="歷史表現" id="dbody"></div></div>
 <div class="sheet" id="msheet" hidden><div class="sh" role="dialog" aria-label="新增或編輯" id="mbody"></div></div>
 <div class="sheet" id="jsheet" hidden><div class="sh" role="dialog" aria-label="編輯職涯資料" id="jbody"></div></div>
+<div class="sheet" id="ksheet" hidden><div class="sh" role="dialog" aria-label="編輯名片" id="kbody"></div></div>
+<div class="sheet kview" id="kview" role="dialog" aria-label="放大名片" hidden><div class="kvs"><img id="kvimg" alt=""></div><div class="kvb"><button id="kvflip">看背面</button><button id="kvrot">轉方向</button><button id="kvclose">關閉</button></div></div>
 <div class="sheet" id="usheet" hidden><div class="sh" role="dialog" aria-label="更新">
   <h2>要更新什麼？</h2>
   <div class="uopt" style="--ac:var(--a-gold)">
@@ -556,9 +567,10 @@ const ZONES=[
   ['numbers','行情','<path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/>'],
   ['news','今日資訊','<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'],
   ['quiz','考考你','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>']]},
- {id:'career',name:'職涯專區',icon:IC.work,ac:'blue',desc:'我的經歷、我的薪資',card:()=>careerCard(),pages:[
+ {id:'career',name:'職涯專區',icon:IC.work,ac:'blue',desc:'經歷、薪資、名片',card:()=>careerCard(),pages:[
   ['career','我的經歷','<path d="M6 4v16"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="16" r="2"/><path d="M11 7h9M11 16h9"/>',()=>renderCareer()],
-  ['pay','我的薪資','<path d="M4 19h16"/><path d="M4 15h5v-4h5V6h6"/>',()=>renderPay()]]}
+  ['pay','我的薪資','<path d="M4 19h16"/><path d="M4 15h5v-4h5V6h6"/>',()=>renderPay()],
+  ['cards','我的名片','<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.6-1.2 1.5-1.7 2.7-1.7s2.1.5 2.7 1.7M14 10.5h4M14 14h3"/>',()=>renderCards()]]}
 ];
 const PAGES=['home',...ZONES.flatMap(z=>z.pages.map(p=>p[0]))];
 const zoneOf=v=>ZONES.find(z=>z.pages.some(p=>p[0]==v));
@@ -1290,22 +1302,78 @@ function careerCard(){
   return(wm?`<p class="hbig num">${span2(wm)}</p><p class="hsub">工作年資</p>`:'')+(t?`<p class="hsum">${esc(t)}</p>`:'');
 }
 
-/* ---------- 備份：資產、自選、職涯放在同一個檔案 ---------- */
-function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選和職涯。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
+/* ---------- 名片：照片比較大，放在 IndexedDB（只在這台裝置），不佔 localStorage 的空間 ---------- */
+// 每張 {id,name,front,back}，front／back 是 JPEG 的 data URL，back 可以是空字串
+let cards=[],cardErr=false,kEd=null;
+const kdb=()=>new Promise((ok,no)=>{const r=indexedDB.open('allen-cards',1);r.onupgradeneeded=()=>r.result.createObjectStore('cards',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function kTx(mode,fn){const db=await kdb();try{return await new Promise((ok,no)=>{const t=db.transaction('cards',mode),r=fn(t.objectStore('cards'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}}
+const okImg=s=>typeof s=='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+const cleanCards=a=>(Array.isArray(a)?a:[]).filter(x=>x&&okImg(x.front)).map((x,i)=>({id:typeof x.id=='number'&&isFinite(x.id)?x.id:Date.now()+i,name:typeof x.name=='string'?x.name.trim().slice(0,40):'',front:x.front,back:okImg(x.back)?x.back:''}));
+const kReady=kTx('readonly',s=>s.getAll()).then(a=>{cards=cleanCards(a);if(curPage()=='cards')renderCards()}).catch(()=>{cardErr=true;if(curPage()=='cards')renderCards()});
+function renderCards(){
+  $('v-cards').innerHTML=`<section class="hero"><p class="when"><b>我的名片</b> · 只存在這台裝置</p></section>
+    <div class="gh"><h3>名片</h3><button class="sbtn" data-kn="1">＋ 新增</button></div>
+    ${cardErr?'<p class="empty">名片讀不出來，把 app 關掉重開再試一次。</p>':cards.length?`<div class="kl">${cards.map((c,i)=>`<figure class="card"><button class="kb" data-kv="${i}" aria-label="放大${esc(c.name||'名片')}"><img src="${c.front}" alt=""></button><figcaption><span><b>${esc(c.name||'名片')}</b><small>${c.back?'有正反面，點開可以翻面':'點一下放大'}</small></span><button class="sbtn" data-ke="${i}">編輯</button></figcaption></figure>`).join('')}</div>`
+      :'<p class="empty">拍下或選一張自己的名片，正面、背面都可以放。之後點開就會放大，方便拿給別人看。</p>'}
+    <p class="fine">名片照片只存在這台裝置，不會上傳。到「我的經歷」最下面匯出備份，會連名片一起存。</p>`;
+}
+// 讀照片、縮到長邊 2000px；turn 是順時針轉幾個 90 度
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function cardImg(src,turn=0){
+  const i=await loadImg(src),k=Math.min(1,2000/Math.max(i.width,i.height)),w=Math.round(i.width*k),h=Math.round(i.height*k),s=shrink(i,w,h),c=document.createElement('canvas');
+  c.width=turn%2?h:w;c.height=turn%2?w:h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.rotate(turn*Math.PI/2);x.drawImage(s,-w/2,-h/2);
+  const d=c.toDataURL('image/jpeg',.88);if(!okImg(d))throw new Error('encode');return d;
+}
+function openK(i){kEd=i==null?{id:null,name:'',front:'',back:''}:{...cards[i]};renderKS();$('ksheet').hidden=false;$('kbody').scrollTop=0}
+function renderKS(){
+  const slot=(f,l)=>`<div class="ks"><p>${l}</p><label class="kp">${kEd[f]?`<img src="${kEd[f]}" alt="${l}">`:'<span>＋ 拍照或選照片</span>'}<input type="file" accept="image/*" data-kf="${f}" aria-label="${l}照片"></label>${kEd[f]?`<div class="ka"><button class="sbtn" data-kr="${f}">轉 90 度</button><button class="sbtn" data-kx="${f}">移除</button></div>`:''}</div>`;
+  $('kbody').innerHTML=`<h2>${kEd.id==null?'新增':'編輯'}名片</h2><div class="kss">${slot('front','正面')}${slot('back','背面（可不放）')}</div>
+    <label>名稱（可不填）<input class="in" id="kname" maxlength="40" autocomplete="off" placeholder="例如 公司名片" value="${esc(kEd.name)}"></label>
+    <p class="msg" id="kmsg" role="alert"></p><button class="pri" id="ksave">儲存</button>
+    ${kEd.id!=null?'<button class="sbtn del" id="kdel">刪除這張名片</button>':''}<button class="sbtn" data-close="1" style="width:100%;margin-top:8px">取消</button>`;
+}
+async function setSide(f,src,turn){
+  const ed=kEd;ed.name=$('kname').value;$('kmsg').textContent='';
+  try{const d=await cardImg(src,turn);if(kEd!==ed)return;ed.name=$('kname').value;ed[f]=d;renderKS()}catch(e){if(kEd===ed)$('kmsg').textContent='這張照片讀不出來，換一張試試（建議 JPG 或 PNG）。'}
+}
+$('kbody').onchange=async e=>{const f=e.target.dataset.kf,file=e.target.files&&e.target.files[0];if(!f||!file)return;const u=URL.createObjectURL(file);e.target.value='';await setSide(f,u,0);URL.revokeObjectURL(u)};
+$('kbody').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,fail=()=>{b.disabled=false;$('kmsg').textContent='存不進去，可能是空間不夠或瀏覽器在無痕模式。'};
+  if(d.kr)setSide(d.kr,kEd[d.kr],1);
+  else if(d.kx){kEd.name=$('kname').value;kEd[d.kx]='';renderKS()}
+  else if(b.id=='kdel'){if(!confirm('確定刪除這張名片嗎？'))return;const id=kEd.id;b.disabled=true;try{await kTx('readwrite',s=>s.delete(id));cards=cards.filter(c=>c.id!=id);closeSheets();renderCards()}catch(x){fail()}}
+  else if(b.id=='ksave'){
+    if(!kEd.front){$('kmsg').textContent='請先放正面的照片。';return}
+    const c={...kEd,name:$('kname').value.trim(),id:kEd.id??Date.now()};b.disabled=true;
+    try{await kTx('readwrite',s=>s.put(c));const i=cards.findIndex(x=>x.id==c.id);if(i<0)cards.push(c);else cards[i]=c;closeSheets();const y=scrollY;renderCards();scrollTo(0,y);
+      if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(x){fail()}
+  }
+};
+/* 放大看：整個畫面只有名片，點一下翻面，可以轉橫的填滿手機 */
+let kv=null;
+function drawV(){const c=cards[kv.i];$('kvimg').src=kv.back?c.back:c.front;$('kvimg').alt=(c.name||'名片')+(kv.back?'背面':'正面');$('kview').classList.toggle('rot',kv.rot);$('kvflip').hidden=!c.back;$('kvflip').textContent=kv.back?'看正面':'看背面'}
+$('kview').onclick=e=>{const id=e.target.id;if(id=='kvrot')kv.rot=!kv.rot;else if((id=='kvflip'||id=='kvimg')&&cards[kv.i].back)kv.back=!kv.back;else if(id!='kvimg'){closeSheets();return}drawV()};
+$('v-cards').onclick=e=>{const t=e.target.closest('[data-kn],[data-ke],[data-kv]');if(!t)return;const d=t.dataset;
+  if(d.kn)openK();else if(d.ke)openK(+d.ke);else{kv={i:+d.kv,back:false,rot:false};drawV();$('kview').hidden=false;$('kvclose').focus()}};
+
+/* ---------- 備份：資產、自選、職涯、名片放在同一個檔案 ---------- */
+function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯和名片照片。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
     <div class="bk"><button class="sbtn" data-bk="out">匯出備份</button><label class="sbtn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">匯入備份<input type="file" data-bk="in" accept="application/json,.json" hidden></label></div><p class="msg bkmsg"></p></div>`}
 const bkMsg=(ok,m)=>{const p=$('v-'+curPage()).querySelector('.bkmsg');if(p){p.dataset.ok=ok?'1':'';p.textContent=m}};
-document.addEventListener('click',e=>{if(e.target.dataset.bk!='out')return;const pad=n=>String(n).padStart(2,'0'),d=new Date(),name=`finance-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
-  const blob=new Blob([JSON.stringify({app:'finance-app',v:2,me,watch,career},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(true,'已匯出 '+name+'。')});
+document.addEventListener('click',async e=>{if(e.target.dataset.bk!='out')return;await kReady;const pad=n=>String(n).padStart(2,'0'),d=new Date(),name=`finance-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
+  const blob=new Blob([JSON.stringify({app:'finance-app',v:3,me,watch,career,...(cardErr?{}:{cards})},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
 document.addEventListener('change',async e=>{
   if(e.target.dataset.bk!='in'||!e.target.files[0])return;
   try{
     // 只取代檔案裡有的部分：舊備份沒有職涯，匯入時現在的職涯會留著
-    const o=JSON.parse(await e.target.files[0].text()),hasMe=!!(o&&o.me&&Array.isArray(o.me.items)),hasC=!!(o&&o.career&&typeof o.career=='object');if(!hasMe&&!hasC)throw 0;
+    const o=JSON.parse(await e.target.files[0].text()),hasMe=!!(o&&o.me&&Array.isArray(o.me.items)),hasC=!!(o&&o.career&&typeof o.career=='object'),hasK=!!(o&&Array.isArray(o.cards));if(!hasMe&&!hasC&&!hasK)throw 0;
     e.target.value='';
-    if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯'].filter(Boolean).join('和')}資料，確定嗎？`))return;
+    if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯',hasK&&'名片'].filter(Boolean).join('、')}資料，確定嗎？`))return;
     if(hasMe){me=o.me;saveMe();if(Array.isArray(o.watch)){watch=o.watch.filter(w=>w&&typeof w.code=='string');saveWatch();renderNumbers()}}
     if(hasC){career=cleanCareer(o.career);saveCareer()}
-    renderMe();if(curPage()=='career')renderCareer();bkMsg(true,'匯入完成。');
+    let kOk=true;
+    if(hasK){const k=cleanCards(o.cards);try{await kReady;await kTx('readwrite',s=>{s.clear();k.forEach(c=>s.put(c))});cards=k;cardErr=false}catch(x){kOk=false}}
+    renderMe();if(curPage()=='career')renderCareer();bkMsg(kOk,kOk?'匯入完成。':'其他資料匯入完成，但名片存不進去，可能是空間不夠。');
   }catch(x){bkMsg(false,'這個檔案不是正確的備份檔。')}
 });
 renderMe();
@@ -1328,6 +1396,12 @@ function applyPhoto(){
   $('phprev').style.backgroundImage=u?`url("${u}")`:'';$('phprev').style.backgroundPosition='center '+pos;
   $('phdel').disabled=$('phadj').disabled=!u;
 }
+// 分段縮小，避免一次縮太多糊掉
+function shrink(img,W,H){
+  let src=img,w=img.width,h=img.height;
+  while(w/2>=W&&h/2>=H){const t=document.createElement('canvas');t.width=w=Math.round(w/2);t.height=h=Math.round(h/2);const x=t.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);src=t}
+  const c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage(src,0,0,W,H);return c;
+}
 function savePhoto(file){
   if(!file||!/^image\//.test(file.type))return;
   const img=new Image(),url=URL.createObjectURL(file);
@@ -1335,9 +1409,7 @@ function savePhoto(file){
     // 短邊留 900px（圓形大頭貼在 Retina 螢幕上也清楚），分段縮小避免糊掉
     const k=Math.min(1,900/Math.min(img.width,img.height),2000/Math.max(img.width,img.height));
     const W=Math.round(img.width*k),H=Math.round(img.height*k);
-    let src=img,w=img.width,h=img.height;
-    while(w/2>=W&&h/2>=H){const t=document.createElement('canvas');t.width=w=Math.round(w/2);t.height=h=Math.round(h/2);const x=t.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);src=t}
-    const c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d');cx.imageSmoothingQuality='high';cx.drawImage(src,0,0,W,H);
+    const c=shrink(img,W,H);
     URL.revokeObjectURL(url);
     let q=.92,d=c.toDataURL('image/jpeg',q);while(d.length>2500000&&q>.6){q-=.08;d=c.toDataURL('image/jpeg',q)}
     openCrop(d,true);
