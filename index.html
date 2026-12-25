@@ -423,7 +423,7 @@ const seed=JSON.parse($('seed').textContent);
 const ZONES=[
  {id:'me',name:'個人資產',emoji:'💰',ac:'teal',desc:'存款、基金、貸款、信用卡',card:()=>meCard(),pages:[
   ['me','我的資產','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/>',()=>renderMe()]]},
- {id:'daily',name:'每日財經',emoji:'📈',ac:'gold',desc:'行情、今日資訊、考考你，每天更新',card:()=>dailyCard(),pages:[
+ {id:'daily',name:'金融專區',emoji:'📈',ac:'gold',desc:'行情、今日資訊、考考你，每天更新',card:()=>dailyCard(),pages:[
   ['daily','總覽','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',()=>renderDaily()],
   ['numbers','行情','<path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/>'],
   ['news','今日資訊','<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'],
@@ -1071,7 +1071,7 @@ function quickGrid(){
 }
 function dailyCard(){return quickGrid()+`<p class="hsum" style="margin-top:12px">${esc(cur().summary||'')}</p>`}
 
-/* ---------- 每日財經：總覽 ---------- */
+/* ---------- 金融專區：總覽 ---------- */
 function renderDaily(){
   const b=cur(),st=(b.stories||[]).slice(0,3),best=ls.get(bestKey(b.date));
   $('v-daily').innerHTML=`<div class="hgrid">
