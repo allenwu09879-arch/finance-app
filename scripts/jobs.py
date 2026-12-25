@@ -1,4 +1,4 @@
-"""抓勞動部「台灣就業通」公開職缺，挑出保險通路、教育訓練、IC，寫成 jobs.json 給職涯專區讀。只用標準函式庫。
+"""抓勞動部「台灣就業通」公開的台中職缺，挑出保險通路、教育訓練、IC，寫成 jobs.json 給職涯專區讀。只用標準函式庫。
 用法：python3 scripts/jobs.py 輸出檔 [上一次的 jobs.json]
 資料來源：https://data.gov.tw/dataset/44062（政府資料開放授權條款第 1 版）"""
 import datetime, json, re, sys, time, urllib.parse, urllib.request
@@ -7,12 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 API = 'https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?'
 LIMIT = 1000        # 對方規定每次最多 1000 筆
 MAX_AGE = 365       # 超過一年沒更新的職缺多半已經沒在徵，不列
-# 全台三碼郵遞區號（不存在的區號會回傳 0 筆，不影響結果）
-ZIPS = ('100 103-106 108 110-112 114-116 200-212 220-224 226-228 231-239 241-244 247-249 251-253 260-270 272 300 302-308 310-315 '
-        '320 324-328 330 333-338 350-354 356-358 360-369 400-404 406-408 411-414 420-424 426-429 432-439 500 502-516 520-530 '
-        '540-542 544-546 551-553 555-558 600 602-608 611-616 621-625 630-638 640 643 646-649 651-655 700-702 704 708-727 730-737 '
-        '741-745 800-807 811-815 820-833 840 842-849 851 852 880-885 890-896 900-909 911-913 920-929 931 932 940-947 950-959 961-966 '
-        '970-979 981-983')
+# 使用者只要台中：台中市全部的三碼郵遞區號。要加其他縣市就把區號加進來
+ZIPS = '400-404 406-408 411-414 420-424 426-429 432-439'
 
 INS = r'保險|壽險|產險|人壽|保經|保代|銀保|insurance'
 CHANNEL = r'通路|輔銷|銀保|銀行保險|bancassurance'
@@ -89,7 +85,7 @@ def main(out, prev=None):
     bad = [z for z, r in zip(zips, got) if r is None]
     rows = [r for x in got for r in x or []]
     # 抓不完整就不要覆蓋昨天的結果
-    if len(bad) > 5 or len(rows) < 5000:
+    if bad or len(rows) < 500:
         sys.exit(f'資料不完整：{len(bad)} 區失敗，共 {len(rows)} 筆')
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).date()
     items = pick(rows, today, first)
