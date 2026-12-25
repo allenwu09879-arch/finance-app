@@ -443,6 +443,27 @@ h3.sec{margin:30px 4px 10px}h3.sec::before,.gh h3::before{display:none}
 .kview{background:#000;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;padding:calc(env(safe-area-inset-top,0px)*1.5 + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 16px)}
 .kvs{position:relative;flex:1;min-height:0;container-type:size}.kvs img{position:absolute;left:50%;top:50%;width:100cqw;height:100cqh;object-fit:contain;transform:translate(-50%,-50%)}.kview.rot .kvs img{width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
 .kvb{display:flex;justify-content:center;gap:10px;padding-top:14px}.kvb button{height:46px;padding:0 20px;border:0;border-radius:23px;background:#2c2c2e;color:#fff;font-weight:600}
+/* 倒數日專區：顏色一律從 --ac 和主題變數來，換主題會自動跟著變 */
+.dyh{position:relative;overflow:hidden;isolation:isolate;display:block;width:100%;margin:10px 0 0;padding:22px 20px 24px;border:0;border-radius:28px;background:var(--card);color:var(--ink);text-align:center;font:inherit}
+.dyh::before{content:"";position:absolute;z-index:-1;inset:-25% -10% auto;height:120%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 30%,transparent),transparent)}
+button.dyh:active{opacity:.8}
+.dyt{display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:600;line-height:1.35}.dyt b{font-weight:600;overflow-wrap:anywhere}
+.dyd{position:relative;width:min(292px,100%);aspect-ratio:1;margin:14px auto 12px;display:grid;place-content:center}
+.dyd svg{position:absolute;inset:0;width:100%;height:100%}.dyd line{stroke:color-mix(in srgb,var(--ink) 16%,transparent);stroke-width:1.6;stroke-linecap:round}.dyd line.on{stroke:var(--ac);stroke-width:2.4}.dyd circle{fill:var(--ac)}
+.dyd span{display:block;color:var(--mut);font-size:15px}.dyd .dyn{color:var(--ink);font-weight:200;font-size:var(--fs,96px);line-height:1.08;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}.dyd .dyn.t{font-weight:600;letter-spacing:-.02em}
+.dyw{font-size:16px;font-weight:500}.dys,.dyo{display:block;margin-top:2px;font-size:14px;color:var(--mut);line-height:1.55;overflow-wrap:anywhere}.dyo{white-space:pre-line;margin-top:8px}
+.dyg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dyc{display:flex;flex-direction:column;align-items:flex-start;padding:14px 16px 16px;border:0;border-radius:22px;background:var(--card);color:var(--ink);text-align:left;font:inherit}.dyc:active,.dyp:active{opacity:.6}
+.dyc>span{width:100%}.dyc .dyk{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--mut)}
+.dyc .dyv{margin:14px 0 2px;font-size:15px;color:var(--mut);white-space:nowrap}.dyc .dyv b{margin-right:5px;font-weight:300;font-size:44px;line-height:1.05;letter-spacing:-.035em;color:var(--ink)}.dyc .dyv b.t{font-size:28px;font-weight:600;line-height:46px;color:var(--ac)}
+.dyc .dym{margin:4px 0 1px;font-weight:600;font-size:16px;line-height:1.35;overflow-wrap:anywhere}.dyc small{font-size:13px;color:var(--mut);line-height:1.45}
+.dyb{display:block;height:4px;margin-top:auto;border-radius:2px;background:var(--soft);overflow:hidden}.dyc small+.dyb{position:relative;top:4px}.dyc small{margin-bottom:10px}.dyb i{display:block;height:100%;border-radius:2px;background:var(--ac)}
+.dyp{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);text-align:left;font:inherit}.dyp:last-child{border:0}
+.dyp b{display:block;font-weight:500;font-size:16px;line-height:1.35;overflow-wrap:anywhere}.dyp small{color:var(--mut);font-size:13px}.dyp>span:last-child{color:var(--mut);font-size:14px;white-space:nowrap}
+.dya{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}.dya button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border:0;border-radius:18px;background:var(--card);color:var(--ink);font-size:13px;font-weight:500}.dya .icn{width:32px;height:32px}
+#dybody .dya button{background:var(--bg)}.dya button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ac)}
+.sh .seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.dyx{margin:8px 4px 0;font-size:13px;color:var(--mut);line-height:1.5}
+@media(min-width:900px){.dyh{padding:32px}.dyg{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.dye{max-width:520px}}
 .in.ta{height:auto;padding:12px;line-height:1.5;resize:vertical;font-family:inherit}
 #jbody .yn [aria-pressed=true]{background:light-dark(var(--band),var(--brand));color:light-dark(#fff,#101318)}
 .bkmsg[data-ok="1"]{color:var(--brand)}
@@ -503,6 +524,7 @@ h3.sec{margin:30px 4px 10px}h3.sec::before,.gh h3::before{display:none}
 <div class="sheet" id="dsheet" hidden><div class="sh" role="dialog" aria-label="歷史表現" id="dbody"></div></div>
 <div class="sheet" id="msheet" hidden><div class="sh" role="dialog" aria-label="新增或編輯" id="mbody"></div></div>
 <div class="sheet" id="jsheet" hidden><div class="sh" role="dialog" aria-label="編輯職涯資料" id="jbody"></div></div>
+<div class="sheet" id="dysheet" hidden><div class="sh" role="dialog" aria-label="編輯日子" id="dybody"></div></div>
 <div class="sheet" id="ksheet" hidden><div class="sh" role="dialog" aria-label="編輯名片" id="kbody"></div></div>
 <div class="sheet kview" id="kview" role="dialog" aria-label="放大名片" hidden><div class="kvs"><img id="kvimg" alt=""></div><div class="kvb"><button id="kvflip">看背面</button><button id="kvrot">轉方向</button><button id="kvclose">關閉</button></div></div>
 <div class="sheet" id="usheet" hidden><div class="sh" role="dialog" aria-label="更新">
@@ -557,6 +579,7 @@ const seed=JSON.parse($('seed').textContent);
    pages：專區裡的分頁 [網址代號, 名稱, 圖示的 SVG, 打開時要跑的函式（可不填）]，第一頁是專區入口 */
 const IC={wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/>',chart:'<path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/>',
  news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>'};
+IC.days='<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15.2l2.2 2.1 4-4"/>';
 IC.work='<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 13h18"/>';
 const icn=(d,ac)=>`<span class="icn" aria-hidden="true"${ac?` style="--ac:var(--a-${ac})"`:''}><svg viewBox="0 0 24 24">${d}</svg></span>`;
 const ZONES=[
@@ -570,7 +593,9 @@ const ZONES=[
  {id:'career',name:'職涯專區',icon:IC.work,ac:'blue',desc:'經歷、薪資、名片',card:()=>careerCard(),pages:[
   ['career','我的經歷','<path d="M6 4v16"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="16" r="2"/><path d="M11 7h9M11 16h9"/>',()=>renderCareer()],
   ['pay','我的薪資','<path d="M4 19h16"/><path d="M4 15h5v-4h5V6h6"/>',()=>renderPay()],
-  ['cards','我的名片','<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.6-1.2 1.5-1.7 2.7-1.7s2.1.5 2.7 1.7M14 10.5h4M14 14h3"/>',()=>renderCards()]]}
+  ['cards','我的名片','<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.6-1.2 1.5-1.7 2.7-1.7s2.1.5 2.7 1.7M14 10.5h4M14 14h3"/>',()=>renderCards()]]},
+ {id:'days',name:'倒數日專區',icon:IC.days,ac:'violet',desc:'重要的日子，還有幾天',card:()=>daysCard(),pages:[
+  ['days','倒數日',IC.days,()=>renderDays()]]}
 ];
 const PAGES=['home',...ZONES.flatMap(z=>z.pages.map(p=>p[0]))];
 const zoneOf=v=>ZONES.find(z=>z.pages.some(p=>p[0]==v));
@@ -1356,24 +1381,148 @@ $('kview').onclick=e=>{const id=e.target.id;if(id=='kvrot')kv.rot=!kv.rot;else i
 $('v-cards').onclick=e=>{const t=e.target.closest('[data-kn],[data-ke],[data-kv]');if(!t)return;const d=t.dataset;
   if(d.kn)openK();else if(d.ke)openK(+d.ke);else{kv={i:+d.kv,back:false,rot:false};drawV();$('kview').hidden=false;$('kvclose').focus()}};
 
-/* ---------- 備份：資產、自選、職涯、名片放在同一個檔案 ---------- */
-function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯和名片照片。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
+/* ---------- 倒數日專區 ---------- */
+// 只存在這台裝置的 brief-days：[{n 名稱,d "2027-02-06",r 算法,c 種類,note,pin 放最上面,at 新增那天}]
+// r：once 倒數一次、year 每年重複、since 從那天起累積
+const DT={bday:['生日','rose','<path d="M4 20h16M5 20v-7.5h14V20M5 16c1.8 0 1.8 1.2 3.5 1.2S10.2 16 12 16s1.8 1.2 3.5 1.2S17.2 16 19 16"/><path d="M12 12.5V9M12 6.5V4.5"/>','year'],
+  love:['紀念日','violet','<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>','year'],
+  trip:['旅行','sky','<path d="M21 4L3 11.2l6.2 2.6L12 20z"/><path d="M21 4L9.2 13.8"/>','once'],
+  goal:['考試・目標','orange','<path d="M6 21V4"/><path d="M6 5h11.5l-2.3 4 2.3 4H6"/>','once'],
+  fest:['節日','gold','<path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.7 2.7M15.3 15.3L18 18M6 18l2.7-2.7M15.3 8.7L18 6"/>','once'],
+  other:['其他','teal','<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.7-5 2.7 1.1-5.5L4 9.7 9.6 9z"/>','once']};
+const DR={once:['倒數一次','適合旅行、考試。日子過了會移到「已經過了」。'],year:['每年重複','適合生日、週年。填最早那一天（例如出生日期），會順便算今年是幾歲、第幾週年。'],since:['累積天數','適合在一起、到職的那一天。會一直往上數，並提醒下一個整數日或週年。']};
+const pad2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const dOf=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const okDay=s=>/^(19|20|21)\d{2}-\d{2}-\d{2}$/.test(s)&&ymd(dOf(s))==s;
+// 沒有日期選擇器的瀏覽器會變成打字，所以 2027/2/6 也接受
+const toDay=s=>{const m=/^(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*日?$/.exec(String(s??'').trim()),v=m?`${m[1]}-${pad2(m[2])}-${pad2(m[3])}`:'';return okDay(v)?v:''};
+const cleanDays=a=>{let pin=false;return(Array.isArray(a)?a:[]).filter(x=>x&&typeof x=='object'&&typeof x.n=='string'&&x.n.trim()&&typeof x.d=='string'&&okDay(x.d)).map(x=>{
+  const p=x.pin===true&&!pin;pin=pin||p;
+  return{n:x.n.trim().slice(0,30),d:x.d,r:Object.hasOwn(DR,x.r)?x.r:'once',c:Object.hasOwn(DT,x.c)?x.c:'other',note:typeof x.note=='string'?x.note.trim().slice(0,200):'',pin:p,at:typeof x.at=='string'&&okDay(x.at)?x.at:ymd(new Date())}})};
+let days=(()=>{try{return cleanDays(JSON.parse(ls.get('brief-days')||'null'))}catch(e){return[]}})();
+// 某一年的同月同日；2/29 在平年算 2/28
+const inYear=(d,y)=>new Date(y,d.getMonth(),Math.min(d.getDate(),new Date(y,d.getMonth()+1,0).getDate()));
+const gap=(a,b)=>Math.round((b-a)/864e5);
+const dayS=d=>`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 星期${'日一二三四五六'[d.getDay()]}`;
+const dayT=d=>`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}（${'日一二三四五六'[d.getDay()]}）`;
+// 兩天之間是幾年幾個月幾天；不到一個月就不用換算
+function span3(a,b){
+  let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();
+  const add=n=>inYear(new Date(2000,(a.getMonth()+n)%12,a.getDate()),a.getFullYear()+Math.floor((a.getMonth()+n)/12));
+  if(add(m)>b)m--;if(m<1)return'';const d=gap(add(m),b);
+  return[span2(m),d?d+' 天':''].filter(Boolean).join(' ');
+}
+// 算出畫面要用的：k 還有／已經／過了、n 天數、on 顯示的日期、p 進度 0～1、tag 補充
+function dayInfo(x){
+  const t=today0(),d=dOf(x.d),y=t.getFullYear();
+  if(x.r=='since'&&d<=t){
+    const n=gap(d,t),N=Math.floor(n/100)*100,yr=[y-1,y,y+1].filter(k=>k>=d.getFullYear()).map(k=>[gap(d,inYear(d,k)),`滿 ${k-d.getFullYear()} 年`]);
+    const nx=[[N+100,`滿 ${money(N+100)} 天`],...yr.filter(z=>z[0]>n)].sort((a,b)=>a[0]-b[0])[0],pv=Math.max(N,...yr.filter(z=>z[0]<=n).map(z=>z[0]));
+    const hit=n>0&&(yr.find(z=>z[0]==n)||(n%100==0?[n,`滿 ${money(n)} 天`]:0));
+    return{k:'已經',n,on:d,since:true,p:(n-pv)/(nx[0]-pv),long:span3(d,t),tag:hit?`今天${hit[1]}`:`再 ${nx[0]-n} 天${nx[1]}`};
+  }
+  if(x.r=='year'){
+    let on=d;if(d<t){on=inYear(d,y);if(on<t)on=inYear(d,y+1)}
+    const n=gap(t,on),k=on.getFullYear()-d.getFullYear(),from=inYear(d,on.getFullYear()-1);
+    return{k:'還有',n,on,p:1-n/Math.max(n,gap(from,on)),long:span3(t,on),tag:k>0?(x.c=='bday'?`滿 ${k} 歲`:x.c=='love'?`${k} 週年`:`第 ${k+1} 年`):''};
+  }
+  const n=gap(t,d);if(n<0)return{k:'過了',n:-n,on:d,past:true,p:1,long:span3(d,t),tag:''};
+  const all=gap(dOf(x.at),d);return{k:'還有',n,on:d,p:n==0?1:all>0?Math.max(0,1-n/all):0,long:span3(t,d),tag:''};
+}
+// 依序：接下來（近的在前）、累積中、已經過了（最近的在前）；top 是放在最上面的那一個
+function daySort(){
+  const L=days.map((x,i)=>({x,i,f:dayInfo(x)})),up=L.filter(z=>!z.f.since&&!z.f.past).sort((a,b)=>a.f.n-b.f.n),si=L.filter(z=>z.f.since).sort((a,b)=>b.f.n-a.f.n),past=L.filter(z=>z.f.past).sort((a,b)=>a.f.n-b.f.n);
+  const top=L.find(z=>z.x.pin&&!z.f.past)||up[0]||si[0]||null,not=z=>z!==top;
+  return{top,up:up.filter(not),si:si.filter(not),past};
+}
+// 一圈 72 格的刻度，亮起來的是已經走過的部分
+function dial(p){
+  const N=72,on=Math.max(1,Math.round(p*N)),L=[];
+  for(let i=0;i<N;i++){const a=i/N*2*Math.PI,s=Math.sin(a),c=-Math.cos(a),r=i%6?134:130;L.push(`<line${i<on?` class="on" style="opacity:${(.35+.65*(i+1)/on).toFixed(2)}"`:''} x1="${(150+s*r).toFixed(1)}" y1="${(150+c*r).toFixed(1)}" x2="${(150+s*142).toFixed(1)}" y2="${(150+c*142).toFixed(1)}"/>`)}
+  const a=(on-1)/N*2*Math.PI;return`<svg viewBox="0 0 300 300" aria-hidden="true">${L.join('')}<circle cx="${(150+Math.sin(a)*122).toFixed(1)}" cy="${(150-Math.cos(a)*122).toFixed(1)}" r="3.5"/></svg>`;
+}
+const bigN=f=>f.n==0?`<span class="dyn t" style="--fs:44px">${f.since?'第一天':'就是今天'}</span>`:`<span>${f.k}</span><span class="dyn" style="--fs:${[0,112,112,100,72,62][String(f.n).length]||54}px">${money(f.n)}</span><span>天</span>`;
+const heroIn=(x,f)=>`<span class="dyt">${icn(DT[x.c][2],DT[x.c][1])}<b>${esc(x.n)}</b></span><span class="dyd">${dial(f.p)}${bigN(f)}</span>
+  <span class="dyw">${dayS(f.on)}</span>${[f.tag,f.n&&f.long?(f.since?'一共 ':'還有 ')+f.long:''].filter(Boolean).length?`<span class="dys">${[f.tag,f.n&&f.long?(f.since?'一共 ':'也就是 ')+f.long:''].filter(Boolean).join(' · ')}</span>`:''}${x.note?`<span class="dyo">${esc(x.note)}</span>`:''}`;
+const dayTile=({x,i,f})=>`<button class="dyc" data-de="${i}" style="--ac:var(--a-${DT[x.c][1]})"><span class="dyk">${f.n?f.k:f.since?'開始':'今天'}${icn(DT[x.c][2],DT[x.c][1])}</span><span class="dyv">${f.n?`<b class="num"${f.n>9999?' style="font-size:34px"':''}>${money(f.n)}</b>天`:`<b class="t">${f.since?'第一天':'就是今天'}</b>`}</span>
+  <span class="dym">${esc(x.n)}</span><small>${dayT(f.on)}${f.tag?'<br>'+f.tag:''}</small><span class="dyb"><i style="width:${Math.max(3,f.p*100).toFixed(1)}%"></i></span></button>`;
+function renderDays(){
+  const {top,up,si,past}=daySort(),y=today0().getFullYear()+1;
+  const kinds=`<div class="dya">${Object.entries(DT).map(([k,v])=>`<button data-dn="${k}">${icn(v[2],v[1])}${v[0]}</button>`).join('')}</div>`;
+  // 還沒有資料時，先用下一個元旦示範
+  const ny={n:`${y} 年元旦`,d:`${y}-01-01`,r:'once',c:'fest',note:'',at:`${y-1}-01-01`};
+  $('v-days').innerHTML=(top?`<button class="dyh" data-de="${top.i}" style="--ac:var(--a-${DT[top.x.c][1]})">${heroIn(top.x,top.f)}</button>`:`<div class="dyh" style="--ac:var(--a-gold)">${heroIn(ny,dayInfo(ny))}</div>`)+
+    (days.length?`<div class="gh"><h3>${up.length?'接下來':si.length?'累積中':'我的日子'}</h3><button class="sbtn" data-dn="1">＋ 新增</button></div>`+
+      (up.length?`<div class="dyg">${up.map(dayTile).join('')}</div>`:'')+
+      (si.length?`${up.length?'<h3 class="sec">累積中</h3>':''}<div class="dyg">${si.map(dayTile).join('')}</div>`:'')+
+      (!up.length&&!si.length?`<p class="empty">${top?'再加一個日子，會依時間排在這裡。':'目前沒有還沒到的日子，按「新增」加一個。'}</p>`:'')+
+      (past.length?`<h3 class="sec">已經過了</h3><section class="card">${past.map(({x,i,f})=>`<button class="dyp" data-de="${i}">${icn(DT[x.c][2],DT[x.c][1])}<span><b>${esc(x.n)}</b><small>${dayT(f.on)}</small></span><span class="num">${money(f.n)} 天前</span></button>`).join('')}</section>`:'')
+    :`<h3 class="sec">加入第一個重要的日子</h3><div class="dye">${kinds}</div>`)+
+    `<h3 class="sec">備份</h3>${backupCard()}<p class="fine">日子只存在這台裝置的瀏覽器，不會上傳。</p>`;
+}
+let dyEd=null,dyR=false;
+function openD(k,c){
+  dyEd=k??null;dyR=k!=null;const x=k!=null?days[k]:{n:'',d:'',r:DT[c][3],c,note:'',pin:false};
+  $('dybody').innerHTML=`<h2>${k!=null?'編輯':'新增'}日子</h2><label>種類</label><div class="dya" id="dyc">${Object.entries(DT).map(([t,v])=>`<button data-c="${t}" aria-pressed="${t==x.c}" style="--ac:var(--a-${v[1]})">${icn(v[2],v[1])}${v[0]}</button>`).join('')}</div>
+    <label>名稱<input class="in" id="dyn" maxlength="30" autocomplete="off" placeholder="例如 去東京玩、媽媽生日" value="${esc(x.n)}"></label>
+    <label>日期<input class="in" id="dyd" type="date" min="1900-01-01" max="2199-12-31" placeholder="例如 2027-02-06" value="${x.d}"></label>
+    <label>怎麼算</label><div class="seg s3" id="dyr">${Object.entries(DR).map(([r,v])=>`<button data-r="${r}" aria-pressed="${r==x.r}">${v[0]}</button>`).join('')}</div><p class="dyx" id="dyx">${DR[x.r][1]}</p>
+    <label>放在最上面的大圓盤</label><div class="seg" id="dyp"><button data-p="1" aria-pressed="${x.pin}">固定這一個</button><button data-p="0" aria-pressed="${!x.pin}">自動選最近的</button></div>
+    <label>備註（可不填）<textarea class="in ta" id="dyo" rows="2" maxlength="200" placeholder="例如 早上 9 點的飛機">${esc(x.note)}</textarea></label>
+    <p class="msg" id="dymsg" role="alert"></p><button class="pri" id="dysave">儲存</button>
+    ${k!=null?'<button class="sbtn del" id="dydel">刪除這個日子</button>':''}<button class="sbtn" data-close="1" style="width:100%;margin-top:8px">取消</button>`;
+  $('dysheet').hidden=false;$('dybody').scrollTop=0;
+}
+const dPick=(id,b)=>{$(id).querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z==b));if(id=='dyr')$('dyx').textContent=DR[b.dataset.r][1]};
+const dOn=(id,k)=>$(id).querySelector('[aria-pressed=true]').dataset[k];
+function dSave(L){
+  const v=cleanDays(L);if(!ls.set('brief-days',JSON.stringify(v))){$('dymsg').textContent='存不進去，可能是空間不夠或瀏覽器在無痕模式。';return}
+  days=v;closeSheets();const y=scrollY;renderDays();scrollTo(0,y);
+}
+$('dybody').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.c){dPick('dyc',b);if(!dyR)dPick('dyr',$('dyr').querySelector(`[data-r=${DT[d.c][3]}]`))}
+  else if(d.r){dyR=true;dPick('dyr',b)}
+  else if(d.p)dPick('dyp',b);
+  else if(b.id=='dydel'){if(confirm('確定刪除這個日子嗎？'))dSave(days.filter((_,i)=>i!=dyEd))}
+  else if(b.id=='dysave'){
+    const n=$('dyn').value.trim(),day=toDay($('dyd').value);
+    if(!n){$('dymsg').textContent='請填名稱。';return}
+    if(!day){$('dymsg').textContent='請選日期，例如 2027-02-06。';return}
+    const o={n,d:day,r:dOn('dyr','r'),c:dOn('dyc','c'),note:$('dyo').value,pin:dOn('dyp','p')=='1',at:dyEd!=null?days[dyEd].at:ymd(new Date())};
+    const L=days.map(x=>o.pin?{...x,pin:false}:x);if(dyEd!=null)L[dyEd]=o;else L.push(o);dSave(L);
+  }
+};
+$('v-days').onclick=e=>{const t=e.target.closest('[data-de],[data-dn]');if(!t)return;if(t.dataset.de)openD(+t.dataset.de);else openD(null,Object.hasOwn(DT,t.dataset.dn)?t.dataset.dn:'trip')};
+function daysCard(){
+  const {top,up,si}=daySort();if(!top)return'<p class="hsub">還沒有日子。點進來加上生日、旅行或紀念日，就會開始倒數。</p>';
+  const s=f=>f.n?`${f.k} ${money(f.n)} 天`:f.since?'第一天':'就是今天';
+  return`<p class="hbig num">${s(top.f)}</p><p class="hsub">${esc(top.x.n)} · ${dayT(top.f.on)}</p>${[...up,...si].slice(0,2).map(z=>`<p class="hsub" style="margin-top:6px">${esc(z.x.n)} · ${s(z.f)}</p>`).join('')}`;
+}
+// app 一直開著也會在換日後重算
+let dayNow=ymd(new Date());
+const dayTick=()=>{const t=ymd(new Date());if(t==dayNow)return;dayNow=t;const v=curPage();if(v=='days')renderDays();else if(v=='home')renderHome()};
+setInterval(dayTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayTick()});
+
+/* ---------- 備份：資產、自選、職涯、名片、倒數日放在同一個檔案 ---------- */
+function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯、名片照片和倒數日。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
     <div class="bk"><button class="sbtn" data-bk="out">匯出備份</button><label class="sbtn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">匯入備份<input type="file" data-bk="in" accept="application/json,.json" hidden></label></div><p class="msg bkmsg"></p></div>`}
 const bkMsg=(ok,m)=>{const p=$('v-'+curPage()).querySelector('.bkmsg');if(p){p.dataset.ok=ok?'1':'';p.textContent=m}};
 document.addEventListener('click',async e=>{if(e.target.dataset.bk!='out')return;await kReady;const pad=n=>String(n).padStart(2,'0'),d=new Date(),name=`finance-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
-  const blob=new Blob([JSON.stringify({app:'finance-app',v:3,me,watch,career,...(cardErr?{}:{cards})},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
+  const blob=new Blob([JSON.stringify({app:'finance-app',v:4,me,watch,career,days,...(cardErr?{}:{cards})},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
 document.addEventListener('change',async e=>{
   if(e.target.dataset.bk!='in'||!e.target.files[0])return;
   try{
     // 只取代檔案裡有的部分：舊備份沒有職涯，匯入時現在的職涯會留著
-    const o=JSON.parse(await e.target.files[0].text()),hasMe=!!(o&&o.me&&Array.isArray(o.me.items)),hasC=!!(o&&o.career&&typeof o.career=='object'),hasK=!!(o&&Array.isArray(o.cards));if(!hasMe&&!hasC&&!hasK)throw 0;
+    const o=JSON.parse(await e.target.files[0].text()),hasMe=!!(o&&o.me&&Array.isArray(o.me.items)),hasC=!!(o&&o.career&&typeof o.career=='object'),hasK=!!(o&&Array.isArray(o.cards)),hasD=!!(o&&Array.isArray(o.days));if(!hasMe&&!hasC&&!hasK&&!hasD)throw 0;
     e.target.value='';
-    if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯',hasK&&'名片'].filter(Boolean).join('、')}資料，確定嗎？`))return;
+    if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯',hasK&&'名片',hasD&&'倒數日'].filter(Boolean).join('、')}資料，確定嗎？`))return;
     if(hasMe){me=o.me;saveMe();if(Array.isArray(o.watch)){watch=o.watch.filter(w=>w&&typeof w.code=='string');saveWatch();renderNumbers()}}
     if(hasC){career=cleanCareer(o.career);saveCareer()}
+    if(hasD){days=cleanDays(o.days);ls.set('brief-days',JSON.stringify(days))}
     let kOk=true;
     if(hasK){const k=cleanCards(o.cards);try{await kReady;await kTx('readwrite',s=>{s.clear();k.forEach(c=>s.put(c))});cards=k;cardErr=false}catch(x){kOk=false}}
-    renderMe();if(curPage()=='career')renderCareer();bkMsg(kOk,kOk?'匯入完成。':'其他資料匯入完成，但名片存不進去，可能是空間不夠。');
+    renderMe();if(curPage()=='career')renderCareer();if(curPage()=='days')renderDays();bkMsg(kOk,kOk?'匯入完成。':'其他資料匯入完成，但名片存不進去，可能是空間不夠。');
   }catch(x){bkMsg(false,'這個檔案不是正確的備份檔。')}
 });
 renderMe();
@@ -1486,7 +1635,7 @@ function renderHome(){
     <div class="hgrid"><h2 class="sec">我的生活圈</h2>
       ${ZONES.map(z=>`<a class="hcard zcard" href="#${z.pages[0][0]}" style="--ac:var(--a-${z.ac})"><div class="zh"><i aria-hidden="true"><svg viewBox="0 0 24 24">${z.icon}</svg></i><div><h3>${esc(z.name)}</h3><p>${esc(z.desc)}</p></div></div>${z.card?z.card():''}</a>`).join('')}
     </div>
-    <p class="fine">大頭貼、資產和職涯資料只存在這台裝置。行情與新聞只供學習參考，不是投資建議。</p>`;
+    <p class="fine">大頭貼、資產、職涯和倒數日資料只存在這台裝置。行情與新聞只供學習參考，不是投資建議。</p>`;
 }
 function meCard(){
   if(!me.items.length)return'<p class="hsub">還沒有資料。點進來新增現金、定存、基金、貸款或信用卡，就能看到淨資產和到期提醒。</p>';
