@@ -658,10 +658,11 @@ const ZONES=[
   ['numbers','行情','<path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/>'],
   ['news','今日資訊','<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'],
   ['quiz','考考你','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>']]},
- {id:'career',name:'職涯專區',icon:IC.work,ac:'blue',desc:'經歷、薪資、名片',card:()=>careerCard(),pages:[
+ {id:'career',name:'職涯專區',icon:IC.work,ac:'blue',desc:'經歷、薪資、名片、找職缺',card:()=>careerCard(),pages:[
   ['career','我的經歷','<path d="M6 4v16"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="16" r="2"/><path d="M11 7h9M11 16h9"/>',()=>renderCareer()],
   ['pay','我的薪資','<path d="M4 19h16"/><path d="M4 15h5v-4h5V6h6"/>',()=>renderPay()],
-  ['cards','我的名片','<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.6-1.2 1.5-1.7 2.7-1.7s2.1.5 2.7 1.7M14 10.5h4M14 14h3"/>',()=>renderCards()]]},
+  ['cards','我的名片','<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.6-1.2 1.5-1.7 2.7-1.7s2.1.5 2.7 1.7M14 10.5h4M14 14h3"/>',()=>renderCards()],
+  ['jobs','找職缺','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',()=>renderJobs()]]},
  {id:'days',name:'倒數日專區',icon:IC.days,ac:'violet',desc:'重要的日子，還有幾天',card:()=>daysCard(),pages:[
   ['days','倒數日',IC.days,()=>renderDays()]]}
 ];
@@ -1400,6 +1401,18 @@ function careerCard(){
   if(!career.items.length)return'<p class="hsub">還沒有資料。點進來加上工作、學歷和薪資，就能看到完整的經歷。</p>';
   const wm=workMonths(),t=jobTitle();
   return(wm?`<p class="hbig num">${span2(wm)}</p><p class="hsub">工作年資</p>`:'')+(t?`<p class="hsum">${esc(t)}</p>`:'');
+}
+
+/* ---------- 找職缺：104 不支援程式自動讀取，所以只放搜尋連結，由使用者自己點開 ---------- */
+const JOBQ=[['銀行保險通路','保險公司派在銀行通路的服務、輔銷、督導',['銀行保險通路','銀保 通路服務','保險 輔銷']],
+ ['經代通路','服務保險經紀人、代理人公司的窗口',['保險 經代通路','保經代 通路服務']],
+ ['教育訓練','保險公司內外勤的課程、講師、訓練企劃',['保險 教育訓練','壽險 訓練講師']],
+ ['IC 保險顧問','駐點銀行、協助理專的保險顧問',['銀行 保險顧問 IC','Insurance Consultant']]];
+const jobUrl=q=>'https://www.104.com.tw/jobs/search/?keyword='+encodeURIComponent(q);
+function renderJobs(){
+  $('v-jobs').innerHTML=`<section class="hero"><p class="when"><b>找職缺</b> · 104 人力銀行</p><p class="hsub">點一個關鍵字，直接看 104 上現在的職缺。</p></section>
+    ${JOBQ.map(([n,d,qs])=>`<h3 class="sec">${n}</h3><section class="card"><p class="empty" style="padding-bottom:4px">${d}</p>${qs.map(q=>`<a class="row tap" style="color:inherit;text-decoration:none" href="${esc(jobUrl(q))}" target="_blank" rel="noopener"><span class="nm">${esc(q)}</span><span class="val"></span></a>`).join('')}</section>`).join('')}
+    <p class="fine">搜尋結果由 104 提供，可能還是會出現保險業務員的職缺，看到「承攬」「無底薪」「增員」要留意。</p>`;
 }
 
 /* ---------- 名片：照片比較大，放在 IndexedDB（只在這台裝置），不佔 localStorage 的空間 ---------- */
