@@ -17,7 +17,7 @@ Allen 的生活圈 app（PWA）。首頁是各個專區的入口，目前有：
 
 ## 新增專區
 專區都登記在 `index.html` 的 `ZONES` 陣列。加一筆之後，首頁卡片、選單、分頁和網址都會自動出現：
-1. 在 `ZONES` 加 `{id, name, emoji, ac, desc, card, pages}`，欄位說明在陣列上方的註解。
+1. 在 `ZONES` 加 `{id, name, icon, ac, desc, card, pages}`，欄位說明在陣列上方的註解。
 2. 每個分頁寫一個畫面函式，把內容放進自動建立的 `$('v-網址代號')`，並填在 `pages` 那一列的第四個欄位。
 3. 網址代號不能和其他專區重複；舊的 `#me`、`#numbers`、`#news`、`#quiz` 不要改名。
 4. 把 `sw.js` 的 `VER` 加一號，手機才會換到新版。
