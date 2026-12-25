@@ -1,7 +1,7 @@
 {
- "name": "Allen生活圈",
- "short_name": "Allen生活圈",
- "description": "Allen 的生活圈：每日行情、白話新聞、考考你，還有自己的資產管理。",
+ "name": "Allen",
+ "short_name": "Allen",
+ "description": "Allen 的生活圈：個人資產、每日財經，之後還會有更多專區。",
  "lang": "zh-Hant-TW",
  "start_url": "./",
  "scope": "./",

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Allen生活圈</title>
+<title>Allen</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Allen生活圈">
+<meta name="apple-mobile-web-app-title" content="Allen">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -190,7 +190,7 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
 .tr{position:relative;height:14px;background:linear-gradient(var(--rule),var(--rule)) 50% 0/1px 100% no-repeat}
 .tr i{position:absolute;top:0;bottom:0;border-radius:3px}
 .tr i.up{background:var(--up)}.tr i.dn{background:var(--dn)}.tr i.nu,.tr i:not([class]),.tr i[class=""]{background:var(--mut)}
-.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);background:light-dark(rgba(255,255,255,.94),rgba(16,19,24,.92));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs{position:sticky;bottom:0;z-index:5;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:light-dark(rgba(255,255,255,.94),rgba(16,19,24,.92));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;color:var(--mut);text-decoration:none;font-size:12px}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tabs a[aria-current=page]{color:var(--brand);font-weight:700}
@@ -267,7 +267,7 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
 .msg:empty{display:none}
 @media(max-width:420px){.boards{grid-template-columns:minmax(0,1fr)}.sumrow{gap:6px}.sumrow div{padding:7px 6px}.sumrow b{font-size:13px}.add2{grid-template-columns:96px minmax(0,1fr)}.add2 .sbtn{grid-column:1/-1}}
 
-/* ---------- Allen生活圈：首頁、照片 ---------- */
+/* ---------- Allen：首頁、專區、照片 ---------- */
 .av{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid color-mix(in srgb,var(--brand) 60%,transparent)}
 .side-brand{display:none}
 .prof{display:flex;align-items:center;gap:16px;margin:0 -16px;padding:18px 16px 22px;background:radial-gradient(120% 100% at 90% 0%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 60%),var(--band);color:var(--on);border-bottom:1px solid light-dark(transparent,var(--rule))}
@@ -293,6 +293,15 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
 .hlist{margin:0;padding-left:18px;color:var(--mut);font-size:14px}.hlist li{margin:3px 0}
 .hbig{margin:0;font:800 28px "Inter Tight",sans-serif}.hbig small{font-size:14px;color:var(--mut);font-weight:400}
 .hsub{margin:4px 0 6px;color:var(--mut);font-size:14px}
+.back{margin-left:-8px;flex:none;text-decoration:none}
+.navl{display:contents}
+.tabs a.z,.tabs a.sub:not(.on){display:none}.tabs.solo{display:none}
+.zcard{padding:16px 16px 14px;border-radius:20px}
+.zh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.zh i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font-style:normal;font-size:23px;background:color-mix(in srgb,var(--ac) 16%,transparent)}
+.zh h3{display:block;margin:0;font:900 18px/1.3 "Noto Sans TC",sans-serif}.zh p{margin:1px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
+.zh>div{flex:1}.zh::after{content:"›";flex:none;font-size:26px;line-height:1;color:var(--ac)}
+.hgrid h2.sec{grid-column:1/-1;margin:4px 2px -2px;font:900 17px/1.3 "Noto Sans TC",sans-serif}
 .phrow{display:flex;gap:12px;align-items:flex-start}
 #thm,#phpos{grid-template-columns:repeat(3,minmax(0,1fr))}.phrow>div{flex:1;min-width:0}
 .phprev{flex:none;width:76px;height:76px;border-radius:50%;background:var(--soft) center/cover no-repeat;border:1px solid var(--rule)}
@@ -306,10 +315,14 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
   .view>*:not(.hero):not(.prof){max-width:1080px;margin-left:auto;margin-right:auto}
   .hero,.prof{margin:0 calc(-1*clamp(24px,3vw,48px));padding-left:clamp(24px,3vw,48px);padding-right:clamp(24px,3vw,48px)}
   .hero>*{max-width:1080px;margin-left:auto;margin-right:auto}
-  .tabs{grid-column:1;grid-row:1/3;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:20px 14px;border-top:0;border-right:1px solid var(--rule);background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
-  .tabs a{flex-direction:row;justify-content:flex-start;gap:12px;height:44px;padding:0 14px;border-radius:12px;font-size:15px}
+  .back{display:none}
+  .tabs,.tabs.solo{grid-column:1;grid-row:1/3;overflow-y:auto;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;padding:20px 14px;border-top:0;border-right:1px solid var(--rule);background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .tabs a,.tabs a.z,.tabs a.sub:not(.on){display:flex}
+  .tabs a{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;height:44px;padding:0 14px;border-radius:12px;font-size:15px}
   .tabs a:hover{background:var(--soft)}
   .tabs a[aria-current=page]{background:color-mix(in srgb,var(--brand) 14%,transparent)}
+  .tabs a.z{margin-top:8px;font-weight:700;color:var(--ink)}.tabs a.z span{width:24px;text-align:center;font-size:18px}
+  .tabs a.sub{height:40px;margin-left:16px;font-size:14px}.tabs a.sub svg{width:20px;height:20px}
   .side-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font-size:17px}
   .side-brand .av{width:40px;height:40px}
   .bar h1{font-size:19px}
@@ -320,34 +333,27 @@ h3.sec{display:flex;align-items:center;gap:10px}h3.sec::before{content:"";width:
   .sheet{align-items:center}
   .sh{max-width:540px;border-radius:20px;max-height:86vh}
 }
-@media(min-width:1400px){.hgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.hgrid .qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1400px){.hgrid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
 </style></head><body>
 <div class="app">
   <div class="top">
     <header class="bar">
-      <h1><span id="apptitle">Allen生活圈</span><small id="stat">每天晚上 12 點自動更新</small></h1>
+      <a class="ib back" id="back" href="#home" aria-label="回 Allen 首頁" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1><span id="apptitle">Allen</span><small id="stat">每天晚上 12 點自動更新</small></h1>
       <button class="ub" id="upd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>更新</button>
       <button class="ib" id="pal" aria-label="換顏色"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></button>
     </header>
   </div>
-  <main class="view" id="v-home"></main>
-  <main class="view" id="v-numbers" hidden></main>
-  <main class="view" id="v-news" hidden></main>
-  <main class="view" id="v-quiz" hidden></main>
-  <main class="view" id="v-me" hidden></main>
-  <nav class="tabs" aria-label="分頁">
-    <div class="side-brand"><img class="av" id="sav" alt="" hidden><b id="sidetitle">Allen生活圈</b></div>
-    <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>首頁</a>
-    <a href="#me" data-v="me"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/></svg>我的資產</a>
-    <a href="#numbers" data-v="numbers"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/></svg>行情</a>
-    <a href="#news" data-v="news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>今日資訊</a>
-    <a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/></svg>考考你</a>
+  <!-- 每個畫面的 <main id="v-…"> 由下面的 ZONES 自動建立 -->
+  <nav class="tabs" id="tabs" aria-label="專區與分頁">
+    <div class="side-brand"><img class="av" id="sav" alt="" hidden><b id="sidetitle">Allen</b></div>
+    <div class="navl" id="navl"></div>
   </nav>
 </div>
 <div class="sheet" id="csheet" hidden><div class="sh" role="dialog" aria-label="外觀設定">
   <h2>設定</h2>
   <label for="ttl">App 名稱</label>
-  <input class="in" id="ttl" maxlength="14" placeholder="Allen生活圈" autocomplete="off">
+  <input class="in" id="ttl" maxlength="14" placeholder="Allen" autocomplete="off">
   <label for="nick">首頁怎麼稱呼你</label>
   <input class="in" id="nick" maxlength="12" placeholder="Allen" autocomplete="off">
   <label>大頭貼（只存在這台裝置，不會上傳）</label>
@@ -409,6 +415,28 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const href=u=>/^https:\/\//.test(String(u||''))?esc(u):'';
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const seed=JSON.parse($('seed').textContent);
+
+/* ---------- 專區（要新增專區，在 ZONES 加一筆就好，做法見 README） ----------
+   id：專區代號　name／desc：首頁卡片上的名稱與說明　emoji／ac：圖示與顏色（--a-* 其中之一）
+   card：首頁卡片裡的即時摘要，回傳 HTML
+   pages：專區裡的分頁 [網址代號, 名稱, 圖示的 SVG, 打開時要跑的函式（可不填）]，第一頁是專區入口 */
+const ZONES=[
+ {id:'me',name:'個人資產',emoji:'💰',ac:'teal',desc:'存款、基金、貸款、信用卡',card:()=>meCard(),pages:[
+  ['me','我的資產','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/>',()=>renderMe()]]},
+ {id:'daily',name:'每日財經',emoji:'📈',ac:'gold',desc:'行情、今日資訊、考考你，每天更新',card:()=>dailyCard(),pages:[
+  ['daily','總覽','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',()=>renderDaily()],
+  ['numbers','行情','<path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/>'],
+  ['news','今日資訊','<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'],
+  ['quiz','考考你','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>']]}
+];
+const PAGES=['home',...ZONES.flatMap(z=>z.pages.map(p=>p[0]))];
+const zoneOf=v=>ZONES.find(z=>z.pages.some(p=>p[0]==v));
+const curPage=()=>{const h=location.hash.slice(1);return PAGES.includes(h)?h:'home'};
+for(const v of PAGES){const m=document.createElement('main');m.className='view';m.id='v-'+v;m.hidden=v!='home';$('tabs').before(m)}
+{const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+$('navl').innerHTML=`<a class="z" href="#home" data-v="home">${ic('<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>')}首頁</a>`+ZONES.map(z=>
+  `<a class="z" href="#${z.pages[0][0]}"${z.pages.length>1?'':` data-v="${z.pages[0][0]}"`}><span aria-hidden="true">${z.emoji}</span>${esc(z.name)}</a>`+
+  (z.pages.length>1?z.pages.map(p=>`<a class="sub" href="#${p[0]}" data-v="${p[0]}" data-z="${z.id}">${ic(p[2])}${esc(p[1])}</a>`).join(''):'')).join('')}
 
 /* ---------- 顏色 ---------- */
 const PRESETS=[['曜石黑金','#12151a','#d6b46a','#8a6a1c'],['華爾街藍','#0b2a4a'],['終端機黑','#15181c'],['財經粉','#f2dccb'],['翡翠綠','#0f4a3a'],['典藏金','#8a6a1c'],['證券紅','#6e1129'],['鋼鐵灰','#3d4650']];
@@ -594,7 +622,7 @@ async function loadLive(){
   if(!r.ok)throw new Error(r.status);
   const x=await r.json();
   if(!x||typeof x.t!='number'||!x.items||typeof x.items!='object')throw new Error('bad');
-  live=x;ls.set('brief-live',JSON.stringify(x));renderNumbers();if(!$('v-home').hidden)renderHome();return x;
+  live=x;ls.set('brief-live',JSON.stringify(x));renderNumbers();renderHub();return x;
 }
 loadLive().catch(()=>{});
 
@@ -817,12 +845,19 @@ $('v-quiz').onclick=e=>{
 
 /* ---------- 分頁與設定 ---------- */
 function show(){
-  const h=location.hash.slice(1),v=['numbers','news','quiz','me'].includes(h)?h:'home';
-  for(const k of['home','numbers','news','quiz','me'])$('v-'+k).hidden=k!=v;
-  if(v=='home')renderHome();
-  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v==v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const v=curPage(),z=zoneOf(v);
+  for(const k of PAGES)$('v-'+k).hidden=k!=v;
+  const pg=z&&z.pages.find(p=>p[0]==v);
+  if(v=='home')renderHome();else if(pg[3])pg[3]();
+  document.querySelectorAll('#navl a').forEach(a=>{
+    if(a.dataset.v==v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    if(a.dataset.z)a.classList.toggle('on',!!z&&a.dataset.z==z.id)});
+  $('tabs').classList.toggle('solo',!z||z.pages.length<2);
+  $('back').hidden=!z;applyName();
   window.scrollTo(0,0);
 }
+// 資料更新後，重畫目前打開的首頁或總覽
+function renderHub(){const v=curPage();if(v=='home')renderHome();else if(v=='daily')renderDaily()}
 addEventListener('hashchange',show);
 function renderSheet(){
   const c=root.dataset.color,isP=PRESETS.some(p=>p[1]==c),us=root.dataset.us=='1'?'1':'0';
@@ -842,7 +877,7 @@ const closeSheets=()=>{document.querySelectorAll('.sheet').forEach(s=>s.hidden=t
 document.querySelectorAll('.sheet').forEach(s=>s.onclick=e=>{if(e.target==s||e.target.dataset.close)closeSheets()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeSheets()});
 
-function render(){renderNumbers();renderNews();renderQuiz();if(!$('v-home').hidden)renderHome()}
+function render(){renderNumbers();renderNews();renderQuiz();renderHub()}
 /* ---------- 我的資產 ---------- */
 const MT={cash:['現金／活存','teal','$',1],td:['定存','violet','◷',1],fund:['基金／ETF','blue','▲',1],loan:['貸款','orange','⌂',0],card:['信用卡','rose','▭',0]};
 let me=(()=>{try{const v=JSON.parse(ls.get('brief-me')||'null');if(v&&Array.isArray(v.items))return v}catch(e){}return{items:[],income:null,expense:null}})();
@@ -969,12 +1004,12 @@ $('v-me').onchange=e=>{if(e.target.id=='minc'||e.target.id=='mexp'){const v=e.ta
 renderMe();
 render();show();
 /* ---------- 名字 ---------- */
-function appTitle(){return (ls.get('brief-title')||'').trim()||'Allen生活圈'}
+function appTitle(){const t=(ls.get('brief-title')||'').trim();return !t||t=='Allen生活圈'?'Allen':t}
 function nick(){return (ls.get('brief-nick')||'').trim()||'Allen'}
-const applyName=()=>{const t=appTitle();$('apptitle').textContent=t;$('sidetitle').textContent=t;document.title=t};
+function applyName(){const t=appTitle(),z=zoneOf(curPage());$('apptitle').textContent=z?z.name:t;$('sidetitle').textContent=t;document.title=z?z.name+'・'+t:t}
 $('ttl').value=ls.get('brief-title')||'';$('nick').value=ls.get('brief-nick')||'';applyName();
-$('ttl').oninput=()=>{ls.set('brief-title',$('ttl').value.trim());applyName();if(!$('v-home').hidden)renderHome()};
-$('nick').oninput=()=>{ls.set('brief-nick',$('nick').value.trim());if(!$('v-home').hidden)renderHome()};
+$('ttl').oninput=()=>{ls.set('brief-title',$('ttl').value.trim());applyName();renderHub()};
+$('nick').oninput=()=>{ls.set('brief-nick',$('nick').value.trim());renderHub()};
 
 /* ---------- 我的照片（只存在這台裝置） ---------- */
 function photo(){return ls.get('brief-photo')||''}
@@ -998,44 +1033,55 @@ function savePhoto(file){
     URL.revokeObjectURL(url);
     let q=.92,d=c.toDataURL('image/jpeg',q);while(d.length>2500000&&q>.6){q-=.08;d=c.toDataURL('image/jpeg',q)}
     if(!ls.set('brief-photo',d)){alert('照片太大存不下，換一張小一點的試試。');return}
-    applyPhoto();if(!$('v-home').hidden)renderHome();
+    applyPhoto();renderHub();
   };
   img.onerror=()=>{URL.revokeObjectURL(url);alert('這張照片讀不出來，換一張試試（建議 JPG 或 PNG）。')};
   img.src=url;
 }
 $('phpick').onclick=()=>$('phfile').click();
 $('phfile').onchange=e=>{savePhoto(e.target.files[0]);e.target.value=''};
-$('phdel').onclick=()=>{if(confirm('移除照片嗎？')){ls.del('brief-photo');applyPhoto();if(!$('v-home').hidden)renderHome()}};
-$('phpos').onclick=e=>{const b=e.target.closest('button');if(!b)return;ls.set('brief-photopos',b.dataset.pp);applyPhoto();if(!$('v-home').hidden)renderHome()};
+$('phdel').onclick=()=>{if(confirm('移除照片嗎？')){ls.del('brief-photo');applyPhoto();renderHub()}};
+$('phpos').onclick=e=>{const b=e.target.closest('button');if(!b)return;ls.set('brief-photopos',b.dataset.pp);applyPhoto();renderHub()};
 applyPhoto();
 
-/* ---------- 首頁 ---------- */
+/* ---------- 首頁：每個專區一張卡片 ---------- */
 function renderHome(){
-  const b=cur(),now=new Date(),hr=now.getHours(),u=photo(),pos=ls.get('brief-photopos')||'center';
+  const now=new Date(),hr=now.getHours(),u=photo(),pos=ls.get('brief-photopos')||'center';
   const hi=hr<5?'夜深了':hr<11?'早安':hr<14?'午安':hr<18?'下午好':'晚安';
   const wd='日一二三四五六'[now.getDay()];
-  const N=numbersOf(b).map(n=>withLive(n,n.name)),pick=k=>N.find(n=>String(n.name).includes(k));
-  const quick=[['台股',pick('加權')],['美股',pick('S&P')],['美元',pick('美元兌台幣')],['黃金',pick('黃金')]].filter(x=>x[1]);
-  const st=(b.stories||[]).slice(0,3);
-  const c=meCalc(),due=meDue().filter(x=>daysTo(x[0])>=0).slice(0,2);
-  const best=(()=>{try{return localStorage.getItem(bestKey(b.date))}catch(e){return null}})();
   const ini=esc((nick()[0]||'A').toUpperCase());
   $('v-home').innerHTML=`<section class="prof">
       <button class="pav" id="cvpick" aria-label="${u?'換大頭貼':'放大頭貼'}">${u?`<img src="${u}" alt="" style="object-position:center ${pos}">`:`<span>${ini}</span><i aria-hidden="true">📷</i>`}</button>
-      <div class="pin"><p class="cv-d">${now.getMonth()+1}月${now.getDate()}日（${wd}）</p><h2>${hi}，${esc(nick())}</h2><p class="cv-s">${u?esc(appTitle()):'點圓圈放一張你的大頭貼'}</p></div>
+      <div class="pin"><p class="cv-d">${now.getMonth()+1}月${now.getDate()}日（${wd}）</p><h2>${hi}，${esc(nick())}</h2><p class="cv-s">${u?'今天想看哪個生活圈？':'點圓圈放一張你的大頭貼'}</p></div>
     </section>
-    <div class="hgrid">
-      <a class="hcard" href="#numbers" style="--ac:var(--a-gold)"><h3><span>📈</span>${liveOn()?'即時行情':'今日行情'}<small>${liveOn()?fmtT(live.t)+' 更新':esc(b.label||b.date)}</small></h3>
-        <div class="qgrid">${quick.map(([k,n])=>`<div><span>${k}</span><b class="num">${esc(n.value)||'—'}</b>${pill(n)}</div>`).join('')}</div></a>
+    <div class="hgrid"><h2 class="sec">我的生活圈</h2>
+      ${ZONES.map(z=>`<a class="hcard zcard" href="#${z.pages[0][0]}" style="--ac:var(--a-${z.ac})"><div class="zh"><i aria-hidden="true">${z.emoji}</i><div><h3>${esc(z.name)}</h3><p>${esc(z.desc)}</p></div></div>${z.card?z.card():''}</a>`).join('')}
+    </div>
+    <p class="fine">大頭貼和資產資料只存在這台裝置。行情與新聞只供學習參考，不是投資建議。</p>`;
+}
+function meCard(){
+  if(!me.items.length)return'<p class="hsub">還沒有資料。點進來新增現金、定存、基金、貸款或信用卡，就能看到淨資產和到期提醒。</p>';
+  const due=meDue().filter(x=>daysTo(x[0])>=0).slice(0,2);
+  return`<p class="hbig num">${money(meCalc().net)}<small> 元</small></p><p class="hsub">淨資產（資產 − 負債）</p>${due.length?`<ul class="hlist">${due.map(([d,i,t])=>`<li>${fmtD(d)} ${esc(i.name||'')} ${esc(t)}</li>`).join('')}</ul>`:'<p class="hsub">60 天內沒有要到期或繳款的項目</p>'}`;
+}
+function quickGrid(){
+  const N=numbersOf(cur()).map(n=>withLive(n,n.name)),pick=k=>N.find(n=>String(n.name).includes(k));
+  const quick=[['台股',pick('加權')],['美股',pick('S&P')],['美元',pick('美元兌台幣')],['黃金',pick('黃金')]].filter(x=>x[1]);
+  return`<div class="qgrid">${quick.map(([k,n])=>`<div><span>${k}</span><b class="num">${esc(n.value)||'—'}</b>${pill(n)}</div>`).join('')}</div>`;
+}
+function dailyCard(){return quickGrid()+`<p class="hsum" style="margin-top:12px">${esc(cur().summary||'')}</p>`}
+
+/* ---------- 每日財經：總覽 ---------- */
+function renderDaily(){
+  const b=cur(),st=(b.stories||[]).slice(0,3),best=ls.get(bestKey(b.date));
+  $('v-daily').innerHTML=`<div class="hgrid">
+      <a class="hcard" href="#numbers" style="--ac:var(--a-gold)"><h3><span>📈</span>${liveOn()?'即時行情':'今日行情'}<small>${liveOn()?fmtT(live.t)+' 更新':esc(b.label||b.date)}</small></h3>${quickGrid()}</a>
       <a class="hcard" href="#news" style="--ac:var(--a-blue)"><h3><span>📰</span>今日重點<small>${esc(b.label||b.date)}</small></h3>
         <p class="hsum">${esc(b.summary||'')}</p><ul class="hlist">${st.map(x=>`<li>${esc(x.title)}</li>`).join('')}</ul></a>
-      <a class="hcard" href="#me" style="--ac:var(--a-teal)"><h3><span>💰</span>我的資產<small>只存在這台裝置</small></h3>
-        ${me.items.length?`<p class="hbig num">${money(c.net)}<small> 元</small></p><p class="hsub">淨資產（資產 − 負債）</p>${due.length?`<ul class="hlist">${due.map(([d,i,t])=>`<li>${d.getMonth()+1}/${d.getDate()} ${esc(i.name||'')} ${esc(t)}</li>`).join('')}</ul>`:'<p class="hsub">60 天內沒有要到期或繳款的項目</p>'}`
-        :'<p class="hsub">還沒有資料。點這裡新增現金、定存、基金、貸款或信用卡，就能看到淨資產和到期提醒。</p>'}</a>
       <a class="hcard" href="#quiz" style="--ac:var(--a-violet)"><h3><span>🧠</span>考考你<small>每輪 7 題</small></h3>
         <p class="hbig num">${best!=null?best+'<small> / 7</small>':'<small>今天還沒做</small>'}</p><p class="hsub">${best!=null?'今天的最佳成績，再挑戰一輪？':'花 2 分鐘，確認自己看懂今天的內容'}</p></a>
     </div>
-    <p class="fine">大頭貼和資產資料只存在這台裝置。行情與新聞只供學習參考，不是投資建議。</p>`;
+    <p class="fine">行情與新聞只供學習參考，不是投資建議。</p>`;
 }
 $('v-home').onclick=e=>{if(e.target.closest('#cvpick'))$('phfile').click()};
 /* ---------- 讀取每日資料（含更新畫面） ---------- */
@@ -1089,7 +1135,7 @@ $('upd').onclick=()=>{$('uprog').hidden=true;contStat();liveStat();$('usheet').h
 $('uagain').onclick=()=>{$('uprog').hidden=false;loadData(true)};
 $('ulive').onclick=async()=>{const b=$('ulive');b.disabled=true;$('ulivest').textContent='查詢中…';
   try{const x=await loadLive();nmode='live';ls.set('brief-nmode','live');sel=null;render();
-    $('ulivest').textContent=`完成：已換成 ${fmtT(x.t)} 的行情。`;setTimeout(()=>{closeSheets();if(location.hash!='#home'&&location.hash)location.hash='#numbers'},700)}
+    $('ulivest').textContent=`完成：已換成 ${fmtT(x.t)} 的行情。`;setTimeout(()=>{closeSheets();const z=zoneOf(curPage());if(z&&z.id=='daily')location.hash='#numbers'},700)}
   catch(e){$('ulivest').textContent='現在連不上，先顯示上次的行情。'+(live?`（${fmtT(live.t)}）`:'')}
   b.disabled=false};
 $('usheet').addEventListener('click',e=>{if(e.target.id=='ureload'){if(swReg&&swReg.waiting)swReg.waiting.postMessage('skip');setTimeout(()=>location.reload(),300)}});
