@@ -1,0 +1,457 @@
+{
+ "date": "2026-12-25",
+ "label": "12月25日（五）· 台股、美股休市，數字為 12月24日收盤",
+ "updated": "12月26日 00:05 更新",
+ "summary": "台美股市都休市；前一天美股收紅，晶片股卻下跌",
+ "tw": {
+  "name": "台股",
+  "items": [
+   {
+    "name": "加權指數",
+    "value": "38,040",
+    "chg": 768.89,
+    "pct": 2.06,
+    "note": "12/25（五）行憲紀念日休市，這是 12/24（四）的收盤。下次開盤是 12/28（一）。"
+   },
+   {
+    "name": "台積電",
+    "value": "2,120 元",
+    "chg": 55,
+    "pct": 2.66,
+    "note": "12/24 收盤，12/25 休市。之後它在美國掛牌的 ADR 小跌 0.5%。"
+   },
+   {
+    "name": "美元兌台幣",
+    "value": "33.043",
+    "chg": -0.053,
+    "pct": -0.16,
+    "note": "12/24 收盤，台幣小幅變強。換 1,000 美元約 33,043 元，比前一天少約 53 元。",
+    "neutral": true
+   }
+  ]
+ },
+ "us": {
+  "name": "美股",
+  "items": [
+   {
+    "name": "S&P 500",
+    "value": "7,431",
+    "chg": 52.49,
+    "pct": 0.71,
+    "note": "12/25（五）耶誕節休市，這是 12/24（四）提前收盤的數字。一週累計約漲 1.8%。"
+   },
+   {
+    "name": "那斯達克",
+    "value": "25,187",
+    "chg": 158.19,
+    "pct": 0.63,
+    "note": "12/24（四）收盤，連 2 天上漲。美中延長貿易休戰，市場心情變好。"
+   },
+   {
+    "name": "費城半導體",
+    "value": "9,743",
+    "chg": -88.01,
+    "pct": -0.9,
+    "note": "12/24（四）收盤逆勢下跌，因為川普說會簽晶片管制法案。"
+   }
+  ]
+ },
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "value": "38,040",
+   "unit": "點",
+   "pct": 2.06,
+   "note": "台灣上市股票的整體分數。12/25 休市，這是 12/24 的收盤。"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "value": "2,120",
+   "unit": "元",
+   "pct": 2.66,
+   "note": "台股最大的公司，數字是 12/24 收盤，下週一才會再變動。"
+  },
+  {
+   "group": "股市",
+   "name": "美股 S&P 500",
+   "value": "7,431",
+   "unit": "點",
+   "pct": 0.71,
+   "note": "美國 500 家大公司的分數，12/24 上漲，連兩週收紅。"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "value": "25,187",
+   "unit": "點",
+   "pct": 0.63,
+   "note": "科技股比重高的指數，12/24 小漲。"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "value": "9,743",
+   "unit": "點",
+   "pct": -0.9,
+   "note": "晶片股指數。12/24 大盤漲它卻跌，因為市場擔心晶片管制。"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "value": "33.043",
+   "unit": "台幣",
+   "pct": -0.16,
+   "neutral": true,
+   "note": "12/24 收盤，1 美元約換 33 元台幣。數字變小，代表台幣變強一點。"
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "value": "約 0.204",
+   "unit": "台幣",
+   "pct": null,
+   "neutral": true,
+   "note": "用兩個匯率換算，1 萬日圓約 2,040 元台幣；銀行現鈔賣出價會再貴一點。"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "value": "約 161.9",
+   "unit": "日圓",
+   "pct": null,
+   "neutral": true,
+   "note": "12/25 報價。東京物價升溫，日圓仍偏弱，貼近 162。"
+  },
+  {
+   "group": "黃金與原油",
+   "name": "黃金",
+   "value": "約 3,640",
+   "unit": "美元/盎司",
+   "pct": null,
+   "chgText": "小漲",
+   "note": "12/24 行情，從 3,600 附近彈上來一些。各家報價略有出入。"
+  },
+  {
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "value": "約 80.9",
+   "unit": "美元/桶",
+   "pct": -0.44,
+   "note": "12/24 收盤，變化不大。但今年累計漲幅預估約 4 成。"
+  },
+  {
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "value": "約 5.03",
+   "unit": "%",
+   "pct": null,
+   "chgText": "大致持平",
+   "neutral": true,
+   "note": "12/24 收盤。它像全球借錢成本的基準，站在 5% 以上代表借錢還是貴。"
+  },
+  {
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "value": "約 50,000",
+   "unit": "美元",
+   "pct": null,
+   "chgText": "上漲",
+   "dir": "up",
+   "note": "12/25 重新碰到 5 萬美元，但在關卡附近上上下下。假日交易少，波動容易放大，風險高。"
+  }
+ ],
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "value": "89.25",
+   "unit": "元",
+   "pct": 2.53,
+   "note": "12/24 收盤，12/25 休市。台積電占比高，所以常跟著台積電動。"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "value": "",
+   "unit": "元",
+   "pct": null,
+   "note": "12/24 的收盤價只查到一個來源，還沒辦法核對，先留空。它是挑高股息股票的 ETF。"
+  },
+  {
+   "code": "VOO",
+   "name": "Vanguard 標普500",
+   "value": "約 681",
+   "unit": "美元",
+   "pct": 0.78,
+   "note": "12/24 收盤，跟著 S&P 500 上漲。12/25 休市。"
+  },
+  {
+   "code": "QQQ",
+   "name": "Invesco 那斯達克100",
+   "value": "約 681",
+   "unit": "美元",
+   "pct": 0.5,
+   "note": "12/24 收盤。晶片股走弱，這天漲得比 VOO 少一點。"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "tag": "美股",
+   "title": "美股平安夜上漲，S&P 500 連兩週收紅",
+   "what": "12/24 美股提前收盤，S&P 500 漲 0.71%，是 9 月以來第一次連兩週上漲。美中延長貿易休戰，讓市場鬆了一口氣。",
+   "why": "連兩週上漲不代表會一直漲，S&P 500 離歷史高點也還有一段距離。看長期，比猜下一週重要。",
+   "src": {
+    "name": "VOCO News：標普週線連兩週收紅 美股平安夜三大指數齊揚",
+    "url": "https://news.vocofm.com/%E8%B2%A1%E7%B6%93%E6%96%B0%E8%81%9E/225333/"
+   }
+  },
+  {
+   "cat": "投資",
+   "tag": "晶片",
+   "title": "川普改口：願意簽 AI 晶片管制法案",
+   "what": "川普 12/24 表示會簽署國會通過的晶片出口管制法案，不會否決，但強調許多細節仍由總統決定。中國則警告會採取反制措施。",
+   "why": "台股電子股多，下週一（12/28）開盤可能會反映這個消息。新手先知道波動可能變大就好，不用急著猜方向。",
+   "src": {
+    "name": "聯合新聞網：川普改口願簽晶片管制法案！強調許多細節仍由總統決定",
+    "url": "https://udn.com/news/story/6813/9961592"
+   }
+  },
+  {
+   "cat": "投資",
+   "tag": "日本",
+   "title": "東京物價漲 3.1%，日本可能繼續升息",
+   "what": "東京 12 月不含生鮮食品的物價年增 3.1%，是 2025 年 6 月以來最快。這讓日本央行更有理由繼續升息。",
+   "why": "日本升息通常會讓日圓有支撐，但目前日圓還是偏弱。想去日本玩的人，可以留意匯率變化。",
+   "src": {
+    "name": "中央社：東京通膨率破3%創今年最快增速 為日銀續升息添動能",
+    "url": "https://www.cna.com.tw/news/afe/202612253002.aspx"
+   }
+  },
+  {
+   "cat": "保險",
+   "tag": "理賠",
+   "title": "17 項手術、檢查想比照理賠，金管會說資料還沒到",
+   "what": "衛福部希望商業醫療險對 17 項門診手術和檢查，用統一標準放寬理賠。金管會 12/24 說還沒收到資料，之後要再和保險公會溝通。",
+   "why": "這件事還沒定案，現在多半是保險公司一件一件個別認定。手術前先問清楚，並留好診斷書和收據。",
+   "src": {
+    "name": "中央社：17項手術檢驗融通理賠？金管會：尚待資料需與公會溝通",
+    "url": "https://www.cna.com.tw/news/afe/202612240339.aspx"
+   }
+  },
+  {
+   "cat": "保險",
+   "tag": "資安",
+   "title": "壽險、銀行接連遭駭，業者想共享可疑 IP",
+   "what": "金管會統計，10 月到 12 月 8 日重大資安事件通報達 61 件，台灣人壽有 54 萬多人個資外洩。業者建議仿照警示戶做法，共享可疑 IP 名單。",
+   "why": "個資外洩後，詐騙可能冒充保險公司找上你。接到要你匯款或給驗證碼的電話，先掛斷，再自己打官方客服確認。",
+   "src": {
+    "name": "工商時報：資安警報不斷 金融業倡議共享可疑IP",
+    "url": "https://www.ctee.com.tw/news/20261224700064-439901"
+   }
+  },
+  {
+   "cat": "時事",
+   "tag": "油價",
+   "title": "國際油價暫時持穩，但今年估漲至少 4 成",
+   "what": "12/24 布蘭特原油收在每桶 90.80 美元，小漲 0.17%；西德州原油收 80.93 美元，小跌 0.44%。兩者全年漲幅預估都至少 4 成。",
+   "why": "油價會影響加油、運費和機票，也會慢慢傳到物價。單日變化不大，但一整年累積下來，生活成本的壓力不小。",
+   "src": {
+    "name": "中央社：國際油價持穩 全年漲幅估至少4成",
+    "url": "https://www.cna.com.tw/news/afe/202612250008.aspx"
+   }
+  },
+  {
+   "cat": "時事",
+   "tag": "房市",
+   "title": "科學園區旁的預售屋也有解約，中科周邊最多",
+   "what": "永慶房屋統計，2023 年 7 月以來，中科附近預售屋解約 678 件、金額 185.9 億元，是四大科學園區中最多的。",
+   "why": "靠近科學園區不等於穩賺。買預售屋前，先算好交屋時的貸款和自備款，也要看清楚解約會賠多少。",
+   "src": {
+    "name": "經濟日報：科學園區宅不香了？三年解約量破1,500件、金額衝300億，最慘園區宅是它",
+    "url": "https://money.udn.com/money/story/5621/9962751"
+   }
+  }
+ ],
+ "term": {
+  "word": "核心 CPI（核心物價）",
+  "explain": "把價格常常暴漲暴跌的東西先拿掉，再看物價漲多少。就像量體重前先脫掉外套，數字才比較接近真實狀況。東京這次公布的 3.1%，就是先拿掉生鮮食品後算出來的。"
+ },
+ "tip": "休市幾天，新聞還是一直來，但不必急著在開盤前做決定。先確認手上有一筆生活預備金，投資只用閒錢，遇到波動才睡得著。",
+ "quiz": [
+  {
+   "q": "12月24日 S&P 500 和那斯達克都上漲，費城半導體的表現是？",
+   "options": [
+    "漲得比兩者都多",
+    "逆勢下跌",
+    "當天沒有開盤"
+   ],
+   "answer": 1,
+   "explain": "川普說會簽晶片管制法案，晶片股因此走弱，和大盤走不同方向。"
+  },
+  {
+   "q": "12月25日台股休市，畫面上加權指數的漲幅代表什麼？",
+   "options": [
+    "12月24日那天的漲跌",
+    "12月25日當天的漲跌",
+    "下週一的預測"
+   ],
+   "answer": 0,
+   "explain": "休市就沒有新的成交價，所以會沿用最近一個交易日的數字。"
+  },
+  {
+   "q": "關於晶片管制法案，川普 12月24日的最新態度是？",
+   "options": [
+    "決定否決",
+    "要求國會重新投票",
+    "表示願意簽署，但細節由總統決定"
+   ],
+   "answer": 2,
+   "explain": "他原本批評法案可能引發貿易戰，這次改口說會簽。中國警告會反制。"
+  },
+  {
+   "q": "東京物價漲幅加快，為什麼會讓人覺得日本央行可能再升息？",
+   "options": [
+    "升息可以幫物價降溫",
+    "升息會讓東西更便宜地進口到台灣",
+    "物價上漲時央行一定要降息"
+   ],
+   "answer": 0,
+   "explain": "利率變高，借錢和花錢會變少，物價壓力就可能降下來。"
+  },
+  {
+   "q": "衛福部希望 17 項門診手術和檢查放寬理賠，目前進度是？",
+   "options": [
+    "已經全面上路",
+    "金管會還沒收到資料，尚未定案",
+    "保險公司已全部拒絕"
+   ],
+   "answer": 1,
+   "explain": "金管會還要和保險公會溝通。現在多半是個別認定，手術前先問保險公司。"
+  },
+  {
+   "q": "今天學的「核心 CPI」，為什麼要先拿掉生鮮食品？",
+   "options": [
+    "因為生鮮食品沒有人買",
+    "因為生鮮食品不用錢",
+    "因為生鮮食品價格起伏大，容易干擾判斷"
+   ],
+   "answer": 2,
+   "explain": "菜價可能因天氣暴漲暴跌，先拿掉，比較看得出物價真正的走勢。"
+  },
+  {
+   "q": "新手開始投資前，為什麼建議先存一筆生活預備金？",
+   "options": [
+    "急用錢時，不用被迫在低點賣掉投資",
+    "有預備金，投資就保證不會賠",
+    "預備金的報酬一定比股票高"
+   ],
+   "answer": 0,
+   "explain": "預備金的用途是應付突發狀況，讓投資的錢可以放久一點，不是用來賺高報酬。"
+  }
+ ],
+ "sources": [
+  {
+   "name": "VOCO News：標普週線連兩週收紅 美股平安夜三大指數齊揚",
+   "url": "https://news.vocofm.com/%E8%B2%A1%E7%B6%93%E6%96%B0%E8%81%9E/225333/"
+  },
+  {
+   "name": "聯合新聞網：川普改口願簽晶片管制法案！強調許多細節仍由總統決定",
+   "url": "https://udn.com/news/story/6813/9961592"
+  },
+  {
+   "name": "中央社：東京通膨率破3%創今年最快增速 為日銀續升息添動能",
+   "url": "https://www.cna.com.tw/news/afe/202612253002.aspx"
+  },
+  {
+   "name": "中央社：17項手術檢驗融通理賠？金管會：尚待資料需與公會溝通",
+   "url": "https://www.cna.com.tw/news/afe/202612240339.aspx"
+  },
+  {
+   "name": "工商時報：資安警報不斷 金融業倡議共享可疑IP",
+   "url": "https://www.ctee.com.tw/news/20261224700064-439901"
+  },
+  {
+   "name": "中央社：國際油價持穩 全年漲幅估至少4成",
+   "url": "https://www.cna.com.tw/news/afe/202612250008.aspx"
+  },
+  {
+   "name": "經濟日報：科學園區宅不香了？三年解約量破1,500件、金額衝300億，最慘園區宅是它",
+   "url": "https://money.udn.com/money/story/5621/9962751"
+  },
+  {
+   "name": "自由財經：美股收盤》川普稱將簽晶片管制法案！費半轉跌 台積電ADR走低",
+   "url": "https://ec.ltn.com.tw/article/breakingnews/5683280"
+  },
+  {
+   "name": "CNBC：Stock market news for Dec. 24, 2026",
+   "url": "https://www.cnbc.com/2026/12/23/stock-market-today-live-updates.html"
+  },
+  {
+   "name": "Portfolio Terminal：Stock Market Close December 24, 2026",
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-24-2026"
+  },
+  {
+   "name": "星島日報：美股三大指數齊升 連續兩周錄漲幅",
+   "url": "https://www.singtaousa.com/2026/12/24/news/usa/all-three-major-u-s-stock-indexes-rise-recording-gains-for-two-consecutive-weeks/"
+  },
+  {
+   "name": "Yahoo新聞：台股「耶誕紅」重返38K 台積電漲55元",
+   "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1-%E8%80%B6%E8%AA%95%E7%B4%85-%E9%87%8D%E8%BF%9438k-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%BC%B255%E5%85%83-140000465.html"
+  },
+  {
+   "name": "PChome新聞：台積電ADR24日下跌1.74美元跌幅0.50%折台股2300.52元",
+   "url": "https://news.pchome.com.tw/finance/cna_business/20261225/index-17981529674241222003.html"
+  },
+  {
+   "name": "鉅亨網：元大台灣50 0050 總覽",
+   "url": "https://www.cnyes.com/twstock/0050"
+  },
+  {
+   "name": "Yahoo Finance：Vanguard S&P 500 ETF (VOO)",
+   "url": "https://finance.yahoo.com/quote/VOO/"
+  },
+  {
+   "name": "Investing.com：VOO Stock Price History",
+   "url": "https://www.investing.com/etfs/vanguard-s-p-500-historical-data"
+  },
+  {
+   "name": "StockAnalysis：QQQ Historical Stock Price Data",
+   "url": "https://stockanalysis.com/etf/qqq/history/"
+  },
+  {
+   "name": "MarketChameleon：QQQ Stock Quote",
+   "url": "https://marketchameleon.com/Overview/QQQ/Summary/"
+  },
+  {
+   "name": "FX Leaders：USD/JPY Forecast: Dollar Capped at ¥161.98 After Tokyo CPI",
+   "url": "https://www.fxleaders.com/news/2026/12/25/usd-jpy-forecast-dollar-capped-at-161-98-as-record-budget-offsets-tokyo-cpi/"
+  },
+  {
+   "name": "Kitco：Gold Price Today",
+   "url": "https://www.kitco.com/charts/gold"
+  },
+  {
+   "name": "TradingView：Gold Spot Price",
+   "url": "https://www.tradingview.com/symbols/XAUUSD/"
+  },
+  {
+   "name": "Trading Economics：US 10 Year Treasury Note Yield",
+   "url": "https://tradingeconomics.com/united-states/government-bond-yield"
+  },
+  {
+   "name": "觀點網：國際油價24日漲跌不一 布油漲0.17%美油跌0.44%",
+   "url": "https://www.guandian.hk/article/20261225/10107047.html"
+  },
+  {
+   "name": "動區：快訊》比特幣再度站上 5 萬美元，午後回落後重返關卡",
+   "url": "https://www.blocktempo.com/bitcoin-spot-breaks-above-fifty-thousand-dollars-again-after-pullback/"
+  },
+  {
+   "name": "CryptoTicker：Crypto market December 25, 2026: Bitcoin back above $50K",
+   "url": "https://cryptoticker.io/en/crypto-market-december-25-2026/"
+  }
+ ]
+}
