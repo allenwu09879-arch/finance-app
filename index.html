@@ -443,6 +443,7 @@ h3.sec{margin:30px 4px 10px}h3.sec::before,.gh h3::before{display:none}
 .kview{background:#000;display:flex;flex-direction:column;align-items:stretch;justify-content:stretch;padding:calc(env(safe-area-inset-top,0px)*1.5 + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 16px)}
 .kvs{position:relative;flex:1;min-height:0;container-type:size}.kvs img{position:absolute;left:50%;top:50%;width:100cqw;height:100cqh;object-fit:contain;transform:translate(-50%,-50%)}.kview.rot .kvs img{width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}
 .kvb{display:flex;justify-content:center;gap:10px;padding-top:14px}.kvb button{height:46px;padding:0 20px;border:0;border-radius:23px;background:#2c2c2e;color:#fff;font-weight:600}
+a.jbr{color:inherit;text-decoration:none}.jbr .nm{overflow-wrap:anywhere}
 /* 倒數日專區：顏色一律從 --ac 和主題變數來，換主題會自動跟著變 */
 .dyh{position:relative;overflow:hidden;isolation:isolate;display:block;width:100%;margin:10px 0 0;padding:22px 20px 24px;border:0;border-radius:28px;background:var(--card);color:var(--ink);text-align:center;font:inherit}
 .dyh::before{content:"";position:absolute;z-index:-1;inset:-25% -10% auto;height:120%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 30%,transparent),transparent)}
@@ -1403,16 +1404,39 @@ function careerCard(){
   return(wm?`<p class="hbig num">${span2(wm)}</p><p class="hsub">工作年資</p>`:'')+(t?`<p class="hsum">${esc(t)}</p>`:'');
 }
 
-/* ---------- 找職缺：104 不支援程式自動讀取，所以只放搜尋連結，由使用者自己點開 ---------- */
+/* ---------- 找職缺 ---------- */
+// 自動更新的職缺：台灣就業通公開資料，每天由 .github/workflows/jobs.yml 篩選後存在 jobs 分支
+const JOBS_URL='https://raw.githubusercontent.com/'+REPO+'/jobs/jobs.json',JCAT={bank:'銀行保險通路',broker:'經代通路',train:'教育訓練',ic:'IC',channel:'其他保險通路'};
+let jobs=null,jobsErr=false;const okJobs=x=>x&&typeof x.t=='number'&&Array.isArray(x.items);
+try{const x=JSON.parse(ls.get('brief-jobs')||'null');if(okJobs(x))jobs=x}catch(e){}
+async function loadJobs(){
+  try{const r=await fetch(JOBS_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);const x=await r.json();if(!okJobs(x))throw new Error('bad');jobs=x;jobsErr=false;ls.set('brief-jobs',JSON.stringify(x))}
+  catch(e){jobsErr=true}
+  if(curPage()=='jobs')drawJobs();
+}
+const jobDay=s=>/^\d{8}$/.test(s)?`${+s.slice(4,6)}/${+s.slice(6)}`:'';
+// 第一次抓到的三天內標「新」；剛開始使用時全部都是第一次，不標
+const isNew=x=>{const f=String(x.first),d=Date.UTC(+f.slice(0,4),+f.slice(4,6)-1,+f.slice(6)),o=Math.min(...jobs.items.map(i=>+i.first));return +f>o&&Date.now()-d<3*864e5};
+function drawJobs(){
+  const old=jobs&&Date.now()/1000-jobs.t>3*86400;
+  $('jlist').innerHTML=!jobs?`<p class="empty">${jobsErr?'現在讀不到職缺，請稍後再打開。':'讀取中…'}</p>`:
+    (jobs.items.length?`<section class="card">${jobs.items.map(x=>`<a class="row tap jbr" href="${href(x.url)}" target="_blank" rel="noopener"><span class="nm">${isNew(x)?'<span class="pill">新</span> ':''}${esc(x.title)}</span><span class="val"></span><span class="nt">${esc(x.org)}<br>${[x.city,x.pay,x.exp&&x.exp!='無'?'經驗 '+x.exp:'',x.edu].filter(Boolean).map(esc).join(' · ')}<br>${(x.cats||[]).map(c=>JCAT[c]).filter(Boolean).join('、')}${jobDay(x.upd)?' · '+jobDay(x.upd)+' 更新':''}</span></a>`).join('')}</section>`
+      :'<p class="empty">今天沒有符合的職缺，明天會再查一次。</p>')+
+    `<p class="empty">${old?'已經超過三天沒更新，職缺可能有變動。':''}${fmtT(jobs.t)} 更新，從全台 ${money(jobs.total||0)} 筆職缺挑出 ${jobs.items.length} 筆。</p>`;
+}
+// 104 不支援程式自動讀取，所以只放搜尋連結，由使用者自己點開
 const JOBQ=[['銀行保險通路','保險公司派在銀行通路的服務、輔銷、督導',['銀行保險通路','銀保 通路服務','保險 輔銷']],
  ['經代通路','服務保險經紀人、代理人公司的窗口',['保險 經代通路','保經代 通路服務']],
  ['教育訓練','保險公司內外勤的課程、講師、訓練企劃',['保險 教育訓練','壽險 訓練講師']],
  ['IC 保險顧問','駐點銀行、協助理專的保險顧問',['銀行 保險顧問 IC','Insurance Consultant']]];
 const jobUrl=q=>'https://www.104.com.tw/jobs/search/?keyword='+encodeURIComponent(q);
 function renderJobs(){
-  $('v-jobs').innerHTML=`<section class="hero"><p class="when"><b>找職缺</b> · 104 人力銀行</p><p class="hsub">點一個關鍵字，直接看 104 上現在的職缺。</p></section>
+  $('v-jobs').innerHTML=`<section class="hero"><p class="when"><b>找職缺</b> · 保險通路、教育訓練、IC</p></section>
+    <h3 class="sec">台灣就業通 · 每天更新</h3><div id="jlist"></div>
+    <h3 class="sec">到 104 搜尋</h3><p class="empty" style="padding:0 4px">104 不能自動列在這裡，點關鍵字直接看現在的職缺。</p>
     ${JOBQ.map(([n,d,qs])=>`<h3 class="sec">${n}</h3><section class="card"><p class="empty" style="padding-bottom:4px">${d}</p>${qs.map(q=>`<a class="row tap" style="color:inherit;text-decoration:none" href="${esc(jobUrl(q))}" target="_blank" rel="noopener"><span class="nm">${esc(q)}</span><span class="val"></span></a>`).join('')}</section>`).join('')}
-    <p class="fine">搜尋結果由 104 提供，可能還是會出現保險業務員的職缺，看到「承攬」「無底薪」「增員」要留意。</p>`;
+    <p class="fine">搜尋結果由 104 提供，可能還是會出現保險業務員的職缺，看到「承攬」「無底薪」「增員」要留意。每天更新的職缺來自勞動部台灣就業通公開資料，已先排除業務員，一年以上沒更新的也不列。</p>`;
+  drawJobs();loadJobs();
 }
 
 /* ---------- 名片：照片比較大，放在 IndexedDB（只在這台裝置），不佔 localStorage 的空間 ---------- */
