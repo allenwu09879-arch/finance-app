@@ -1,4 +1,4 @@
-"""抓勞動部「台灣就業通」公開的台中職缺，挑出保險通路、教育訓練、IC，寫成 jobs.json 給職涯專區讀。只用標準函式庫。
+"""抓勞動部「台灣就業通」公開的台中職缺，挑出保險公司教育訓練、銀行保險 IC、經代 IC，寫成 jobs.json 給職涯專區讀。只用標準函式庫。
 用法：python3 scripts/jobs.py 輸出檔 [上一次的 jobs.json]
 資料來源：https://data.gov.tw/dataset/44062（政府資料開放授權條款第 1 版）"""
 import datetime, json, re, sys, time, urllib.parse, urllib.request
@@ -11,7 +11,8 @@ MAX_AGE = 365       # 超過一年沒更新的職缺多半已經沒在徵，不�
 ZIPS = '400-404 406-408 411-414 420-424 426-429 432-439'
 
 INS = r'保險|壽險|產險|人壽|保經|保代|銀保|insurance'
-CHANNEL = r'通路|輔銷|銀保|銀行保險|bancassurance'
+IC = r'(?<![A-Za-z])IC(?![A-Za-z])|insurance\s*consultant|駐點|駐行|銀行.{0,6}保險顧問|保險顧問.{0,6}銀行'
+CHANNEL = r'通路|經代|輔銷|銀保|銀行保險|bancassurance'
 SALES = r'保險業務員|業務員|展業|增員|電話行銷|電銷|e顧問|壽險顧問|財務顧問|理財顧問|理財規劃|財務規劃|儲備(主管|幹部)|通訊處|承攬'
 
 def has(p, s):
@@ -21,12 +22,11 @@ def classify(title, company, kind='', desc=''):
     """回傳類別清單；不要的職缺回傳空清單。kind 是台灣就業通的職務類別。"""
     if not has(INS, title + ' ' + company) or has(SALES, title + ' ' + kind):
         return []
-    if has(r'(?<![A-Za-z])IC(?![A-Za-z])|insurance\s*consultant|駐點|駐行|銀行.{0,6}保險顧問|保險顧問.{0,6}銀行', title):
-        return ['ic']
-    if has(CHANNEL, title):
+    if has(IC, title) or has(CHANNEL, title):
         both = title + ' ' + desc
-        cats = [c for c, p in (('bank', r'銀行|銀保|金融通路|bancassurance'), ('broker', r'經代|保代|保經|經紀人')) if has(p, both)]
-        return cats or ['channel']
+        cats = [c for c, p in (('bank', r'銀行|銀保|金融通路|駐點|駐行|bancassurance'), ('broker', r'經代|保代|保經|經紀人')) if has(p, both)]
+        # 沒寫是銀行還是經代的 IC 兩邊都算；車商等其他通路不要
+        return cats or (['bank', 'broker'] if has(IC, title) else [])
     if has(r'教育訓練|訓練|培訓|講師|trainer', title):
         return ['train']
     return []
