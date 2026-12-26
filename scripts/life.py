@@ -1,15 +1,18 @@
-"""抓文化部與觀光署公開的全台活動，合併、分類後寫成 life.json 給生活專區讀。只用標準函式庫。
+"""抓文化部與觀光署公開的全台活動，加上 twmarket 的民間市集，合併、分類後寫成 life.json 給生活專區讀。只用標準函式庫。
 用法：python3 scripts/life.py 輸出檔 [上一次的 life.json]
-資料來源（政府資料開放授權條款第 1 版）：文化部藝文活動 https://data.gov.tw/dataset/6012 等、觀光署活動 https://data.gov.tw/dataset/7778"""
+資料來源（政府資料開放授權條款第 1 版）：文化部藝文活動 https://data.gov.tw/dataset/6012 等、觀光署活動 https://data.gov.tw/dataset/7778
+民間市集：台灣最新文創市集 https://www.twmarket.tw （robots.txt 允許讀取；只取文章標題裡的日期、地點、名稱，並連回原文）"""
 import datetime, html, io, json, re, sys, time, urllib.request, zipfile
 
 CULTURE = 'https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category='
 TOURISM = 'https://media.taiwan.net.tw/XMLReleaseAll_public/v2.0/Zh_tw/Event-json.zip'
+MARKET = 'https://www.twmarket.tw/wp-json/wp/v2/posts?per_page=100&_fields=id,title,link,date&page='
 # 文化部的類別代碼 → 生活專區的分類。競賽(13)、徵選(14)是報名比賽，不列
 KIND = {'1': 'music', '5': 'music', '17': 'music', '2': 'stage', '3': 'stage', '11': 'stage', '6': 'expo', '4': 'kids',
         '8': 'film', '7': 'talk', '19': 'talk', '200': 'talk', '15': '', '16': ''}
 # 沒有明確類別的活動（觀光署、文化部「其他」）用名稱判斷，由上往下第一個符合的為準
-WORDS = [('fest', r'市集|園遊會|年貨|美食|咖啡|啤酒|小吃|農特產|伴手禮|商圈|購物'),
+WORDS = [('market', r'市集|農市|跳蚤|園遊會|年貨|擺攤'),
+         ('fest', r'美食|咖啡|啤酒|小吃|農特產|伴手禮|商圈|購物'),
          ('sport', r'馬拉松|路跑|健行|單車|自行車|登山|步道|騎|泳|露營|運動|球賽|鐵人|風箏|衝浪|划|賞鳥|賞鯨|熱氣球|走讀|小旅行|導覽'),
          ('kids', r'親子|兒童|童玩|寶寶|繪本|小朋友'),
          ('film', r'電影|影展|放映|影片欣賞'),
@@ -106,13 +109,65 @@ def tourism(data, now):
         yield {'id': 't' + str(r.get('EventID')), 't': title, 'k': guess(title), 'c': c, 'p': clean(where.get('Name'), 40) or street[:40],
                'a': street if city(street) else c + clean(ad.get('Town')) + street, 's': [(a, max(b or a, a), '')], 'fee': fee, 'd': clean(r.get('Description'), 160), 'u': link(r.get('WebsiteURL'))}
 
+# 給攤商看的寄售、設櫃，以及廠區、醫院、住宅社區內部的市集不列
+NOT_PUBLIC = r'寄售|寄賣|櫃|常駐|駐點攤商|展售專區|緯創|友達|半導體|科技.*廠|倉儲|研發大樓|醫院'
+HIRE = r'[\s｜|]*((全新|試營運|品牌|餐車|攤位|美食|攤主|攤商)*(與餐車)?(固定)?(招募|招商|招租|聯招))+$'
+
+def market(rows, now):
+    """標題格式：2027.01.09~01.10 台北市-地點-名稱。日期不合理（例如年份打錯）的不列。"""
+    seen = set()
+    for r in rows:
+        m = re.match(r'(20\d\d)\.(\d\d?)\.(\d\d?)(?:\s*[~～]\s*(?:(?:(20\d\d)\.)?(\d\d?)\.)?(\d\d?))?(?![.\d])\s*(.+)', clean(r['title']['rendered']))
+        if not m:
+            continue
+        y, mo, d, y2, mo2, d2, rest = m.groups()
+        a = day(f'{y}/{mo}/{d}')
+        b = day(f'{y2 or y}/{mo2 or mo}/{d2 or d}')
+        if not a or not b or b < a or b < now or re.search(NOT_PUBLIC, rest):
+            continue
+        # 一篇寫好幾個縣市的看不出哪天在哪裡，不列；「地點x168幸福市集」拆成地點和名稱
+        if re.match(r'\S{2}[市縣][、/]', rest):
+            continue
+        rest = re.sub(r'(?<=\S)x168', '-168', rest).replace('台', '臺')
+        # 縣市有時只寫「台中-」「高雄市集-」；新竹、嘉義分不出縣或市就留空
+        c = city(rest) or next((x[0].replace('臺', '台') for x in [[c for c in CITY if rest.startswith(c[:2])]] if len(x) == 1), '')
+        rest = rest.replace('臺', '台')
+        parts = [x.strip() for x in re.split(r'\s*[-－]\s*', rest) if x.strip()]
+        while len(parts) > 1 and re.fullmatch(r'\S{2}[市縣]?集?', parts[0]):
+            parts = parts[1:]
+        if c:
+            parts[0] = re.sub('^' + c + r'\s*', '', parts[0]) or parts[0]
+        place, name = parts[0], '-'.join(parts[1:]) or parts[0]
+        name = re.sub(HIRE, '', name) or place
+        key = (c, re.sub(r'\W', '', place), a, b)
+        if '社區' in place or key in seen:
+            continue
+        seen.add(key)
+        if len(name) < 5 and name != place:   # 「跨年」這種名稱單獨看不懂
+            name = place + ' ' + name
+        yield {'id': f"m{r['id']}", 't': clean(name, 80), 'k': 'market', 'c': c, 'p': clean(place, 40), 'a': '', 's': [(a, b, '')], 'fee': '', 'd': '', 'u': link(r.get('link'))}
+
+def get_market():
+    """市集大多提前兩三個月公布，往回讀約 80 天的文章；任何一頁失敗就回傳 None。"""
+    rows, old = [], (datetime.date.today() - datetime.timedelta(days=80)).isoformat()
+    for i in range(1, 13):
+        got = get(MARKET + str(i))
+        if not isinstance(got, list) or not got:
+            return None
+        rows += got
+        if got[-1]['date'] < old:
+            break
+        time.sleep(1)
+    return rows
+
 def merge(rows, first, now):
     """同縣市同名的活動只留一筆；first 記住每筆第一次出現的日子，用來標「新」。"""
     seen = {}
     for x in rows:
         if not x['t'] or re.search(SKIP, x['t'], re.I) or x['p'] == '線上活動':
             continue
-        key = (re.sub(r'\W', '', x['t']).lower(), x['c'])
+        # 同一個市集品牌會在同縣市不同地點擺，地點不同就分開列
+        key = (re.sub(r'\W', '', x['t']).lower(), x['c'], re.sub(r'\W|\(.*?\)', '', x['p']) if x['id'][0] == 'm' else '')
         old = seen.get(key)
         if old:
             if old['id'][0] == x['id'][0]:   # 兩個來源都有時以文化部的場次為準
@@ -128,9 +183,10 @@ def merge(rows, first, now):
     return sorted(seen.values(), key=lambda x: (x['s'][0][0], x['id']))
 
 def main(out, prev=None):
-    first = {}
+    first, last = {}, []
     try:
-        first = {x['id']: x['f'] for x in json.load(open(prev, encoding='utf-8'))['items']}
+        last = json.load(open(prev, encoding='utf-8'))['items']
+        first = {x['id']: x['f'] for x in last}
     except Exception:
         pass
     now = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).strftime('%Y%m%d')
@@ -146,6 +202,12 @@ def main(out, prev=None):
         rows += tourism(get(TOURISM), now)
     except (TypeError, KeyError):
         bad.append('觀光署')
+    m = get_market()
+    if m is None:   # 市集網站連不上時沿用昨天的，不影響其他活動
+        print('市集沿用上一次的結果', file=sys.stderr)
+        rows += [{**x, 's': [tuple(s) for s in x['s']]} for x in last if x['id'][0] == 'm' and x['s'][-1][1] >= now]
+    else:
+        rows += market(m, now)
     items = merge(rows, first, now)
     # 抓不完整就不要覆蓋昨天的結果
     if bad or len(items) < 100:
