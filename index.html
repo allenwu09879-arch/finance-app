@@ -505,6 +505,11 @@ button.dyh:active{opacity:.8}
 #dqrs{margin-top:16px}.dqb1{width:fit-content;max-width:88%;margin:8px 0;padding:10px 14px;border-radius:18px 18px 18px 5px;background:var(--soft);text-align:left;font-size:16px;line-height:1.5}
 #dqco .verdict{font-size:18px}#dqco .verdict small{display:block;font-size:13px;font-weight:500}#dqco .card{margin-top:10px}.dqcl div{display:flex;gap:12px;align-items:flex-start;padding:8px 0}.dqcl i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a-gold);color:light-dark(#fff,#0b0d0f);font-style:normal;font-weight:700;font-size:13px}.dqcl .ok i{background:var(--grn)}.dqcl p{margin:0;line-height:1.5}.dqcl b{display:block;font-weight:600}.dqw1{margin:0 4px 10px}
 .dqnl{display:block;margin-bottom:8px;font-weight:600}.dqc .in{background:var(--soft)}
+/* 報稅提醒 */
+.txg{margin-top:12px;padding:16px}.txg h4{display:flex;align-items:center;gap:10px;margin:0;font-size:17px;font-weight:600}.txg h4 span:nth-child(2){flex:1}.txg h4 input{width:26px;height:26px;margin:0;accent-color:var(--brand)}
+.txg label{display:block;cursor:pointer}.txr{padding:12px 0;border-bottom:1px solid var(--rule)}.txr:last-of-type{border:0}.txr b{display:block;font-weight:600;font-size:16px}.txr p{margin:2px 0 0;font-size:14px;line-height:1.55;color:var(--mut)}.txr p.hot{color:var(--red);font-weight:600}
+.txa{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.txa :is(a,button){display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--soft);color:var(--brand);font-size:14px;font-weight:600;text-decoration:none}
+.txc{display:flex;align-items:center;justify-content:center;text-decoration:none}.txs{margin:0;padding-left:20px;font-size:14px;line-height:1.7;color:var(--mut)}.txh .hsum{font-weight:600}
 /* 手機：浮在下方的玻璃分頁列 */
 @media(max-width:899px){
   .tabs{margin:0 16px;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 10px));padding:4px;border:0;border-radius:34px;background:light-dark(rgba(255,255,255,.86),rgba(40,40,42,.88));-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 6px 24px rgba(0,0,0,.18),inset 0 0 0 .5px light-dark(rgba(0,0,0,.06),rgba(255,255,255,.14))}
@@ -633,6 +638,7 @@ button.dyh:active{opacity:.8}
 <div class="sheet" id="dysheet" hidden><div class="sh" role="dialog" aria-label="編輯日子" id="dybody"></div></div>
 <div class="sheet" id="lgsheet" hidden><div class="sh" role="dialog" aria-label="記帳" id="lgbody"></div></div>
 <div class="sheet" id="lfsheet" hidden><div class="sh" role="dialog" aria-label="活動內容" id="lfbody"></div></div>
+<div class="sheet" id="txsheet" hidden><div class="sh" role="dialog" aria-label="報稅提醒" id="txbody"></div></div>
 <div class="sheet" id="ksheet" hidden><div class="sh" role="dialog" aria-label="編輯名片" id="kbody"></div></div>
 <div class="sheet kview" id="kview" role="dialog" aria-label="放大名片" hidden><div class="kvs"><img id="kvimg" alt=""></div><div class="kvb"><button id="kvflip">看背面</button><button id="kvrot">轉方向</button><button id="kvclose">關閉</button></div></div>
 <div class="sheet" id="usheet" hidden><div class="sh" role="dialog" aria-label="更新">
@@ -689,6 +695,9 @@ const IC={wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3
  news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>'};
 IC.book='<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>';
 IC.days='<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15.2l2.2 2.1 4-4"/>';
+IC.tax='<path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8.5h6M9 12.5h4"/>';
+IC.car='<path d="M4 16.5v-4l2-5.5h12l2 5.5v4z"/><path d="M4 12.5h16M6 16.5v2.5M18 16.5v2.5M7.5 14.5h1M15.5 14.5h1"/>';
+IC.home='<path d="M4 11l8-7 8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>';
 IC.work='<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 13h18"/>';
 IC.mic='<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5M9 20.5h6"/>';
 IC.chat='<path d="M4 5h11a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 15 14H9l-4 3v-3H4a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4 5z"/><path d="M19.5 9.5a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2v2.5L16 18h-4"/>';
@@ -698,11 +707,12 @@ const ZONES=[
  {id:'me',name:'個人資產',icon:IC.wallet,ac:'teal',desc:'存款、基金、貸款、信用卡、記帳',card:()=>meCard(),pages:[
   ['me','我的資產','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/>',()=>renderMe()],
   ['ledger','記帳',IC.book,()=>renderLedger()]]},
- {id:'daily',name:'金融專區',icon:IC.chart,ac:'gold',desc:'行情、今日資訊、考考你，每天更新',card:()=>dailyCard(),pages:[
+ {id:'daily',name:'金融專區',icon:IC.chart,ac:'gold',desc:'行情、今日資訊、考考你、報稅提醒',card:()=>dailyCard(),pages:[
   ['daily','總覽','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',()=>renderDaily()],
   ['numbers','行情','<path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/>'],
   ['news','今日資訊','<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'],
-  ['quiz','考考你','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>']]},
+  ['quiz','考考你','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>'],
+  ['tax','報稅',IC.tax,()=>renderTax()]]},
  {id:'career',name:'職涯專區',icon:IC.work,ac:'blue',desc:'經歷、自我介紹、薪資、名片、找職缺',card:()=>careerCard(),pages:[
   ['career','我的經歷','<path d="M6 4v16"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="16" r="2"/><path d="M11 7h9M11 16h9"/>',()=>renderCareer()],
   ['intro','自我介紹','<circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c.6-3.4 2.8-5 6-5s5.4 1.6 6 5"/><path d="M16 6h5M17.5 10h3.5M17.5 14h3.5"/>',()=>renderIntro()],
@@ -1162,7 +1172,7 @@ function show(){
     if(a.dataset.z)a.classList.toggle('on',!!z&&a.dataset.z==z.id)});
   $('tabs').classList.toggle('solo',!z||z.pages.length<2);
   $('back').hidden=!z;applyName();
-  window.scrollTo(0,0);
+  window.scrollTo(0,0);taxPop();
 }
 // 資料更新後，重畫目前打開的首頁或總覽
 function renderHub(){const v=curPage();if(v=='home')renderHome();else if(v=='daily')renderDaily();else dqRefresh()}
@@ -2311,24 +2321,89 @@ function lifeCard(){
   return`<p class="hsum">這個週末${lfC?esc(lfC):'全台'}有 ${money(W.length)} 個活動</p>${L.length?`<ul class="hlist">${L.slice(0,3).map(x=>`<li>${esc(x.t)}${x.c?`（${esc(x.c)}）`:''}</li>`).join('')}</ul>`:''}`;
 }
 
-/* ---------- 備份：資產、自選、職涯、名片、倒數日、記帳、演練紀錄放在同一個檔案 ---------- */
-function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯（含自我介紹）、名片照片、倒數日、記帳和演練紀錄。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
+/* ---------- 金融專區：報稅提醒 ----------
+   日期在 data/tax.json，由 scripts/tax.py 產生；同一支程式也產生 data/tax/*.ics 給手機行事曆訂閱。
+   設定存在 brief-tax：on 要提醒的分組、done 已完成的、seen 已經跳過提醒的階段 */
+const TXG={income:['個人所得稅',IC.tax,'gold','每個有所得的人每年 5 月申報'],car:['汽機車',IC.car,'blue','使用牌照稅、公路養管費（原汽燃費）'],home:['房屋土地',IC.home,'teal','房屋稅、地價稅']};
+const TXK={income:['綜合所得稅','申報','申報前一年 1 到 12 月的所得','https://tax.nat.gov.tw/','去報稅網站'],
+ plate:['使用牌照稅','繳納','150cc 以下的機車免繳','https://net.tax.nat.gov.tw/','去線上查繳稅'],
+ road:['公路養管費（原汽燃費）','繳納','汽車、機車都要繳','https://www.mvdis.gov.tw/','去監理服務網'],
+ house:['房屋稅','繳納','名下有房屋才需要','https://net.tax.nat.gov.tw/','去線上查繳稅'],
+ land:['地價稅','繳納','名下有土地才需要（房子通常包含土地）','https://net.tax.nat.gov.tw/','去線上查繳稅']};
+const cleanTax=o=>{o=o&&typeof o=='object'?o:{};const m=x=>x&&typeof x=='object'&&!Array.isArray(x)?x:{};return{on:Array.isArray(o.on)?o.on.filter(g=>TXG[g]):['income'],done:m(o.done),seen:m(o.seen)}};
+let tax=null,taxErr=false,txs;try{txs=cleanTax(JSON.parse(ls.get('brief-tax')))}catch(e){txs=cleanTax()}
+const txSave=()=>ls.set('brief-tax',JSON.stringify(txs));
+const txId=r=>r.k+'-'+r.y,txD=s=>new Date(s+'T00:00:00');
+async function taxLoad(){
+  try{const x=await getJ('data/tax.json');if(!Array.isArray(x.rounds)||!x.rounds.length)throw 0;tax=x.rounds.filter(r=>TXK[r.k]&&TXG[r.g]);taxErr=false}catch(e){taxErr=!tax}
+  if(curPage()=='tax')renderTax();else renderHub();taxPop();
+}
+// 目前在哪個階段：far 還早、soon 兩週內開始、open 進行中、last 最後一週、late 過期 30 天內、past 更早以前
+function txStage(r){const a=daysTo(txD(r.a)),b=daysTo(txD(r.b));return a>14?'far':a>0?'soon':b>7?'open':b>=0?'last':b>=-30?'late':'past'}
+function txText(r){
+  const s=txStage(r),act=TXK[r.k][1],a=daysTo(txD(r.a)),b=daysTo(txD(r.b)),B=dayT(txD(r.b));
+  return s=='late'?`已經過期 ${-b} 天，還沒${act}的話請盡快補辦`:b==0?`今天是最後一天`:s=='last'||s=='open'?`${act}中，剩 ${b} 天，到 ${B}`:`${a} 天後開始，${fmtD(txD(r.a))} 到 ${B}`;
+}
+const txDue=()=>(tax||[]).filter(r=>txs.on.includes(r.g)&&!txs.done[txId(r)]&&!['far','past'].includes(txStage(r)));
+const txNext=()=>(tax||[]).find(r=>txs.on.includes(r.g)&&!txs.done[txId(r)]&&txStage(r)=='far');
+function txRow(r){
+  const s=txStage(r),k=TXK[r.k],done=txs.done[txId(r)],due=!done&&s!='far';
+  return`<div class="txr"><b>${r.k=='income'?r.y-1912+' 年度':r.y-1911+' 年'}${k[0]}</b><p${due&&(s=='last'||s=='late')?' class="hot"':''}>${done?`今年已完成 ✓（期限 ${fmtD(txD(r.b))}）`:txText(r)}</p><p>${k[2]}</p>
+    ${(due&&s!='soon')||done?`<div class="txa">${due?`<a href="${k[3]}" target="_blank" rel="noopener">${k[4]}</a>`:''}<button data-txd="${txId(r)}">${done?'改回未完成':k[1]=='申報'?'我已經報好了':'我已經繳了'}</button></div>`:''}</div>`;
+}
+const txCal=g=>{const u=new URL('data/tax/'+g+'.ics',location.href);return'webcal://'+u.host+u.pathname};
+function renderTax(){
+  const el=$('v-tax');
+  if(!tax){el.innerHTML=`<p class="empty">${taxErr?'現在讀不到報稅日期，連上網路後再打開一次。':'讀取報稅日期中…'}</p>`;return}
+  const due=txDue(),nx=txNext(),hot=due.some(r=>['last','late'].includes(txStage(r)));
+  el.innerHTML=`<h3 class="sec" style="--ac:var(--a-gold)">報稅提醒</h3>
+    <div class="verdict v-${hot?'bad':due.length?'warn':'ok'}">${due.length?`有 ${due.length} 項要處理`:nx?`目前沒有要處理的，下一項是 ${dayT(txD(nx.a))} 開始的${TXK[nx.k][0]}`:'目前沒有要處理的'}</div>
+    ${Object.entries(TXG).map(([g,[n,i,ac,d]])=>{const on=txs.on.includes(g),R=Object.keys(TXK).map(k=>tax.find(r=>r.k==k&&r.g==g&&txStage(r)!='past')).filter(Boolean).sort((a,b)=>a.a<b.a?-1:1);
+      return`<section class="card txg"><label><h4>${icn(i,ac)}<span>${n}</span><input type="checkbox" data-txg="${g}" aria-label="提醒我${n}"${on?' checked':''}></h4></label>${on?R.map(txRow).join('')+`<a class="pri txc" href="${txCal(g)}">加進 iPhone 行事曆</a><button class="sbtn wide" style="margin-top:8px" data-txu="${g}">複製訂閱網址</button><p class="msg" data-ok="1" aria-live="polite"></p>`:`<p class="ivm">${d}。需要的話打勾。</p>`}</section>`}).join('')}
+    <h3 class="sec" style="--ac:var(--a-blue)">app 沒開也要收到通知</h3>
+    <section class="card txg"><ol class="txs"><li>按上面的「加進 iPhone 行事曆」，再按「訂閱」或「加入」。</li><li>如果看到「移除提示」，請保持關閉，不然不會通知。</li><li>完成後，行事曆會在開始前一週、開始當天、截止前一週、截止前一天的早上 9 點通知你。</li><li>按了沒反應，就按「複製訂閱網址」，打開「行事曆」app，按下方的「行事曆」，再按「加入行事曆」和「加入訂閱行事曆」，貼上網址。</li></ol></section>
+    <p class="fine">這個 app 只有打開時才能跳出提醒，沒打開時要靠行事曆通知。日期依固定規則推算，遇假日順延，以財政部等主管機關當年公告為準。</p>`;
+}
+$('v-tax').onchange=e=>{const g=e.target.dataset.txg;if(!g)return;txs.on=e.target.checked?[...txs.on,g]:txs.on.filter(x=>x!=g);txSave();renderTax()};
+const txToggle=id=>{if(txs.done[id])delete txs.done[id];else txs.done[id]=1;txSave()};
+$('v-tax').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.txd){txToggle(b.dataset.txd);renderTax()}
+  else if(b.dataset.txu){const u=txCal(b.dataset.txu).replace('webcal:','https:'),m=b.nextElementSibling;try{await navigator.clipboard.writeText(u);m.textContent='已複製，到行事曆貼上。'}catch(x){m.textContent=u}}};
+// 最後兩天再跳一次
+const txPopKey=r=>{const s=txStage(r);return s=='last'&&daysTo(txD(r.b))<=1?'end':s};
+// 進到首頁或金融專區時跳出來；同一件事每個階段只跳一次
+function taxPop(){
+  const z=zoneOf(curPage());if(document.hidden||(z&&z.id!='daily')||document.querySelector('.sheet:not([hidden])'))return;
+  const due=txDue();if(!due.some(r=>txs.seen[txId(r)]!=txPopKey(r)))return;
+  due.forEach(r=>{txs.seen[txId(r)]=txPopKey(r)});txSave();drawTaxPop();$('txsheet').hidden=false;
+}
+function drawTaxPop(){$('txbody').innerHTML=`<h2>報稅提醒</h2>${txDue().map(txRow).join('')||'<p class="wait">都處理好了。</p>'}<button class="pri" data-close="1">知道了</button><a class="sbtn wide txc" style="margin-top:8px" href="#tax" data-close="1">看全部報稅日期</a>`}
+$('txbody').addEventListener('click',e=>{const b=e.target.closest('[data-txd]');if(!b)return;txToggle(b.dataset.txd);drawTaxPop();if(curPage()=='tax')renderTax();else renderHub()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)taxPop()});
+function taxCard(){
+  if(!tax)return'';const due=txDue(),nx=txNext();
+  return`<a class="hcard txh" href="#tax" style="--ac:var(--a-${due.length?'rose':'teal'})"><h3>${icn(IC.tax)}報稅提醒<small>${due.length?due.length+' 項要處理':'目前沒有'}</small></h3>${due.length?`<ul class="hlist">${due.map(r=>`<li>${TXK[r.k][0]}：${txText(r)}</li>`).join('')}</ul>`:`<p class="hsub">${nx?`下一項：${TXK[nx.k][0]}，${dayT(txD(nx.a))} 開始`:'還沒有勾選要提醒的項目'}</p>`}</a>`;
+}
+
+/* ---------- 備份：資產、自選、職涯、名片、倒數日、記帳、演練紀錄、報稅設定放在同一個檔案 ---------- */
+function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯（含自我介紹）、名片照片、倒數日、記帳、演練紀錄和報稅設定。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
     <div class="bk"><button class="sbtn" data-bk="out">匯出備份</button><label class="sbtn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">匯入備份<input type="file" data-bk="in" accept="application/json,.json" hidden></label></div><p class="msg bkmsg"></p></div>`}
 const bkMsg=(ok,m)=>{const p=$('v-'+curPage()).querySelector('.bkmsg');if(p){p.dataset.ok=ok?'1':'';p.textContent=m}};
 document.addEventListener('click',async e=>{if(e.target.dataset.bk!='out')return;await kReady;const pad=n=>String(n).padStart(2,'0'),d=new Date(),name=`finance-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
-  const blob=new Blob([JSON.stringify({app:'finance-app',v:6,me,watch,career,days,ledger,drill,...(cardErr?{}:{cards})},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
+  const blob=new Blob([JSON.stringify({app:'finance-app',v:7,me,watch,career,days,ledger,drill,tax:txs,...(cardErr?{}:{cards})},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
 document.addEventListener('change',async e=>{
   if(e.target.dataset.bk!='in'||!e.target.files[0])return;
   try{
     // 只取代檔案裡有的部分：舊備份沒有職涯，匯入時現在的職涯會留著
-    const o=JSON.parse(await e.target.files[0].text()),hasMe=!!(o&&o.me&&Array.isArray(o.me.items)),hasC=!!(o&&o.career&&typeof o.career=='object'),hasK=!!(o&&Array.isArray(o.cards)),hasD=!!(o&&Array.isArray(o.days)),hasL=!!(o&&o.ledger&&Array.isArray(o.ledger.items)),hasQ=!!(o&&Array.isArray(o.drill));if(!hasMe&&!hasC&&!hasK&&!hasD&&!hasL&&!hasQ)throw 0;
+    const o=JSON.parse(await e.target.files[0].text()),hasMe=!!(o&&o.me&&Array.isArray(o.me.items)),hasC=!!(o&&o.career&&typeof o.career=='object'),hasK=!!(o&&Array.isArray(o.cards)),hasD=!!(o&&Array.isArray(o.days)),hasL=!!(o&&o.ledger&&Array.isArray(o.ledger.items)),hasQ=!!(o&&Array.isArray(o.drill)),hasT=!!(o&&o.tax&&Array.isArray(o.tax.on));if(!hasMe&&!hasC&&!hasK&&!hasD&&!hasL&&!hasQ&&!hasT)throw 0;
     e.target.value='';
-    if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯',hasK&&'名片',hasD&&'倒數日',hasL&&'記帳',hasQ&&'演練紀錄'].filter(Boolean).join('、')}資料，確定嗎？`))return;
+    if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯',hasK&&'名片',hasD&&'倒數日',hasL&&'記帳',hasQ&&'演練紀錄',hasT&&'報稅設定'].filter(Boolean).join('、')}資料，確定嗎？`))return;
     if(hasMe){me=o.me;saveMe();if(Array.isArray(o.watch)){watch=o.watch.filter(w=>w&&typeof w.code=='string');saveWatch();renderNumbers()}}
     if(hasC){const keep=career.intros;career=cleanCareer(o.career);if(!Array.isArray(o.career.intros))career.intros=keep;saveCareer()}
     if(hasD){days=cleanDays(o.days);ls.set('brief-days',JSON.stringify(days))}
     if(hasL){const v=cleanLedger(o.ledger);lSave(v.items,v.budget)}
     if(hasQ)dqSave(o.drill);
+    if(hasT){txs=cleanTax(o.tax);txSave()}
     let kOk=true;
     if(hasK){const k=cleanCards(o.cards);try{await kReady;await kTx('readwrite',s=>{s.clear();k.forEach(c=>s.put(c))});cards=k;cardErr=false}catch(x){kOk=false}}
     renderMe();if(curPage()=='career')renderCareer();if(curPage()=='days')renderDays();if(curPage()=='ledger')renderLedger();if(curPage()=='drill')renderDrill();bkMsg(kOk,kOk?'匯入完成。':'其他資料匯入完成，但名片存不進去，可能是空間不夠。');
@@ -2456,17 +2531,19 @@ function quickGrid(){
   const quick=[['台股',pick('加權')],['美股',pick('S&P')],['美元',pick('美元兌台幣')],['黃金',pick('黃金')]].filter(x=>x[1]);
   return`<div class="qgrid">${quick.map(([k,n])=>`<div><span>${k}</span><b class="num">${esc(n.value)||'—'}</b>${pill(n)}</div>`).join('')}</div>`;
 }
-function dailyCard(){return quickGrid()+`<p class="hsum" style="margin-top:12px">${esc(cur().summary||'')}</p>`}
+function dailyCard(){const d=txDue()[0];return(d?`<p class="hsum" style="margin:0 0 10px;color:var(--red)">${TXK[d.k][0]}：${txText(d)}</p>`:'')+quickGrid()+`<p class="hsum" style="margin-top:12px">${esc(cur().summary||'')}</p>`}
 
 /* ---------- 金融專區：總覽 ---------- */
 function renderDaily(){
   const b=cur(),st=(b.stories||[]).slice(0,3),best=ls.get(bestKey(b.date));
   $('v-daily').innerHTML=`<div class="hgrid">
+      ${txDue().length?taxCard():''}
       <a class="hcard" href="#numbers" style="--ac:var(--a-gold)"><h3>${icn(IC.chart)}${liveOn()?'即時行情':'今日行情'}<small>${liveOn()?fmtT(live.t)+' 更新':esc(b.label||b.date)}</small></h3>${quickGrid()}</a>
       <a class="hcard" href="#news" style="--ac:var(--a-blue)"><h3>${icn(IC.news)}今日重點<small>${esc(b.label||b.date)}</small></h3>
         <p class="hsum">${esc(b.summary||'')}</p><ul class="hlist">${st.map(x=>`<li>${esc(x.title)}</li>`).join('')}</ul></a>
       <a class="hcard" href="#quiz" style="--ac:var(--a-violet)"><h3>${icn(IC.quiz)}考考你<small>每輪 7 題</small></h3>
         <p class="hbig num">${best!=null?best+'<small> / 7</small>':'<small>今天還沒做</small>'}</p><p class="hsub">${best!=null?'今天的最佳成績，再挑戰一輪？':'花 2 分鐘，確認自己看懂今天的內容'}</p></a>
+      ${txDue().length?'':taxCard()}
     </div>
     <p class="fine">行情與新聞只供學習參考，不是投資建議。</p>`;
 }
@@ -2526,7 +2603,7 @@ $('ulive').onclick=async()=>{const b=$('ulive');b.disabled=true;$('ulivest').tex
   catch(e){$('ulivest').textContent='現在連不上，先顯示上次的行情。'+(live?`（${fmtT(live.t)}）`:'')}
   b.disabled=false};
 $('usheet').addEventListener('click',e=>{if(e.target.id=='ureload'){if(swReg&&swReg.waiting)swReg.waiting.postMessage('skip');setTimeout(()=>location.reload(),300)}});
-loadData(false);dqLoad();lfLoad();
+loadData(false);dqLoad();lfLoad();taxLoad();
 if('serviceWorker' in navigator){
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded&&dq.st=='idle'){reloaded=true;location.reload()}});

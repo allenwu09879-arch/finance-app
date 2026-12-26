@@ -1,6 +1,6 @@
 // 離線快取：app 本體先用快取，每日資料先抓網路、失敗才用快取
-const VER = 'v32';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/allen-icon-192.png', 'icons/allen-icon-512.png', 'icons/allen-apple-touch-icon.png', 'data/drills.json'];
+const VER = 'v33';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/allen-icon-192.png', 'icons/allen-icon-512.png', 'icons/allen-apple-touch-icon.png', 'data/drills.json', 'data/tax.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open('shell-' + VER).then(c => c.addAll(SHELL.map(x => new Request(x, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
