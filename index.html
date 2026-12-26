@@ -473,7 +473,7 @@ button.dyh:active{opacity:.8}
 .lgc{padding:6px 16px}.lgc>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;align-items:center;padding:10px 0}.lgc .icn{grid-row:1/3}.lgc p{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px;font-size:15px;line-height:1.4}.lgc p b{font-weight:500}.lgc p span{color:var(--mut);font-size:14px}
 .lgc i{display:block;height:8px}.lgc .icn{height:28px}.lgc u{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--a-blue)}
 .lgd{display:flex;justify-content:space-between;margin:14px 4px 6px;font-size:13px;color:var(--mut)}.dyp>.lga{font-size:16px!important;font-weight:600;color:var(--ink)!important}.lgall{margin-top:12px}
-.lgcard{display:block;margin-top:14px}.lgr h4{display:flex;justify-content:space-between;gap:8px;margin:12px 0 0;font-size:14px;font-weight:600;line-height:1.5}.lgr h4 span{color:var(--mut);font-weight:500;font-size:13px}.lgr .sbtn{margin-top:10px}.lgu{margin:10px 0 0}.lgs{margin:12px 0 0;padding-left:22px;font-size:14px;line-height:1.7}.lgs a{color:var(--brand)}#lgai:disabled{opacity:.6}
+.lgcard{display:block;margin-top:14px}
 .lgo{display:flex;align-items:center;justify-content:center;text-decoration:none}.sbtn.lgo{margin-top:8px}
 .in.ta{height:auto;padding:12px;line-height:1.5;resize:vertical;font-family:inherit}
 #jbody .yn [aria-pressed=true]{background:light-dark(var(--band),var(--brand));color:light-dark(#fff,#101318)}
@@ -1750,11 +1750,11 @@ function renderLedger(){
     <div class="ad"><div><span>收入</span><b class="num">${money(M.i)}</b></div><div><span>${b?(M.o>b?'超出預算':'預算還剩'):'收入 − 支出'}</span><b class="num">${money(b?Math.abs(b-M.o):M.i-M.o)}</b></div></div>`;
   const L=M.L.slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id),show=lgAll?L:L.slice(0,8),ds=[...new Set(show.map(x=>x.d))];
   $('lgb').innerHTML=(cats.length?`<h3 class="sec">花在哪裡</h3><section class="card lgc">${cats.map(([k,v])=>`<div>${icn(LC[k][2],LC[k][1])}<p><b>${LC[k][0]}</b><span class="num">${money(v)} 元 · ${pctS(v/M.o*100)}</span></p><i aria-hidden="true"><u style="width:${Math.max(1,v/mx*100)}%"></u></i></div>`).join('')}</section>`:'')+
-    `<h3 class="sec">分析</h3>${R.length?R.map(([s,t,x])=>`<div class="chk v-${s}"><b>${t}</b><p>${x}</p></div>`).join('')+aiBox(lgM):'<p class="empty">記下第一筆支出，這裡就會開始分析。</p>'}
+    `<h3 class="sec">分析</h3>${R.length?R.map(([s,t,x])=>`<div class="chk v-${s}"><b>${t}</b><p>${x}</p></div>`).join('')+'<button class="pri" id="lgai">請 AI 深入分析</button>':'<p class="empty">記下第一筆支出，這裡就會開始分析。</p>'}
     <div class="gh"><h3>記錄</h3><button class="sbtn" data-ln="1">＋ 自己填</button></div>
     ${L.length?ds.map(d=>{const D=dOf(d),o=lSum(L.filter(x=>x.d==d&&!isInc(x)));return`<p class="lgd"><span>${D.getMonth()+1}月${D.getDate()}日（${'日一二三四五六'[D.getDay()]}）</span><span class="num">${o?money(o)+' 元':''}</span></p><section class="card">${show.filter(x=>x.d==d).map(lRow).join('')}</section>`}).join('')+(L.length>show.length?`<button class="sbtn wide lgall" data-la="1">顯示全部 ${L.length} 筆</button>`:''):`<p class="empty">${ymT(lgM)}還沒有記錄。</p>`}
     <h3 class="sec">每月預算</h3><section class="card lgf"><label for="lgbud">每個月想控制在多少以內（可不填）</label><input class="in" id="lgbud" type="number" inputmode="numeric" min="0" step="1" placeholder="例如 25000" value="${b??''}"></section>
-    <h3 class="sec">備份</h3>${backupCard()}<p class="fine">記帳只存在這台裝置，不會上傳。只有你按「請 AI 分析」時，這個月和前三個月的花費才會送給 AI。分析只供參考，不是理財建議。</p>`;
+    <h3 class="sec">備份</h3>${backupCard()}<p class="fine">記帳只存在這台裝置，不會上傳。只有你按「請 AI 深入分析」並自己貼出去時，AI 才會看到。分析只供參考，不是理財建議。</p>`;
 }
 const lDraw=()=>{const y=scrollY;renderLedger();scrollTo(0,y)};
 const LFULL='存不進去，可能是空間不夠或瀏覽器在無痕模式。';
@@ -1802,68 +1802,10 @@ $('lgbody').onclick=e=>{
     $('lgh').textContent=LHINT;closeSheets();lDraw();
   }
 };
-/* 內建 AI：用使用者自己的 Claude API 金鑰，從這台裝置直接連到 Anthropic。
-   金鑰在 brief-aikey（不放進備份檔）、給 AI 看多少在 brief-aiw、最近一次結果在 brief-ai */
-const AI_MODEL='claude-opus-5-6',AI_USD=[4,20]; // 每百萬 token 的美元價格：[輸入, 輸出]，換模型要一起改
-const aiKey=()=>ls.get('brief-aikey')||'',aiDetail=()=>ls.get('brief-aiw')!='0';
-const AI_STR={type:'string'},aiObj=p=>({type:'object',properties:p,required:Object.keys(p),additionalProperties:false});
-const AI_SCHEMA=aiObj({summary:AI_STR,findings:{type:'array',items:aiObj({title:AI_STR,text:AI_STR})},tips:{type:'array',items:aiObj({title:AI_STR,text:AI_STR,save:{type:'integer'}})},budget:{type:'integer'}});
-const AI_SYS=`你是記帳分析師，用繁體中文、白話、簡短地分析使用者的花費，單位是新台幣。
-summary：兩句話以內的總結。
-findings：2 到 4 個最值得知道的花費習慣或變化，title 十個字以內，text 兩句以內並引用數字。
-tips：最多 3 個最值得調整的地方，save 是每個月大約能省的金額（整數，無法估計填 0）。
-budget：建議的下個月總預算（整數，資料太少無法建議填 0）。
-只根據提供的數字，資料少或不確定就直說。不要推薦特定投資或保險商品。文字不要用 Markdown。`;
-function aiClean(o){
-  const S=x=>typeof x=='string'?x.trim():'',I=x=>typeof x=='number'&&x>0&&x<=1e9?Math.round(x):0,A=x=>(Array.isArray(x)?x:[]).filter(y=>y&&S(y.text)).map(y=>({title:S(y.title),text:S(y.text),save:I(y.save)}));
-  const v={summary:S(o&&o.summary),findings:A(o&&o.findings),tips:A(o&&o.tips),budget:I(o&&o.budget)};if(!v.summary)throw 0;return v;
-}
-let aiBusy=false,aiErr='',aiRes=(()=>{try{const x=JSON.parse(ls.get('brief-ai')||'null');return x&&typeof x.m=='string'?{m:x.m,t:n0(x.t),c:n0(x.c),r:aiClean(x.r)}:null}catch(e){return null}})();
-function aiBox(m){
-  const x=aiRes&&aiRes.m==m?aiRes:null;
-  return`<h3 class="sec">AI 分析</h3>${x?`<div class="chk v-info lgr"><b>總結</b><p>${esc(x.r.summary)}</p>${x.r.findings.map(f=>`<h4>${esc(f.title)}</h4><p>${esc(f.text)}</p>`).join('')}</div>
-    ${x.r.tips.length?`<div class="chk v-ok lgr"><b>可以調整的地方</b>${x.r.tips.map(f=>`<h4>${esc(f.title)}${f.save?`<span class="num">每月約省 ${money(f.save)} 元</span>`:''}</h4><p>${esc(f.text)}</p>`).join('')}</div>`:''}
-    ${x.r.budget?`<div class="chk v-info lgr"><b>建議的下個月預算</b><p>${money(x.r.budget)} 元</p>${x.r.budget==ledger.budget?'':`<button class="sbtn" data-ab="${x.r.budget}">設成每月預算</button>`}</div>`:''}
-    <p class="fine lgu">${fmtT(x.t)} 分析，費用約 US$${x.c.toFixed(3)}。之後新增的記錄不在內。</p>`:''}
-    ${aiErr?`<p class="msg" role="alert">${esc(aiErr)}</p>`:''}<button class="pri" id="lgai"${aiBusy?' disabled':''}>${aiBusy?'AI 分析中，請讓 app 開著…':x?'重新分析':'請 AI 分析'}</button>${aiKey()?'<button class="sbtn wide" id="lgset" style="margin-top:8px">AI 設定</button>':''}`;
-}
-const aiShow=()=>{if(curPage()=='ledger')lDraw()};
-async function runAI(){
-  if(aiBusy)return;const m=lgM,ct=new AbortController(),to=setTimeout(()=>ct.abort(),180000);aiBusy=true;aiErr='';aiShow();
-  try{
-    let r;
-    try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ct.signal,headers:{'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2026-10-21','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:AI_MODEL,max_tokens:16000,system:AI_SYS,output_config:{effort:'medium',format:{type:'json_schema',schema:AI_SCHEMA}},messages:[{role:'user',content:lData(m,aiDetail())}]})})}
-    catch(e){throw ct.signal.aborted?'等太久沒有回應，請再試一次。':'連不上 AI，請確認網路後再試一次。分析時請讓 app 開著。'}
-    const o=await r.json().catch(()=>null);
-    if(!r.ok){const w=o&&o.error&&o.error.message||'';throw r.status==401?'金鑰不正確或已經失效，請到「AI 設定」重新貼上。':r.status==402?'API 帳戶的餘額或付款有問題，請到 Claude Console 儲值。':r.status==429?'用量到上限了，請稍後再試，或檢查 Console 的花費上限。':r.status>=500?'AI 現在很忙，請過幾分鐘再試。':`AI 沒有接受這次分析（${r.status}）。${w}`}
-    if(!o||o.stop_reason!='end_turn')throw'AI 這次沒有完成分析，請再試一次。';
-    let v;try{v=aiClean(JSON.parse(o.content.filter(x=>x.type=='text').map(x=>x.text).join('')))}catch(e){throw'AI 的回答看不懂，請再試一次。'}
-    const u=o.usage||{};aiRes={m,t:Math.floor(Date.now()/1000),c:(n0(u.input_tokens)*AI_USD[0]+n0(u.output_tokens)*AI_USD[1])/1e6,r:v};ls.set('brief-ai',JSON.stringify(aiRes));
-  }catch(e){aiErr=typeof e=='string'?e:'分析沒有成功，請再試一次。'}
-  clearTimeout(to);aiBusy=false;aiShow();
-}
-function openAI(){const k=aiKey();$('lgbody').innerHTML=`<h2>${k?'AI 設定':'第一次使用 AI 分析'}</h2><p class="wait" style="margin:0">分析由 Claude 提供，用你自己的 API 金鑰，按用量付費，和 Claude 的月費訂閱分開計費。每次分析完會顯示花了多少。</p>
-    ${k?'':`<ol class="lgs"><li>打開 <a href="https://platform.claude.com/" target="_blank" rel="noopener">Claude Console</a>，註冊或登入。</li><li>在 Billing 儲值，並設每月花費上限。</li><li>在 API keys 建立一把金鑰，複製後貼到下面。</li></ol>`}
-    <label>${k?'換一把金鑰（不換就留空）':'API 金鑰'}<input class="in" id="lgkey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${k?'已儲存，結尾 '+esc(k.slice(-4)):'sk-ant-…'}"></label>
-    <label>要給 AI 看多少</label><div class="seg" id="lgaw"><button data-aw="1" aria-pressed="${aiDetail()}">含項目名稱</button><button data-aw="0" aria-pressed="${!aiDetail()}">只給分類金額</button></div>
-    <p class="dyx">按「請 AI 分析」時，這個月和前三個月的花費會送到 Anthropic，對方會保留 30 天。金鑰只存在這台裝置，不會放進備份檔；不要把金鑰傳給別人。</p>
-    <p class="msg" id="lgmsg" role="alert"></p><button class="pri" id="lgksave">${k?'儲存':'儲存並開始分析'}</button>
-    ${k?'<button class="sbtn del" id="lgkdel">移除金鑰</button>':'<button class="sbtn wide" id="lgcopy" style="margin-top:8px">不用金鑰，複製去問 AI</button>'}<button class="sbtn" data-close="1" style="width:100%;margin-top:8px">取消</button>`;
-  $('lgsheet').hidden=false;$('lgbody').scrollTop=0}
-$('lgbody').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.aw)$('lgaw').querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z==b));
-  else if(b.id=='lgcopy')openCopy();
-  else if(b.id=='lgkdel'){if(!confirm('確定從這台裝置移除金鑰嗎？'))return;ls.del('brief-aikey');aiErr='';closeSheets();lDraw()}
-  else if(b.id=='lgksave'){
-    const v=$('lgkey').value.trim(),first=!aiKey();
-    if(v||first){if(!/^sk-ant-(?!admin)[\w-]{10,}$/.test(v)){$('lgmsg').textContent='這不像 API 金鑰，應該是 sk-ant- 開頭的一長串。';return}if(!ls.set('brief-aikey',v)){$('lgmsg').textContent=LFULL;return}}
-    ls.set('brief-aiw',$('lgaw').querySelector('[aria-pressed=true]').dataset.aw);aiErr='';closeSheets();if(first)runAI();else lDraw();
-  }
-});
-/* 不用金鑰的做法：先複製，再由使用者自己貼到 AI 的 app，資料不會自動送出 */
-function openCopy(){$('lgbody').innerHTML=`<h2>複製去問 AI</h2><p class="wait" style="margin:0">按下面的按鈕會複製這段文字並打開 AI，在對話框貼上、送出就會開始分析。送出後，那家 AI 公司會收到這些內容。</p>
+// 曾經短暫有過用 API 金鑰的版本，把可能留在裝置上的金鑰和設定清掉
+['brief-aikey','brief-aiw','brief-ai'].forEach(ls.del);
+/* 交給 AI：先複製，再由使用者自己貼到 AI 的 app，資料不會自動送出 */
+function openAI(){$('lgbody').innerHTML=`<h2>請 AI 深入分析</h2><p class="wait" style="margin:0">按下面的按鈕會複製這段文字並打開 AI，在對話框貼上、送出就會開始分析。送出後，那家 AI 公司會收到這些內容。</p>
     <label>要給 AI 看多少</label><div class="seg" id="lgw"><button data-w="1">含項目名稱</button><button data-w="0">只給分類金額</button></div>
     <label for="lgp">會複製的內容（可以修改）</label><textarea class="in ta" id="lgp" rows="9"></textarea>
     <p class="msg" id="lgmsg" role="status"></p>
@@ -1879,9 +1821,8 @@ $('lgbody').addEventListener('click',e=>{
   if(ok){p.blur();say(true)}else{if(b.href)e.preventDefault();(navigator.clipboard?navigator.clipboard.writeText(p.value):Promise.reject()).then(()=>{say(true);if(b.href)m.textContent='已複製，再按一次就會打開。'},()=>say(false))}
 });
 $('v-ledger').onclick=e=>{
-  const ab=e.target.closest('[data-ab]');if(ab){if(lSave(ledger.items,+ab.dataset.ab))lDraw();return}
-  const t=e.target.closest('[data-lm],[data-le],[data-ln],[data-la],#lgai,#lgset');if(!t)return;const d=t.dataset;
-  if(d.lm){lgM=ymAdd(lgM,+d.lm);lgAll=false;lDraw()}else if(d.le)openL(+d.le);else if(d.ln)openL();else if(d.la){lgAll=true;lDraw()}else if(t.id=='lgai'&&aiKey())runAI();else openAI();
+  const t=e.target.closest('[data-lm],[data-le],[data-ln],[data-la],#lgai');if(!t)return;const d=t.dataset;
+  if(d.lm){lgM=ymAdd(lgM,+d.lm);lgAll=false;lDraw()}else if(d.le)openL(+d.le);else if(d.ln)openL();else if(d.la){lgAll=true;lDraw()}else openAI();
 };
 $('v-ledger').addEventListener('change',e=>{if(e.target.id!='lgbud')return;const v=Math.round(Number(e.target.value));if(lSave(ledger.items,v>0&&v<=1e9?v:null))lDraw()});
 function ledgerCard(){
