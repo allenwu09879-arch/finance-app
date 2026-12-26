@@ -477,6 +477,11 @@ button.dyh:active{opacity:.8}
 .lgo{display:flex;align-items:center;justify-content:center;text-decoration:none}.sbtn.lgo{margin-top:8px}
 .ivs{margin:0 0 6px}.ivs button::before{display:none}.ivs button{font-size:14px;padding:0 16px}
 .ivc{padding:16px}.ivc h4{margin:0;font-size:18px;font-weight:600;overflow-wrap:anywhere}.ivm{margin:2px 0 0;font-size:13px;color:var(--mut)}.sh .ivm{margin:6px 4px 0}.ivt{margin:14px 0 18px;font-size:17px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}.ivb{display:flex;gap:8px}.ivb .sbtn{flex:1;height:44px;padding:0 6px;color:var(--brand);max-width:200px}
+.csc{padding:16px}.css{margin:0 0 4px;font-size:16px;line-height:1.65;overflow-wrap:anywhere}.csc h4{margin:16px 0 4px;font-size:15px;font-weight:600}
+.csl{list-style:none;margin:0;padding:0}.csl li{position:relative;padding:8px 0 8px 32px;overflow-wrap:anywhere}.csl li::before{position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.csl.g li::before{content:"✓";background:light-dark(#248a3d,#23893f)}.csl.w li::before{content:"!";background:light-dark(#b86e00,#b87400)}.csl b{font-weight:600;font-size:15px}.csl p{margin:1px 0 0;font-size:14px;line-height:1.55;color:var(--mut)}
+.csl :is(button,a){display:inline-flex;align-items:center;min-height:36px;padding:0 14px;margin-top:6px;border:0;border-radius:18px;background:var(--soft);color:var(--brand);font-size:14px;font-weight:600;text-decoration:none}
+.csc>.sbtn{margin-top:14px}.csn{margin:10px 2px 0;font-size:12px;color:var(--mut)}
 .in.ta{height:auto;padding:12px;line-height:1.5;resize:vertical;font-family:inherit}
 #jbody .yn [aria-pressed=true]{background:light-dark(var(--band),var(--brand));color:light-dark(#fff,#101318)}
 .bkmsg[data-ok="1"]{color:var(--brand)}
@@ -1344,6 +1349,7 @@ function renderCareer(){
       ${career.skills.length?`<div class="sk">${career.skills.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
       ${jobs.length?`<div class="ad">${tile('工作年資',span2(wm)||'即將開始')}${tile('待過的公司',orgs+' 間')}</div>`:''}</section>
     ${ganttHtml()}
+    ${csHtml()}
     <h3 class="sec">完整經歷</h3>
     <div class="cva">${Object.keys(JT).map(k=>`<button class="sbtn" data-jn="${k}">＋ ${JT[k][0]}</button>`).join('')}</div>
     ${L.length?`<ol class="tl">${L.map(([x,k])=>{const d=x.t=='job'?span2(Math.min(endN(x),nowN())-ymN(x.from)+1):'',lines=x.note.split('\n').map(s=>s.replace(/^\s*[-•・*]\s*/,'').trim()).filter(Boolean);
@@ -1436,8 +1442,8 @@ $('jbody').onclick=e=>{
   if(jEd!=null)career[key][jEd]=c;else career[key].push(c);jDone();
 };
 $('v-career').onclick=$('v-pay').onclick=e=>{
-  const t=e.target.closest('[data-prof],[data-jn],[data-je],[data-pn],[data-pe],[data-pm]');if(!t)return;const d=t.dataset;
-  if(d.prof)openJ('prof');else if(d.jn)openJ(d.jn);else if(d.je)openJ(career.items[d.je].t,+d.je);else if(d.pn)openJ('pay');else if(d.pe)openJ('pay',+d.pe);
+  const t=e.target.closest('[data-cs],[data-prof],[data-jn],[data-je],[data-pn],[data-pe],[data-pm]');if(!t)return;const d=t.dataset;
+  if(d.cs)csAsk();else if(d.prof)openJ('prof');else if(d.jn)openJ(d.jn);else if(d.je)openJ(career.items[d.je].t,+d.je);else if(d.pn)openJ('pay');else if(d.pe)openJ('pay',+d.pe);
   else{payMode=d.pm;$('pseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b==t));drawPay()}
 };
 $('v-career').onkeydown=$('v-pay').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('[data-je],[data-pe]')){e.preventDefault();e.target.click()}};
@@ -1480,6 +1486,78 @@ function renderJobs(){
     <p class="fine">搜尋結果由 104 提供，可能還是會出現保險業務員的職缺，看到「承攬」「無底薪」「增員」要留意。每天更新的職缺來自勞動部台灣就業通公開資料，已先排除業務員，一年以上沒更新的也不列。</p>`;
   drawJobs();loadJobs();
 }
+
+/* ---------- 經歷總結：只看填進來的內容，用固定規則整理，不連網路 ---------- */
+const csLines=x=>x.note.split('\n').map(s=>s.replace(/^\s*[-•・*]\s*/,'').trim()).filter(Boolean);
+// 有沒有寫出具體成果：數字要接單位才算，避免把年份、104、ISO 9001 當成成果
+const csNum=s=>/\d[\d,.]*\s*(%|％|[萬億千百人位名倍成間家件場支次個元堂梯天張筆分])(?!\d)|[二兩三四五六七八九十百千]+\s*(人|位|名|倍|成|間|家|件|場|堂|梯|萬)|第一名|冠軍/.test(s.replace(/(19|20)\d{2}\s*[年/.-]\s*(\d{1,2}\s*月?)?/g,''));
+const csName=x=>esc(x.org||x.role),csJob=x=>esc([x.org,x.role].filter(Boolean).join('的'));
+function csFacts(){
+  const jobs=jobsOf(),good=[],fix=[],wm=workMonths(),now=nowN(),key=x=>career.items.indexOf(x),edit=(x,t)=>`<button data-je="${key(x)}">${t}</button>`;
+  if(!wm)return null;
+  // 同一間公司的不同職務算在一起
+  const by=new Map();for(const x of jobs.slice().reverse()){const k=x.org||x.role,m=by.get(k)||{x,m:new Set(),roles:[]};for(let i=ymN(x.from),e=Math.min(endN(x),now);i<=e;i++)m.m.add(i);if(x.role&&!m.roles.includes(x.role))m.roles.push(x.role);by.set(k,m)}
+  const orgs=[...by.values()],longest=orgs.reduce((a,b)=>b.m.size>a.m.size?b:a),notes=jobs.flatMap(csLines),nums=notes.filter(csNum).sort((a,b)=>b.length-a.length),certs=career.items.filter(x=>x.t=='cert').sort((a,b)=>ymN(b.from)-ymN(a.from));
+  const lead=jobs.find(x=>/經理|主管|主任|襄理|協理|副理|店長|組長|課長|處長|總監/.test(x.role)||csLines(x).some(s=>/帶領|帶(了|過)?\s*[\d一二兩三四五六七八九十]+\s*(位|名|個|人)|管理.{0,8}(團隊|人員|同仁|部屬)|(團隊|人員|同仁).{0,4}管理/.test(s)));
+  const up=orgs.find(o=>o.roles.length>1);
+  if(nums.length)good.push(['成果有具體數字',`有 ${nums.length} 條寫出數字，例如「${esc(nums[0].slice(0,40))}${nums[0].length>40?'…':''}」，比只寫負責什麼更有說服力。`]);
+  if(up)good.push(['同一間公司承擔過不同職務',`在${csName(up.x)}從「${esc(up.roles[0])}」到「${esc(up.roles.at(-1))}」，可以說明公司為什麼把新的工作交給你。`]);
+  if(lead)good.push(['有帶人或管理的經驗',`${csName(lead)}的經歷看得到管理職責，應徵主管或教育訓練類的工作時可以放前面講。`]);
+  if(longest.m.size>=24)good.push(['做得久、夠穩定',`在${csName(longest.x)}待了 ${span2(longest.m.size)}。`]);
+  if(wm>=36)good.push(['累積了完整的工作經驗',`工作年資共 ${span2(wm)}。`]);
+  if(certs.length&&now-ymN(certs[0].from)<=36)good.push(['有持續進修',`最近一張證照是 ${ymS(certs[0].from)} 的「${esc(certs[0].role||certs[0].org)}」${certs.length>1?`，總共 ${certs.length} 張`:''}。`]);
+  const P=paySorted().map(p=>p[0]).filter(p=>ymN(p.from)<=now),yrs=P.length>1?(ymN(P.at(-1).from)-ymN(P[0].from))/12:0,g=yrs>=1?((P.at(-1).base/P[0].base)**(1/yrs)-1)*100:0;
+  if(g>=4)good.push(['薪資有成長',`依你的薪資紀錄，月薪平均每年成長 ${pctS(g)}。`]);
+
+  const blank=jobs.filter(x=>!csLines(x).length),flat=jobs.filter(x=>csLines(x).length&&!csLines(x).some(csNum));
+  if(blank.length)fix.push([`有 ${blank.length} 份工作還沒寫做了什麼`,`${blank.slice(0,3).map(csJob).join('、')}只有職稱和時間，別人看不出你的貢獻。先補 2～3 點。`,edit(blank[0],'去補上')]);
+  if(flat.length)fix.push(['成果可以再具體一點',`${flat.slice(0,3).map(csJob).join('、')}有寫工作內容，但沒有數字。想想服務過幾個人、辦過幾場、成長多少。`,edit(flat[0],'去修改')]);
+  // 空窗：兩份工作之間，念書的時間不算
+  const busy=new Set();for(const x of career.items)if(x.t!='cert')for(let i=ymN(x.from),e=endN(x);i<=e;i++)busy.add(i);
+  const gaps=[];let s=null;for(let i=Math.min(...jobs.map(x=>ymN(x.from)));i<=now+1;i++){if(i<=now&&!busy.has(i))s??=i;else if(s!=null){if(i-s>=4)gaps.push([s,i-1]);s=null}}
+  const ym=n=>Math.floor(n/12)+'/'+(n%12+1);
+  if(gaps.length){const [a,b]=gaps.at(-1);fix.push(b==now?['最近這段時間還沒有紀錄',`${ym(a)} 到現在是空的。如果有新工作或進修，記得補上；如果在休息或轉換，先想好一句話說明。`,'<button data-jn="job">新增工作</button>']
+    :[`有 ${gaps.length} 段超過 3 個月的空檔`,`最近一段是 ${ym(a)} 到 ${ym(b)}，面試常會問到，先準備一句簡單的說明。`,''])}
+  const short=orgs.filter(o=>o.m.size<12&&!jobs.some(x=>x.now&&(x.org||x.role)==(o.x.org||o.x.role)));
+  if(short.length>1)fix.push([`有 ${short.length} 間公司待不到一年`,`${short.slice(0,3).map(o=>csName(o.x)).join('、')}。先想好每次離開的原因，和你從中學到什麼。`,'']);
+  if(!certs.length)fix.push(['還沒有證照紀錄','有考過的證照或上過的課都可以加進來，換工作時很加分。','<button data-jn="cert">新增證照</button>']);
+  else if(now-ymN(certs[0].from)>36)fix.push(['最近三年沒有新的證照',`上一張是 ${ymS(certs[0].from)}。如果這幾年有進修，記得補上；沒有的話可以挑一張和目標工作有關的。`,'<button data-jn="cert">新增證照</button>']);
+  if(career.skills.length<3)fix.push([career.skills.length?'技能寫得比較少':'還沒寫技能','挑 3～6 個最拿手的，讓人一眼知道你會什麼。','<button data-prof="1">去填技能</button>']);
+  if(!career.items.some(x=>x.t=='edu'))fix.push(['還沒有學歷','補上學校和科系，經歷會更完整。','<button data-jn="edu">新增學歷</button>']);
+  if(!career.intros.length)fix.push(['還沒有自我介紹','把上面的亮點寫成 30 秒的版本，面試和認識新朋友都用得到。','<a href="#intro">去寫</a>']);
+  const t=jobTitle();
+  return{good,fix,sum:`你累積了 ${span2(wm)}的工作經驗，待過 ${orgs.length} 間公司${orgs.length>1?`，最久的是${csName(longest.x)}（${span2(longest.m.size)}）`:''}${t?`，目前是${esc(t)}`:''}。`};
+}
+function csHtml(){
+  const f=csFacts();if(!f)return'';
+  const list=(L,c)=>`<ul class="csl ${c}">${L.map(([t,d,a])=>`<li><b>${t}</b><p>${d}</p>${a||''}</li>`).join('')}</ul>`;
+  return`<h3 class="sec">經歷總結</h3><section class="card csc"><p class="css">${f.sum}</p>
+    <h4>很棒的地方</h4>${f.good.length?list(f.good.slice(0,5),'g'):'<p class="hsub">目前填的內容還看不出亮點，先把工作成果寫具體一點，這裡就會更新。</p>'}
+    <h4>可以加強的地方</h4>${f.fix.length?list(f.fix.slice(0,4),'w'):'<p class="hsub">該填的都填了，沒有找到明顯要補的地方。</p>'}
+    <button class="sbtn wide" data-cs="1">請 AI 深入分析</button><p class="csn">依你填的內容用固定規則整理，不是在評分你的能力。改了經歷就會跟著更新。</p></section>`;
+}
+function csPrompt(sal){
+  const o=[],line=x=>`- ${period(x)}　${[x.org,x.role,x.place].filter(Boolean).join('／')}`;
+  for(const t in JT){const L=career.items.filter(x=>x.t==t).sort((a,b)=>byNew([a],[b]));if(L.length)o.push(`【${JT[t][0]}】`,...L.flatMap(x=>[line(x),...csLines(x).map(s=>'  · '+s)]),'')}
+  if(career.title)o.unshift(`現在的職稱：${career.title}`,'');
+  if(career.skills.length)o.push('【技能】',career.skills.join('、'),'');
+  if(sal&&career.pays.length)o.push('【薪資】',...paySorted().map(([p])=>`- ${ymS(p.from)} 起　${p.org?p.org+'　':''}月薪 ${money(p.base)} 元，一年 ${p.months} 個月${p.bonus?`，其他獎金 ${money(p.bonus)} 元`:''}`),'');
+  return`請當一位熟悉台灣職場的職涯顧問，用繁體中文、白話、直接地分析我的經歷。
+
+請依序給我：
+1. 用三句話總結我是什麼樣的工作者。
+2. 我最棒的 3 個地方，每點都要指出是從哪一段經歷看出來的。
+3. 我最需要加強的 3 個地方，每點給一個接下來三個月做得到的做法。
+4. 挑 2 條寫得比較弱的工作內容，改寫成更有說服力的版本。缺數字的地方用「（請填數字）」，不要自己編。
+5. 面試官最可能追問我的 3 個問題。${sal&&career.pays.length?'\n6. 從薪資變化看，下次談薪水可以怎麼準備。':''}
+
+只根據下面的內容判斷，沒寫的不要猜。最後請問我想找什麼工作，再依我的回答調整建議。
+
+${o.join('\n').trim()}`;
+}
+const csWhat=s=>{$('csw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.sal=='1')==s));$('lgp').value=csPrompt(s)};
+function csAsk(){aiSheet('請 AI 深入分析','按下面的按鈕會複製這段文字並打開 AI，在對話框貼上、送出就會開始分析。公司名稱不想給的話，可以先在下面改掉。',career.pays.length?'<label>要不要放薪資</label><div class="seg" id="csw"><button data-sal="0">不放薪資</button><button data-sal="1">放薪資</button></div>':'<div id="csw" hidden></div>','職涯分析','');csWhat(false)}
+$('lgbody').addEventListener('click',e=>{const b=e.target.closest('[data-sal]');if(b)csWhat(b.dataset.sal=='1')});
 
 /* ---------- 自我介紹：同一個人、不同場合的版本，存在 career.intros 的 {name,text} ---------- */
 const IV=['30 秒版','1 分鐘版','面試版','客戶版'];
