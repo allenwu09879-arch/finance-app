@@ -84,6 +84,9 @@ button{cursor:pointer}
 .row .val small{font-size:12px;color:var(--mut);margin-left:2px}
 .row .x{width:40px;height:40px;border-radius:20px;border:1px solid var(--rule);background:var(--bg);font-size:16px;line-height:1}
 .wait{font-size:12px;color:var(--mut)}
+.lff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.lfr{width:100%;border-width:0 0 1px;background:none;color:inherit;font:inherit;text-align:left}.lfr:last-child{border-bottom:0}.lfr .lfk{color:var(--ac);font-weight:600}
+.lfd{white-space:normal;color:var(--mut);font-size:14px;line-height:1.6;margin:10px 0}.lfb{display:grid;gap:8px;margin-top:12px}.lfb a{display:grid;place-items:center;text-decoration:none}
 .empty{color:var(--mut);padding:14px 0;font-size:13px}
 .boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-10px}
 .board{border-radius:16px;padding:14px;background:var(--soft);box-shadow:0 4px 16px rgba(0,0,0,.08)}
@@ -629,6 +632,7 @@ button.dyh:active{opacity:.8}
 <div class="sheet" id="jsheet" hidden><div class="sh" role="dialog" aria-label="編輯職涯資料" id="jbody"></div></div>
 <div class="sheet" id="dysheet" hidden><div class="sh" role="dialog" aria-label="編輯日子" id="dybody"></div></div>
 <div class="sheet" id="lgsheet" hidden><div class="sh" role="dialog" aria-label="記帳" id="lgbody"></div></div>
+<div class="sheet" id="lfsheet" hidden><div class="sh" role="dialog" aria-label="活動內容" id="lfbody"></div></div>
 <div class="sheet" id="ksheet" hidden><div class="sh" role="dialog" aria-label="編輯名片" id="kbody"></div></div>
 <div class="sheet kview" id="kview" role="dialog" aria-label="放大名片" hidden><div class="kvs"><img id="kvimg" alt=""></div><div class="kvb"><button id="kvflip">看背面</button><button id="kvrot">轉方向</button><button id="kvclose">關閉</button></div></div>
 <div class="sheet" id="usheet" hidden><div class="sh" role="dialog" aria-label="更新">
@@ -688,6 +692,7 @@ IC.days='<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h1
 IC.work='<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 13h18"/>';
 IC.mic='<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5M9 20.5h6"/>';
 IC.chat='<path d="M4 5h11a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 15 14H9l-4 3v-3H4a1.5 1.5 0 0 1-1.5-1.5v-6A1.5 1.5 0 0 1 4 5z"/><path d="M19.5 9.5a2 2 0 0 1 2 2V16a2 2 0 0 1-2 2v2.5L16 18h-4"/>';
+IC.life='<path d="M4 8.5a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 8.5v2a1.8 1.8 0 0 0 0 3.5v2a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16v-2a1.8 1.8 0 0 0 0-3.5z"/><path d="M14.5 7v2M14.5 11.2v2M14.5 15.4v2"/>';
 const icn=(d,ac)=>`<span class="icn" aria-hidden="true"${ac?` style="--ac:var(--a-${ac})"`:''}><svg viewBox="0 0 24 24">${d}</svg></span>`;
 const ZONES=[
  {id:'me',name:'個人資產',icon:IC.wallet,ac:'teal',desc:'存款、基金、貸款、信用卡、記帳',card:()=>meCard(),pages:[
@@ -711,7 +716,9 @@ const ZONES=[
   ['dfin','財金',IC.chart,()=>renderDq('fin')],
   ['dcase','保險案例','<path d="M12 3.5l7.5 2.8V12c0 4.5-3.2 7.3-7.5 8.7C7.7 19.3 4.5 16.5 4.5 12V6.3z"/><path d="M9 12l2.2 2.2L15.2 10"/>',()=>renderDq('case')],
   ['dcls','保險課程','<path d="M12 6.5C10 5 7.5 4.5 4 4.5v13.5c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2z"/><path d="M12 6.5V20"/>',()=>renderDq('cls')],
-  ['dchat','聊天',IC.chat,()=>renderDq('chat')]]}
+  ['dchat','聊天',IC.chat,()=>renderDq('chat')]]},
+ {id:'life',name:'生活專區',icon:IC.life,ac:'orange',desc:'全台最新活動，每天更新',card:()=>lifeCard(),pages:[
+  ['life','找活動',IC.life,()=>renderLife()]]}
 ];
 const PAGES=['home',...ZONES.flatMap(z=>z.pages.map(p=>p[0]))];
 const zoneOf=v=>ZONES.find(z=>z.pages.some(p=>p[0]==v));
@@ -1790,7 +1797,7 @@ function daysCard(){
 }
 // app 一直開著也會在換日後重算
 let dayNow=ymd(new Date());
-const dayTick=()=>{const t=ymd(new Date());if(t==dayNow)return;dayNow=t;const v=curPage();if(v=='days')renderDays();else if(v=='home')renderHome();else if(v=='ledger'){if(lgM==ymAdd(curYm(),-1))lgM=curYm();renderLedger()}else dqRefresh()};
+const dayTick=()=>{const t=ymd(new Date());if(t==dayNow)return;dayNow=t;const v=curPage();if(v=='days')renderDays();else if(v=='home')renderHome();else if(v=='life')renderLife();else if(v=='ledger'){if(lgM==ymAdd(curYm(),-1))lgM=curYm();renderLedger()}else dqRefresh()};
 setInterval(dayTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayTick()});
 
 /* ---------- 記帳（個人資產） ---------- */
@@ -2221,6 +2228,88 @@ function drillCard(){
   const a=dqMain(),n=dqStreak();return`<p class="hsum">今日議題：${esc(dqToday(a).t)}</p><p class="hsub">${DQA[a][0]} · ${dqDoneToday(a)?'今天練過了':dqToday(a).m+' 分鐘'}${n?` · 連續 ${n} 天`:''}</p>`;
 }
 
+/* ---------- 生活專區：全台活動 ---------- */
+// 文化部、觀光署公開資料，每天由 .github/workflows/life.yml 分類後存在 life 分支。
+// 資料較大，離線用的那份放 Cache（sw.js 換版時會保留 'life'），不佔 localStorage
+const LIFE_URL='https://raw.githubusercontent.com/'+REPO+'/life/life.json';
+const LFK={music:['音樂演唱','rose'],expo:['展覽','blue'],stage:['戲劇舞蹈','violet'],fest:['節慶市集','orange'],sport:['戶外走讀','teal'],kids:['親子','sky'],film:['電影','violet'],talk:['講座課程','teal'],other:['其他','gold'],perm:['常設長期','teal']};
+const LFC=[['北部',['台北市','新北市','基隆市','桃園市','新竹市','新竹縣','宜蘭縣']],['中部',['苗栗縣','台中市','彰化縣','南投縣','雲林縣']],['南部',['嘉義市','嘉義縣','台南市','高雄市','屏東縣']],['東部',['花蓮縣','台東縣']],['離島',['澎湖縣','金門縣','連江縣']]];
+const LFW=[['all','所有日期'],['today','今天'],['week','這個週末'],['month','30 天內'],['new','最近新增']];
+let life=null,lifeErr=false,lfK='全部',lfW='week',lfC=ls.get('brief-lifecity')||'',lfQ='',lfN=30;
+const okLife=x=>x&&typeof x.t=='number'&&Array.isArray(x.items)&&x.items.length>0;
+const lfTidy=x=>({t:x.t,items:x.items.filter(e=>e&&typeof e.t=='string'&&Array.isArray(e.s)&&e.s.length).map(e=>Object.hasOwn(LFK,e.k)?e:{...e,k:'other'})});
+const lfDraw=()=>{const v=curPage();if(v=='life')drawLife();else if(v=='home')renderHome()};
+async function lfLoad(){
+  try{const c=await caches.match(LIFE_URL);if(c&&!life){const x=await c.json();if(okLife(x)){life=lfTidy(x);lfDraw()}}}catch(e){}
+  try{const r=await fetch(LIFE_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);const y=r.clone(),x=await r.json();if(!okLife(x))throw new Error('bad');
+    life=lfTidy(x);lifeErr=false;try{await(await caches.open('life')).put(LIFE_URL,y)}catch(e){}}
+  catch(e){lifeErr=true}
+  lfDraw();
+}
+const lfNum=d=>ymd(d).replace(/-/g,''),lfAdd=n=>{const d=today0();d.setDate(d.getDate()+n);return d};
+// 週六、週日；今天就是週日的話只看今天
+function lfRange(w){const g=today0().getDay();
+  return w=='today'?[0,0]:w=='week'?(g==0?[0,0]:[6-g,7-g]):w=='month'?[0,30]:[0,3650]}
+// 還沒結束的場次；今天已經開演的不算
+const lfLeft=x=>{const d=new Date(),t=lfNum(d),h=pad2(d.getHours())+':'+pad2(d.getMinutes());return x.s.filter(s=>s[1]>t||s[1]==t&&!(s[2]&&s[2]<h))};
+function lfHit(w){const [a,b]=lfRange(w).map(n=>lfNum(lfAdd(n)));return x=>lfLeft(x).some(s=>s[0]<=b&&s[1]>=a)}
+const lfNew=x=>x.f>lfNum(lfAdd(-3))&&life.items.some(y=>y.f<x.f);
+// 還沒開始的看開始日，進行中的看結束日：越快錯過的排越前面
+const lfKey=x=>{const t=lfNum(today0()),s=lfLeft(x)[0]||x.s[0];return s[0]>=t?s[0]+(s[2]||''):s[1]};
+const lfIn=x=>!lfC||x.c==lfC||LFC.some(([r,L])=>r==lfC&&L.includes(x.c));
+const lfPick=w=>{const h=lfHit(w),q=lfQ.trim().toLowerCase();return life.items.filter(x=>lfIn(x)&&h(x)&&(w!='new'||lfNew(x))&&(!q||(x.t+x.p+x.a+x.d).toLowerCase().includes(q))).map(x=>[lfKey(x),x]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(z=>z[1])};
+const lfD=s=>`${+s.slice(4,6)}/${+s.slice(6)}（${'日一二三四五六'[new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6)).getDay()]}）`;
+function lfWhen(x){const t=lfNum(today0()),S=lfLeft(x),s=S[0]||x.s[0];
+  return(s[0]==s[1]?lfD(s[0])+(s[2]?' '+esc(s[2]):''):s[0]<=t?'即日起到 '+lfD(s[1]):lfD(s[0])+'–'+lfD(s[1]))+(S.length>1?`，還有 ${S.length>=40?'40 場以上':S.length+' 場'}`:'')}
+const lfRow=x=>`<button class="row tap lfr" data-lf="${esc(x.id)}" style="--ac:var(--a-${LFK[x.k][1]})"><span class="nm">${lfNew(x)?'<span class="pill">新</span> ':''}${esc(x.t)}</span><span class="val"></span><span class="nt"><span class="lfk">${LFK[x.k][0]}</span> · ${lfWhen(x)}<br>${[x.c,x.p].filter(Boolean).map(esc).join(' · ')}</span></button>`;
+function renderLife(){
+  const o=(v,t)=>`<option value="${v}"${v==lfC?' selected':''}>${t}</option>`;
+  $('v-life').innerHTML=`<section class="hero"><p class="when"><b>生活專區</b> · 全台最新活動，每天早上更新</p></section>
+    <div class="lff"><select class="in" id="lfc" aria-label="地區">${o('','全台灣')}${LFC.map(([r,L])=>`<optgroup label="${r}">${o(r,r+'全部')}${L.map(c=>o(c,c)).join('')}</optgroup>`).join('')}</select>
+    <select class="in" id="lfw" aria-label="日期">${LFW.filter(w=>w[0]!='new'||life&&life.items.some(lfNew)||lfW=='new').map(([k,t])=>`<option value="${k}"${k==lfW?' selected':''}>${t}</option>`).join('')}</select></div>
+    <input class="in" id="lfq" type="search" placeholder="搜尋活動或地點" aria-label="搜尋活動" style="margin-top:8px" value="${esc(lfQ)}">
+    <div class="chips" id="lfk" role="tablist" aria-label="活動分類"></div><div id="lflist"></div>
+    <p class="fine">活動來自文化部與交通部觀光署的公開資料，分類由程式依活動類別和名稱判斷。時間、票價可能臨時異動，出發前請到主辦單位網站確認。</p>`;
+  drawLife();if(!life||Date.now()/1000-life.t>20*3600)lfLoad1();
+}
+// 資料超過 20 小時才重抓，十分鐘內不重複
+let lfAt=Date.now();const lfLoad1=()=>{if(Date.now()-lfAt<6e5)return;lfAt=Date.now();lfLoad()};
+function drawLife(){
+  if(!$('lflist'))return;
+  if(!life){$('lfk').innerHTML='';$('lflist').innerHTML=`<p class="empty">${lifeErr?'現在讀不到活動，請連上網路後再打開。':'讀取中…'}</p>`;return}
+  const A=lfPick(lfW),n=k=>A.filter(x=>x.k==k).length;if(lfK!='全部'&&!n(lfK))lfK='全部';
+  // 常設長期的隨時能去，不混在「全部」裡，點分類才看
+  const M=A.filter(x=>x.k!='perm'),L=lfK=='全部'?M:A.filter(x=>x.k==lfK),sx=$('lfk').scrollLeft;
+  $('lfk').innerHTML=[['全部','全部',M.length],...Object.keys(LFK).map(k=>[k,LFK[k][0],n(k)]).filter(z=>z[2])].map(([k,t,c])=>`<button role="tab" data-cat="${k}" aria-selected="${k==lfK}"${LFK[k]?` style="--ac:var(--a-${LFK[k][1]})"`:''}>${t}<span>${c}</span></button>`).join('');
+  $('lfk').scrollLeft=sx;
+  $('lflist').innerHTML=(L.length?`<section class="card">${L.slice(0,lfN).map(lfRow).join('')}</section>${L.length>lfN?`<button class="sbtn wide" id="lfmore" style="margin-top:12px">再看 ${Math.min(30,L.length-lfN)} 個（還有 ${L.length-lfN} 個）</button>`:''}`
+      :'<p class="empty">沒有符合的活動，換個地區或日期試試。</p>')+
+    `<p class="empty">${Date.now()/1000-life.t>3*86400?'已經超過三天沒更新，活動可能有變動。':''}${fmtT(life.t)} 更新，快結束或快開始的排在前面。</p>`;
+}
+function openLife(id){
+  const x=life.items.find(e=>e.id==id);if(!x)return;
+  const S=lfLeft(x),kv=(k,v)=>v?`<div class="row"><span class="nt" style="grid-column:auto">${k}</span><span class="val">${v}</span></div>`:'';
+  const u=/^https?:\/\//.test(x.u||'')?esc(x.u):'';
+  $('lfbody').innerHTML=`<h2>${esc(x.t)}</h2>${kv('分類',LFK[x.k][0])}${kv('日期',lfWhen(x))}${S.length>1?kv('場次',S.slice(0,8).map(s=>lfD(s[0])+(s[2]?' '+esc(s[2]):'')).join('、')+(S.length>8?'…':'')):''}${kv('地點',[x.c,x.p].filter(Boolean).map(esc).join(' '))}${kv('地址',x.a&&x.a!=x.p?esc(x.a):'')}${kv('費用',esc(x.fee))}
+    ${x.d?`<p class="lfd">${esc(x.d)}</p>`:''}
+    <div class="lfb">${u?`<a class="pri" href="${u}" target="_blank" rel="noopener">看活動網站</a>`:`<a class="pri" href="https://www.google.com/search?q=${encodeURIComponent(x.t+' '+x.c)}" target="_blank" rel="noopener">搜尋這個活動</a>`}
+    <a class="sbtn wide" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent([x.a||x.c,x.p].filter(Boolean).join(' '))}" target="_blank" rel="noopener">在地圖上看地點</a>
+    <button class="sbtn wide" data-close="1">關閉</button></div>`;
+  $('lfsheet').hidden=false;$('lfbody').scrollTop=0;
+}
+$('v-life').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lf)openLife(b.dataset.lf);else if(b.dataset.cat){lfK=b.dataset.cat;lfN=30;drawLife()}else if(b.id=='lfmore'){lfN+=30;drawLife()}};
+$('v-life').onchange=e=>{if(e.target.id=='lfc'){lfC=e.target.value;ls.set('brief-lifecity',lfC)}else if(e.target.id=='lfw')lfW=e.target.value;else return;lfN=30;drawLife()};
+$('v-life').oninput=e=>{if(e.target.id=='lfq'&&life){lfQ=e.target.value;lfN=30;drawLife()}};
+function lifeCard(){
+  if(!life)return`<p class="hsub">${lifeErr?'現在讀不到活動，連上網路後會自動出現。':'讀取全台活動中…'}</p>`;
+  const h=lfHit('week'),W=life.items.filter(x=>x.k!='perm'&&lfIn(x)&&h(x));
+  // 每類先挑一個，卡片上才不會都是同一種；週末才開始的優先，不選展期很長的
+  const span=x=>Math.min(...x.s.map(s=>+(s[1]!=s[0]))),L=[];
+  for(const k of['fest','music','kids','sport','stage','expo']){const c=W.filter(x=>x.k==k).sort((a,b)=>span(a)-span(b)||(lfKey(a)<lfKey(b)?-1:1))[0];if(c)L.push(c)}
+  return`<p class="hsum">這個週末${lfC?esc(lfC):'全台'}有 ${money(W.length)} 個活動</p>${L.length?`<ul class="hlist">${L.slice(0,3).map(x=>`<li>${esc(x.t)}${x.c?`（${esc(x.c)}）`:''}</li>`).join('')}</ul>`:''}`;
+}
+
 /* ---------- 備份：資產、自選、職涯、名片、倒數日、記帳、演練紀錄放在同一個檔案 ---------- */
 function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯（含自我介紹）、名片照片、倒數日、記帳和演練紀錄。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
     <div class="bk"><button class="sbtn" data-bk="out">匯出備份</button><label class="sbtn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">匯入備份<input type="file" data-bk="in" accept="application/json,.json" hidden></label></div><p class="msg bkmsg"></p></div>`}
@@ -2436,7 +2525,7 @@ $('ulive').onclick=async()=>{const b=$('ulive');b.disabled=true;$('ulivest').tex
   catch(e){$('ulivest').textContent='現在連不上，先顯示上次的行情。'+(live?`（${fmtT(live.t)}）`:'')}
   b.disabled=false};
 $('usheet').addEventListener('click',e=>{if(e.target.id=='ureload'){if(swReg&&swReg.waiting)swReg.waiting.postMessage('skip');setTimeout(()=>location.reload(),300)}});
-loadData(false);dqLoad();
+loadData(false);dqLoad();lfLoad();
 if('serviceWorker' in navigator){
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded&&dq.st=='idle'){reloaded=true;location.reload()}});

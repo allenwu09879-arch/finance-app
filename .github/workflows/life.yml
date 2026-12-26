@@ -1,0 +1,33 @@
+name: 全台活動
+# 每天抓一次文化部與觀光署公開的全台活動，分類後存到 life 分支的 life.json，給生活專區用。
+on:
+  schedule:
+    - cron: '40 22 * * *'  # 台北 06:40
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/life.py', '.github/workflows/life.yml']
+permissions:
+  contents: write
+concurrency:
+  group: life
+  cancel-in-progress: true
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 拿上一次的結果
+        run: |
+          git fetch -q --depth 1 origin life && git show FETCH_HEAD:life.json > /tmp/prev.json || echo '第一次執行'
+      - name: 抓活動
+        run: python3 scripts/life.py /tmp/life.json /tmp/prev.json
+      - name: 存到 life 分支
+        run: |
+          mkdir /tmp/out && cp /tmp/life.json /tmp/out/life.json && cd /tmp/out
+          git init -q -b life
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add life.json && git commit -q -m "全台活動"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" life
