@@ -465,6 +465,15 @@ button.dyh:active{opacity:.8}
 #dybody .dya button{background:var(--bg)}.dya button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ac)}
 .sh .seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.dyx{margin:8px 4px 0;font-size:13px;color:var(--mut);line-height:1.5}
 @media(min-width:900px){.dyh{padding:32px}.dyg{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.dye{max-width:520px}}
+/* 記帳 */
+.lgm{display:flex;align-items:center;justify-content:center;gap:14px;padding-top:10px}.lgm b{min-width:7em;text-align:center;font-size:17px;font-weight:600}.lgm .x{width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1}.lgm .x:disabled{opacity:.35;cursor:default}
+.lgn{text-align:center}.lgbar{height:8px;margin-top:12px;border-radius:4px;background:var(--soft);overflow:hidden}.lgbar i{display:block;height:100%;border-radius:4px;background:var(--a-teal)}
+.lgf{margin-top:14px;padding:14px 16px}.lgf label{display:block;margin-bottom:8px;font-size:15px;font-weight:600}.lgf .in{background:var(--soft)}.lgf>div{display:flex;gap:8px}.lgf .in{flex:1}.lgf .pri{flex:none;width:auto;height:48px;margin:0;padding:0 20px}
+.lgh{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--mut)}.lgx{min-height:32px;margin:2px 0;padding:2px 12px;border:0;border-radius:100px;background:var(--soft);color:var(--ink);font-weight:500}
+.lgc{padding:6px 16px}.lgc>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;align-items:center;padding:10px 0}.lgc .icn{grid-row:1/3}.lgc p{display:flex;justify-content:space-between;gap:8px;margin:0 0 4px;font-size:15px;line-height:1.4}.lgc p b{font-weight:500}.lgc p span{color:var(--mut);font-size:14px}
+.lgc i{display:block;height:8px}.lgc .icn{height:28px}.lgc u{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--a-blue)}
+.lgd{display:flex;justify-content:space-between;margin:14px 4px 6px;font-size:13px;color:var(--mut)}.dyp>.lga{font-size:16px!important;font-weight:600;color:var(--ink)!important}.lgall{margin-top:12px}
+.lgo{display:flex;align-items:center;justify-content:center;text-decoration:none}.sbtn.lgo{margin-top:8px}
 .in.ta{height:auto;padding:12px;line-height:1.5;resize:vertical;font-family:inherit}
 #jbody .yn [aria-pressed=true]{background:light-dark(var(--band),var(--brand));color:light-dark(#fff,#101318)}
 .bkmsg[data-ok="1"]{color:var(--brand)}
@@ -594,6 +603,7 @@ button.dyh:active{opacity:.8}
 <div class="sheet" id="msheet" hidden><div class="sh" role="dialog" aria-label="新增或編輯" id="mbody"></div></div>
 <div class="sheet" id="jsheet" hidden><div class="sh" role="dialog" aria-label="編輯職涯資料" id="jbody"></div></div>
 <div class="sheet" id="dysheet" hidden><div class="sh" role="dialog" aria-label="編輯日子" id="dybody"></div></div>
+<div class="sheet" id="lgsheet" hidden><div class="sh" role="dialog" aria-label="記帳" id="lgbody"></div></div>
 <div class="sheet" id="ksheet" hidden><div class="sh" role="dialog" aria-label="編輯名片" id="kbody"></div></div>
 <div class="sheet kview" id="kview" role="dialog" aria-label="放大名片" hidden><div class="kvs"><img id="kvimg" alt=""></div><div class="kvb"><button id="kvflip">看背面</button><button id="kvrot">轉方向</button><button id="kvclose">關閉</button></div></div>
 <div class="sheet" id="usheet" hidden><div class="sh" role="dialog" aria-label="更新">
@@ -648,14 +658,16 @@ const seed=JSON.parse($('seed').textContent);
    pages：專區裡的分頁 [網址代號, 名稱, 圖示的 SVG, 打開時要跑的函式（可不填）]，第一頁是專區入口 */
 const IC={wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/>',chart:'<path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/>',
  news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>'};
+IC.book='<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>';
 IC.days='<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15.2l2.2 2.1 4-4"/>';
 IC.work='<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 13h18"/>';
 const icn=(d,ac)=>`<span class="icn" aria-hidden="true"${ac?` style="--ac:var(--a-${ac})"`:''}><svg viewBox="0 0 24 24">${d}</svg></span>`;
 const ZONES=[
  {id:'me',name:'個人資產',icon:IC.wallet,ac:'teal',desc:'存款、基金、貸款、信用卡',card:()=>meCard(),pages:[
   ['me','我的資產','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/>',()=>renderMe()]]},
- {id:'daily',name:'金融專區',icon:IC.chart,ac:'gold',desc:'行情、今日資訊、考考你，每天更新',card:()=>dailyCard(),pages:[
+ {id:'daily',name:'金融專區',icon:IC.chart,ac:'gold',desc:'記帳、行情、今日資訊、考考你',card:()=>dailyCard(),pages:[
   ['daily','總覽','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',()=>renderDaily()],
+  ['ledger','記帳',IC.book,()=>renderLedger()],
   ['numbers','行情','<path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/>'],
   ['news','今日資訊','<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'],
   ['quiz','考考你','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>']]},
@@ -1574,7 +1586,7 @@ function renderDays(){
     `<h3 class="sec">備份</h3>${backupCard()}<p class="fine">日子只存在這台裝置的瀏覽器，不會上傳。</p>`;
 }
 let dyEd=null,dyR=false;
-function openD(k,c){
+function openDay(k,c){
   dyEd=k??null;dyR=k!=null;const x=k!=null?days[k]:{n:'',d:'',r:DT[c][3],c,note:'',pin:false};
   $('dybody').innerHTML=`<h2>${k!=null?'編輯':'新增'}日子</h2><label>種類</label><div class="dya" id="dyc">${Object.entries(DT).map(([t,v])=>`<button data-c="${t}" aria-pressed="${t==x.c}" style="--ac:var(--a-${v[1]})">${icn(v[2],v[1])}${v[0]}</button>`).join('')}</div>
     <label>名稱<input class="in" id="dyn" maxlength="30" autocomplete="off" placeholder="例如 去東京玩、媽媽生日" value="${esc(x.n)}"></label>
@@ -1606,7 +1618,7 @@ $('dybody').onclick=e=>{
     const L=days.map(x=>o.pin?{...x,pin:false}:x);if(dyEd!=null)L[dyEd]=o;else L.push(o);dSave(L);
   }
 };
-$('v-days').onclick=e=>{const t=e.target.closest('[data-de],[data-dn]');if(!t)return;if(t.dataset.de)openD(+t.dataset.de);else openD(null,Object.hasOwn(DT,t.dataset.dn)?t.dataset.dn:'trip')};
+$('v-days').onclick=e=>{const t=e.target.closest('[data-de],[data-dn]');if(!t)return;if(t.dataset.de)openDay(+t.dataset.de);else openDay(null,Object.hasOwn(DT,t.dataset.dn)?t.dataset.dn:'trip')};
 function daysCard(){
   const {top,up,si}=daySort();if(!top)return'<p class="hsub">還沒有日子。點進來加上生日、旅行或紀念日，就會開始倒數。</p>';
   const s=f=>f.n?`${f.k} ${money(f.n)} 天`:f.since?'第一天':'就是今天';
@@ -1614,28 +1626,226 @@ function daysCard(){
 }
 // app 一直開著也會在換日後重算
 let dayNow=ymd(new Date());
-const dayTick=()=>{const t=ymd(new Date());if(t==dayNow)return;dayNow=t;const v=curPage();if(v=='days')renderDays();else if(v=='home')renderHome()};
+const dayTick=()=>{const t=ymd(new Date());if(t==dayNow)return;dayNow=t;const v=curPage();if(v=='days')renderDays();else if(v=='home')renderHome();else if(v=='ledger'){if(lgM==ymAdd(curYm(),-1))lgM=curYm();renderLedger()}};
 setInterval(dayTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayTick()});
 
-/* ---------- 備份：資產、自選、職涯、名片、倒數日放在同一個檔案 ---------- */
-function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯、名片照片和倒數日。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
+/* ---------- 記帳（金融專區） ---------- */
+// 只存在這台裝置的 brief-ledger：{items:[{id,d "2026-12-26",a 金額（整數）,k 分類,n 項目}],budget 每月預算或 null}
+// 分類：[名稱, 顏色, 圖示, 收入填 1]
+const LC={food:['餐飲','orange','<path d="M7 3.5v17M4.5 3.5V8a2.5 2.5 0 0 0 5 0V3.5"/><path d="M17 20.5v-17c-2.5 1-3.5 4-3.5 9H17"/>'],
+  move:['交通','blue','<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11.5h14M8 20l1.5-3M16 20l-1.5-3M8.5 14.3v.01M15.5 14.3v.01"/>'],
+  shop:['購物','rose','<path d="M5.5 8h13l1 12h-15z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>'],
+  home:['居住','teal','<path d="M4 11l8-7 8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>'],
+  fun:['娛樂','violet','<rect x="3" y="7.5" width="18" height="10.5" rx="5"/><path d="M8.5 10.8v4M6.5 12.8h4M15 11.5v.01M17.3 14v.01"/>'],
+  med:['醫療','rose','<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8v8M8 12h8"/>'],
+  learn:['學習','sky','<path d="M12 6.5C10 5 7.5 4.5 4 4.5v13.5c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2z"/><path d="M12 6.5V20"/>'],
+  fee:['保險・稅','gold','<path d="M12 3.5l7.5 2.8V12c0 4.5-3.2 7.3-7.5 8.7C7.7 19.3 4.5 16.5 4.5 12V6.3z"/><path d="M9 12l2.2 2.2L15.2 10"/>'],
+  other:['其他','sky','<path d="M6 12v.01M12 12v.01M18 12v.01"/>'],
+  pay:['薪水','teal',IC.wallet,1],bonus:['獎金','gold','<path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.7-5 2.7 1.1-5.5L4 9.7 9.6 9z"/>',1],
+  inv:['投資收入','blue',IC.chart,1],inc:['其他收入','violet','<path d="M12 5v14M5 12h14"/>',1]};
+const isInc=x=>!!LC[x.k][3];
+// 依序比對，先中先贏；沒中就是「其他」，使用者改過分類的項目下次會照他改的（見 lGuess）
+const LK=[['inc',/退款|退費|收紅包|賣出|收入/],['bonus',/獎金|年終|分紅/],['inv',/股利|股息|配息|利息/],['pay',/薪/],
+  ['fee',/保險|保費|稅|健保|勞保|罰單|手續費/],['med',/醫|診所|掛號|看牙|牙科|洗牙|健檢|藥局|買藥|感冒|口罩/],
+  ['home',/房租|租金|房貸|水費|電費|水電|瓦斯|管理費|網路費|電話費|手機費|電信|家具|日用品|衛生紙|洗衣/],
+  ['fun',/電影|遊戲|netflix|spotify|youtube|disney|ktv|唱歌|飯店|旅館|民宿|住宿|旅遊|旅行|門票|演唱會|展覽|健身/],
+  ['food',/uber ?eats|foodpanda|熊貓|餐|早點|宵夜|消夜|便當|飯|麵|火鍋|燒肉|壽司|咖啡|拿鐵|茶|飲料|奶|水果|點心|甜點|蛋糕|零食|滷味|鹹酥雞|雞排|漢堡|披薩|麥當勞|肯德基|星巴克|路易莎|50嵐|酒|超商|7-11|711|全家|全聯|家樂福|菜|吃|喝/],
+  ['move',/捷運|公車|火車|高鐵|台鐵|客運|計程車|uber|小黃|加油|停車|油錢|機票|gogoro|youbike|悠遊卡|一卡通|etc|過路費|洗車|修車|車票/],
+  ['learn',/書|課|補習|學費|考試|報名|文具|證照/],
+  ['shop',/衣|褲|鞋|包包|外套|帽|蝦皮|momo|pchome|淘寶|amazon|購物|保養|化妝|藥妝|屈臣氏|康是美|寶雅|剪髮|理髮|禮物|手機|電腦|耳機|家電|牙膏|洗髮/]];
+const cleanLedger=o=>{let id=Date.now();const v=o&&typeof o=='object'?o:{},b=Math.round(Number(v.budget));
+  return{items:(Array.isArray(v.items)?v.items:[]).filter(x=>x&&typeof x.d=='string'&&okDay(x.d)&&typeof x.a=='number'&&x.a>0&&x.a<=1e9&&Object.hasOwn(LC,x.k)).map(x=>({id:id++,d:x.d,a:Math.max(1,Math.round(x.a)),k:x.k,n:typeof x.n=='string'?x.n.trim().slice(0,30):''})),budget:b>0&&b<=1e9?b:null}};
+let ledger=(()=>{try{return cleanLedger(JSON.parse(ls.get('brief-ledger')||'null'))}catch(e){return cleanLedger()}})();
+const curYm=()=>ymd(new Date()).slice(0,7),ymAdd=(m,n)=>ymd(new Date(+m.slice(0,4),+m.slice(5)-1+n,1)).slice(0,7),ymT=m=>`${m.slice(0,4)}年${+m.slice(5)}月`;
+let lgM=curYm(),lgAll=false,lgEd=null;
+const lSum=L=>L.reduce((a,x)=>a+x.a,0),lKey=s=>s.toLowerCase().replace(/\s/g,'');
+const lMonth=m=>{const L=ledger.items.filter(x=>x.d.startsWith(m)),out=L.filter(x=>!isInc(x)),inc=L.filter(isInc);return{L,out,inc,o:lSum(out),i:lSum(inc)}};
+// 分類合計，多的在前
+const lCats=out=>Object.keys(LC).map(k=>[k,lSum(out.filter(x=>x.k==k))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+function lSave(items,budget=ledger.budget){const v={items,budget};if(!ls.set('brief-ledger',JSON.stringify(v)))return false;ledger=v;return true}
+// 以前記過同樣的項目，就用上次的分類；沒有才看關鍵字
+function lGuess(n){
+  const key=lKey(n),old=key&&ledger.items.filter(x=>lKey(x.n)==key).pop();if(old)return old.k;
+  const hit=LK.find(([,r])=>r.test(n.toLowerCase()));return hit?hit[0]:'other';
+}
+// 一句話記帳：「午餐 120」「昨天 加油 800」「12/24 聖誕禮物 1,500、咖啡 60」；看不懂的放在 bad
+function lParse(text){
+  const items=[],bad=[],t=new Date();let day=ymd(t);
+  const s=text.normalize('NFKC').replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
+  for(const raw of s.split(/[、,;\n]+/)){
+    let p=raw.trim();if(!p)continue;
+    const dm=/^(今天|昨天|前天|(\d{1,2})\/(\d{1,2})(?!\d))\s*/.exec(p);
+    if(dm){
+      if(dm[2]){let y=t.getFullYear(),v=`${y}-${pad2(dm[2])}-${pad2(dm[3])}`;if(v>ymd(t))v=`${y-1}-${v.slice(5)}`;if(!okDay(v)){bad.push(p);continue}day=v}
+      else day=ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-['今天','昨天','前天'].indexOf(dm[1])));
+      p=p.slice(dm[0].length);
+    }
+    // 金額優先找前後有空格的數字，再找句尾的，最後才是任何一個；「7-11 45」「50嵐 60」才不會抓錯
+    const N='(\\d+(?:\\.\\d+)?)\\s*(萬)?\\s*(?:元|塊錢?)?',find=r=>[...p.matchAll(new RegExp(r,'g'))].pop();
+    const m=find(`(?<=^|\\s|\\$|\\+)${N}(?=\\s|$)`)||find(`${N}$`)||find(N),a=m?Math.round(m[1]*(m[2]?1e4:1)):0;
+    if(!(a>0&&a<=1e9)){bad.push(p||raw.trim());continue}
+    const rest=(p.slice(0,m.index)+' '+p.slice(m.index+m[0].length)).replace(/NT\$?|\$/gi,' ').replace(/\s+/g,' ').trim(),plus=rest[0]=='+'||p[m.index-1]=='+',n=(plus?rest.replace('+','').replace(/\s+/g,' ').trim():rest).slice(0,30),k=lGuess(n);
+    items.push({d:day,a,k:plus&&!isInc({k})?'inc':k,n});
+  }
+  return{items,bad};
+}
+/* 自動分析：全部在手機上算，回傳 [狀態, 標題, 說明]，狀態和「我的資產」一樣 */
+function lCheck(m){
+  const R=[],M=lMonth(m),P=lMonth(ymAdd(m,-1)),now=m==curYm(),t=new Date(),dn=t.getDate(),dim=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),w=now?'這個月':'這一月';
+  if(!M.out.length)return R;
+  const cats=lCats(M.out),[k0,v0]=cats[0];
+  // 預估月底：居住、保險・稅通常一個月只付一次，不照天數放大
+  const fix=lSum(M.out.filter(x=>x.k=='home'||x.k=='fee')),est=now&&dn>=7&&dn<dim&&M.out.length>=5?Math.round(fix+(M.o-fix)/dn*dim):0;
+  if(ledger.budget){const b=ledger.budget,r=M.o/b*100,left=b-M.o;
+    R.push(left<0?['bad','超過預算',`已經花了預算的 <b>${pctS(r)}</b>，超出 ${money(-left)} 元。`]:
+      est>b?['warn','照這個速度會超過預算',`已用 <b>${pctS(r)}</b>，月底大約會花到 ${money(est)} 元，比預算多 ${money(est-b)} 元。剩下 ${dim-dn} 天每天花 ${money(left/(dim-dn))} 元以內就能守住。`]:
+      ['ok',now?'預算還在範圍內':'守住預算了',`用了預算的 <b>${pctS(r)}</b>，還剩 ${money(left)} 元${now&&dim>dn?`，剩下 ${dim-dn} 天平均每天可以花 ${money(left/(dim-dn))} 元`:''}。`])}
+  else if(est)R.push(['info','月底預估',`照目前的速度，月底大約會花到 <b>${money(est)} 元</b>。這是粗略估計，設定每月預算後會提醒你有沒有超過。`]);
+  const inc=M.i||(now?n0(me.income):0);
+  if(inc>0){const l=inc-M.o,r=l/inc*100;R.push([l<0?'bad':r>=20||now?'ok':'warn',l<0?'花的比收入多':'收入還剩多少',`${M.i?'收入':'用你在「個人資產」填的每月收入算，'}${M.i?' '+money(M.i)+' 元，':''}${l<0?`目前超支 <b>${money(-l)} 元</b>`:`目前還剩 <b>${money(l)} 元</b>（${pctS(r)}）`}。一般會建議把收入的 20% 以上存下來。`])}
+  R.push(['info','花最多的地方',`<b>${LC[k0][0]}</b>占了 ${pctS(v0/M.o*100)}，共 ${money(v0)} 元${cats[1]?`；其次是${LC[cats[1][0]][0]} ${money(cats[1][1])} 元`:''}。`]);
+  // 和上個月比：本月只比到今天同一天
+  const cut=P.out.filter(x=>!now||+x.d.slice(8)<=dn),po=lSum(cut);
+  if(po>0){const g=M.o-po,up=cats.map(([k,v])=>[k,v-lSum(cut.filter(x=>x.k==k))]).sort((a,b)=>b[1]-a[1])[0];
+    R.push([g>po*.2?'warn':g<=0?'ok':'info','和上個月比',`${now?'和上個月同一天相比':'比前一個月'}，${g==0?'花得一樣多':`${g>0?'多':'少'}花 <b>${money(Math.abs(g))} 元</b>（${pctS(Math.abs(g)/po*100)}）`}。${up[1]>0?`增加最多的是${LC[up[0]][0]}，多了 ${money(up[1])} 元。`:''}`])}
+  // 小額但常買
+  const by=lGroup(M.out).filter(g=>g.c>=4&&g.s/g.c<=300).sort((a,b)=>b.s-a.s)[0];
+  if(by)R.push(['info','小錢累積',`${w}「${esc(by.n)}」記了 ${by.c} 次，加起來 <b>${money(by.s)} 元</b>。`]);
+  const big=M.out.reduce((a,x)=>x.a>a.a?x:a);
+  if(M.out.length>=5&&big.a>=M.o*.25&&big.k!='home')R.push(['info','最大的一筆',`${esc(big.n||LC[big.k][0])} ${money(big.a)} 元，占${w}支出的 <b>${pctS(big.a/M.o*100)}</b>。`]);
+  return R;
+}
+// 同名的項目合在一起：n 名稱、k 分類、c 次數、s 合計
+function lGroup(L){const g=new Map();for(const x of L){const n=x.n||LC[x.k][0],key=x.k+'|'+lKey(n),o=g.get(key)||{n,k:x.k,c:0,s:0};o.c++;o.s+=x.a;g.set(key,o)}return[...g.values()].sort((a,b)=>b.s-a.s)}
+// 交給 AI 的文字；detail 是要不要附上項目名稱
+function lPrompt(m,detail){
+  const M=lMonth(m),now=m==curYm(),old=[1,2,3].map(n=>ymAdd(m,-n)).map(k=>[k,lMonth(k)]).filter(x=>x[1].L.length),g=lGroup(M.out);
+  const cat=out=>lCats(out).map(([k,v])=>`${LC[k][0]} ${money(v)}`).join('、')||'沒有支出';
+  return`請當我的記帳分析師，用繁體中文、白話、簡短地分析我的花費（單位：新台幣）。
+
+【${ymT(m)}${now?`，到 ${fmtD(new Date())} 為止`:''}】
+支出 ${money(M.o)}（${M.out.length} 筆）
+收入 ${M.i?money(M.i):'沒有記錄'}
+每月預算 ${ledger.budget?money(ledger.budget):'沒有設定'}
+分類：${cat(M.out)}
+${old.length?`\n【前幾個月】\n${old.map(([k,x])=>`${ymT(k)}：支出 ${money(x.o)}${x.i?`、收入 ${money(x.i)}`:''}（${cat(x.out)}）`).join('\n')}\n`:''}${detail&&g.length?`\n【這個月的項目】\n${g.slice(0,40).map(x=>`${x.n}（${LC[x.k][0]}）${x.c>1?`${x.c} 次，共 `:''}${money(x.s)}`).join('\n')}${g.length>40?`\n其他 ${g.length-40} 項共 ${money(g.slice(40).reduce((a,x)=>a+x.s,0))}`:''}\n`:''}
+請告訴我：
+1. 我的花費有什麼特別的地方或習慣
+2. 最值得調整的 3 個地方，各大約可以省多少
+3. 下個月建議的預算分配
+只根據上面的數字，不確定的地方請直接說，不要推薦特定投資商品。`;
+}
+const lRow=x=>`<button class="dyp" data-le="${x.id}">${icn(LC[x.k][2],LC[x.k][1])}<span><b>${esc(x.n||LC[x.k][0])}</b><small>${LC[x.k][0]}</small></span><span class="num lga">${isInc(x)?'+':''}${money(x.a)}</span></button>`;
+$('v-ledger').innerHTML=`<div id="lgtop"></div><form class="card lgf" id="lgf"><label for="lgq">記一筆</label><div><input class="in" id="lgq" autocomplete="off" enterkeyhint="done" maxlength="200" placeholder="例如 午餐 120"><button class="pri">記下</button></div>
+  <p class="lgh" id="lgh" role="status"></p></form><div id="lgb"></div>`;
+const LHINT='打「項目＋金額」就好，會自動分類。也可以寫「昨天 加油 800」，或用頓號一次記好幾筆。';
+$('lgh').textContent=LHINT;
+function renderLedger(){
+  const M=lMonth(lgM),now=curYm(),first=ledger.items.reduce((a,x)=>x.d<a?x.d:a,now+'-01').slice(0,7),cats=lCats(M.out),mx=cats[0]?cats[0][1]:1,R=lCheck(lgM),b=ledger.budget;
+  $('lgtop').innerHTML=`<div class="lgm"><button class="x" data-lm="-1" aria-label="上個月"${lgM<=first?' disabled':''}>‹</button><b>${ymT(lgM)}</b><button class="x" data-lm="1" aria-label="下個月"${lgM>=now?' disabled':''}>›</button></div>
+    <div class="nw lgn"><span>支出</span><b class="num">${money(M.o)}<small> 元</small></b></div>
+    ${b?`<div class="lgbar" role="img" aria-label="用了預算的 ${pctS(M.o/b*100)}"><i style="width:${Math.min(100,M.o/b*100)}%${M.o>b?';background:var(--red)':''}"></i></div>`:''}
+    <div class="ad"><div><span>收入</span><b class="num">${money(M.i)}</b></div><div><span>${b?(M.o>b?'超出預算':'預算還剩'):'收入 − 支出'}</span><b class="num">${money(b?Math.abs(b-M.o):M.i-M.o)}</b></div></div>`;
+  const L=M.L.slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id),show=lgAll?L:L.slice(0,8),ds=[...new Set(show.map(x=>x.d))];
+  $('lgb').innerHTML=(cats.length?`<h3 class="sec">花在哪裡</h3><section class="card lgc">${cats.map(([k,v])=>`<div>${icn(LC[k][2],LC[k][1])}<p><b>${LC[k][0]}</b><span class="num">${money(v)} 元 · ${pctS(v/M.o*100)}</span></p><i aria-hidden="true"><u style="width:${Math.max(1,v/mx*100)}%"></u></i></div>`).join('')}</section>`:'')+
+    `<h3 class="sec">分析</h3>${R.length?R.map(([s,t,x])=>`<div class="chk v-${s}"><b>${t}</b><p>${x}</p></div>`).join('')+'<button class="pri" id="lgai">請 AI 深入分析</button>':'<p class="empty">記下第一筆支出，這裡就會開始分析。</p>'}
+    <div class="gh"><h3>記錄</h3><button class="sbtn" data-ln="1">＋ 自己填</button></div>
+    ${L.length?ds.map(d=>{const D=dOf(d),o=lSum(L.filter(x=>x.d==d&&!isInc(x)));return`<p class="lgd"><span>${D.getMonth()+1}月${D.getDate()}日（${'日一二三四五六'[D.getDay()]}）</span><span class="num">${o?money(o)+' 元':''}</span></p><section class="card">${show.filter(x=>x.d==d).map(lRow).join('')}</section>`}).join('')+(L.length>show.length?`<button class="sbtn wide lgall" data-la="1">顯示全部 ${L.length} 筆</button>`:''):`<p class="empty">${ymT(lgM)}還沒有記錄。</p>`}
+    <h3 class="sec">每月預算</h3><section class="card lgf"><label for="lgbud">每個月想控制在多少以內（可不填）</label><input class="in" id="lgbud" type="number" inputmode="numeric" min="0" step="1" placeholder="例如 25000" value="${b??''}"></section>
+    <h3 class="sec">備份</h3>${backupCard()}<p class="fine">記帳只存在這台裝置，不會上傳。只有你按「請 AI 深入分析」並自己貼出去時，AI 才會看到。分析只供參考，不是理財建議。</p>`;
+}
+const lDraw=()=>{const y=scrollY;renderLedger();scrollTo(0,y)};
+const LFULL='存不進去，可能是空間不夠或瀏覽器在無痕模式。';
+$('lgf').onsubmit=e=>{
+  e.preventDefault();const q=$('lgq'),h=$('lgh'),{items,bad}=lParse(q.value);
+  if(!items.length){h.textContent=q.value.trim()?'找不到金額，請寫成「午餐 120」這樣。':LHINT;q.focus();return}
+  let id=Math.max(Date.now(),...ledger.items.map(x=>x.id+1));const add=items.map(x=>({id:id++,...x}));
+  if(!lSave([...ledger.items,...add])){h.textContent=LFULL;return}
+  // 看不懂的留在輸入框，讓使用者補上金額
+  q.value=bad.join('、');lgM=add[add.length-1].d.slice(0,7);
+  h.innerHTML=`已記下 ${add.map(x=>`<button type="button" class="lgx" data-le="${x.id}">${x.d==ymd(new Date())?'':fmtD(dOf(x.d))+' '}${esc(x.n||LC[x.k][0])} ${money(x.a)} · ${LC[x.k][0]}</button>`).join(' ')}${bad.length?' 剩下的找不到金額，請補上。':' 分類不對就點它改。'}`;
+  lDraw();
+};
+/* 新增、編輯 */
+function openL(id){
+  lgEd=id??null;const x=id!=null?ledger.items.find(z=>z.id==id):{a:'',n:'',k:'food',d:lgM==curYm()?ymd(new Date()):lgM+'-01'};if(!x)return;
+  $('lgbody').innerHTML=`<h2>${id!=null?'編輯':'新增'}記錄</h2><div class="seg" id="lgt"><button data-t="0">支出</button><button data-t="1">收入</button></div>
+    <label>金額（元）<input class="in" id="lga" type="number" inputmode="numeric" min="1" step="1" value="${x.a}"></label>
+    <label>分類</label><div class="dya" id="lgk"></div>
+    <label>項目（可不填）<input class="in" id="lgn" maxlength="30" autocomplete="off" placeholder="例如 午餐" value="${esc(x.n)}"></label>
+    <label>日期<input class="in" id="lgdt" type="date" min="1900-01-01" max="${ymd(new Date())}" value="${x.d}"></label>
+    <p class="msg" id="lgmsg" role="alert"></p><button class="pri" id="lgsave">儲存</button>
+    ${id!=null?'<button class="sbtn del" id="lgdel">刪除這一筆</button>':''}<button class="sbtn" data-close="1" style="width:100%;margin-top:8px">取消</button>`;
+  lKinds(isInc(x),x.k);$('lgsheet').hidden=false;$('lgbody').scrollTop=0;
+}
+function lKinds(inc,k){
+  $('lgt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.t=='1')==inc));
+  $('lgk').innerHTML=Object.entries(LC).filter(([,v])=>!!v[3]==inc).map(([c,v],i)=>`<button data-k="${c}" aria-pressed="${k?c==k:!i}" style="--ac:var(--a-${v[1]})">${icn(v[2],v[1])}${v[0]}</button>`).join('');
+}
+$('lgbody').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.t)lKinds(d.t=='1');
+  else if(d.k)$('lgk').querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z==b));
+  else if(b.id=='lgdel'||b.id=='lgsave'){
+    let L=ledger.items.slice();const i=L.findIndex(x=>x.id==lgEd);
+    if(b.id=='lgdel'){if(!confirm('確定刪除這一筆嗎？'))return;L.splice(i,1)}
+    else{
+      const a=Math.round(Number($('lga').value)),day=toDay($('lgdt').value);
+      if(!(a>0&&a<=1e9)){$('lgmsg').textContent='請填金額。';return}
+      if(!day||day>ymd(new Date())){$('lgmsg').textContent='請選今天或以前的日期。';return}
+      const o={id:lgEd??Math.max(Date.now(),...L.map(x=>x.id+1)),d:day,a,k:$('lgk').querySelector('[aria-pressed=true]').dataset.k,n:$('lgn').value.trim()};
+      if(lgEd!=null)L[i]=o;else L.push(o);lgM=day.slice(0,7);
+    }
+    if(!lSave(L)){$('lgmsg').textContent=LFULL;return}
+    $('lgh').textContent=LHINT;closeSheets();lDraw();
+  }
+};
+/* 交給 AI：先複製，再由使用者自己貼到 AI 的 app，資料不會自動送出 */
+function openAI(){$('lgbody').innerHTML=`<h2>請 AI 深入分析</h2><p class="wait" style="margin:0">按下面的按鈕會複製這段文字並打開 AI，在對話框貼上、送出就會開始分析。送出後，那家 AI 公司會收到這些內容。</p>
+    <label>要給 AI 看多少</label><div class="seg" id="lgw"><button data-w="1">含項目名稱</button><button data-w="0">只給分類金額</button></div>
+    <label for="lgp">會複製的內容（可以修改）</label><textarea class="in ta" id="lgp" rows="9"></textarea>
+    <p class="msg" id="lgmsg" role="status"></p>
+    <a class="pri lgo" data-ai="Claude" href="https://claude.ai/new" target="_blank" rel="noopener">複製並打開 Claude</a><a class="sbtn wide lgo" data-ai="ChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener">複製並打開 ChatGPT</a>
+    <button class="sbtn wide" data-ai="" style="margin-top:8px">只複製</button><button class="sbtn" data-close="1" style="width:100%;margin-top:8px">關閉</button>`;
+  lWhat(true);$('lgsheet').hidden=false;$('lgbody').scrollTop=0}
+const lWhat=d=>{$('lgw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.w=='1')==d));$('lgp').value=lPrompt(lgM,d)};
+$('lgbody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-w],[data-ai]');if(!b)return;if(b.dataset.w){lWhat(b.dataset.w=='1');return}
+  // 要在開新視窗之前就複製好，所以用同步的 execCommand，不行才用 clipboard
+  const p=$('lgp'),m=$('lgmsg'),say=ok=>{m.dataset.ok=ok?'1':'';m.textContent=ok?'已複製，到 AI 的對話框貼上就可以。':'沒辦法自動複製，請長按上面的文字，選「全選」再複製。'};
+  p.focus({preventScroll:true});p.setSelectionRange(0,p.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(x){}
+  if(ok){p.blur();say(true)}else{if(b.href)e.preventDefault();(navigator.clipboard?navigator.clipboard.writeText(p.value):Promise.reject()).then(()=>{say(true);if(b.href)m.textContent='已複製，再按一次就會打開。'},()=>say(false))}
+});
+$('v-ledger').onclick=e=>{
+  const t=e.target.closest('[data-lm],[data-le],[data-ln],[data-la],#lgai');if(!t)return;const d=t.dataset;
+  if(d.lm){lgM=ymAdd(lgM,+d.lm);lgAll=false;lDraw()}else if(d.le)openL(+d.le);else if(d.ln)openL();else if(d.la){lgAll=true;lDraw()}else openAI();
+};
+$('v-ledger').addEventListener('change',e=>{if(e.target.id!='lgbud')return;const v=Math.round(Number(e.target.value));if(lSave(ledger.items,v>0&&v<=1e9?v:null))lDraw()});
+function ledgerCard(){
+  const M=lMonth(curYm()),b=ledger.budget,c=lCats(M.out)[0];
+  return M.L.length?`<p class="hbig num">${money(M.o)}<small> 元</small></p><p class="hsub">這個月的支出${b?`，預算${M.o>b?`超出 ${money(M.o-b)}`:`還剩 ${money(b-M.o)}`} 元`:c?`，花最多的是${LC[c[0]][0]}`:''}</p>`:'<p class="hsub">打「午餐 120」就能記一筆，自動分類，還能分析錢花到哪裡。</p>';
+}
+
+/* ---------- 備份：資產、自選、職涯、名片、倒數日、記帳放在同一個檔案 ---------- */
+function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯、名片照片、倒數日和記帳。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
     <div class="bk"><button class="sbtn" data-bk="out">匯出備份</button><label class="sbtn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">匯入備份<input type="file" data-bk="in" accept="application/json,.json" hidden></label></div><p class="msg bkmsg"></p></div>`}
 const bkMsg=(ok,m)=>{const p=$('v-'+curPage()).querySelector('.bkmsg');if(p){p.dataset.ok=ok?'1':'';p.textContent=m}};
 document.addEventListener('click',async e=>{if(e.target.dataset.bk!='out')return;await kReady;const pad=n=>String(n).padStart(2,'0'),d=new Date(),name=`finance-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
-  const blob=new Blob([JSON.stringify({app:'finance-app',v:4,me,watch,career,days,...(cardErr?{}:{cards})},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
+  const blob=new Blob([JSON.stringify({app:'finance-app',v:5,me,watch,career,days,ledger,...(cardErr?{}:{cards})},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
 document.addEventListener('change',async e=>{
   if(e.target.dataset.bk!='in'||!e.target.files[0])return;
   try{
     // 只取代檔案裡有的部分：舊備份沒有職涯，匯入時現在的職涯會留著
-    const o=JSON.parse(await e.target.files[0].text()),hasMe=!!(o&&o.me&&Array.isArray(o.me.items)),hasC=!!(o&&o.career&&typeof o.career=='object'),hasK=!!(o&&Array.isArray(o.cards)),hasD=!!(o&&Array.isArray(o.days));if(!hasMe&&!hasC&&!hasK&&!hasD)throw 0;
+    const o=JSON.parse(await e.target.files[0].text()),hasMe=!!(o&&o.me&&Array.isArray(o.me.items)),hasC=!!(o&&o.career&&typeof o.career=='object'),hasK=!!(o&&Array.isArray(o.cards)),hasD=!!(o&&Array.isArray(o.days)),hasL=!!(o&&o.ledger&&Array.isArray(o.ledger.items));if(!hasMe&&!hasC&&!hasK&&!hasD&&!hasL)throw 0;
     e.target.value='';
-    if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯',hasK&&'名片',hasD&&'倒數日'].filter(Boolean).join('、')}資料，確定嗎？`))return;
+    if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯',hasK&&'名片',hasD&&'倒數日',hasL&&'記帳'].filter(Boolean).join('、')}資料，確定嗎？`))return;
     if(hasMe){me=o.me;saveMe();if(Array.isArray(o.watch)){watch=o.watch.filter(w=>w&&typeof w.code=='string');saveWatch();renderNumbers()}}
     if(hasC){career=cleanCareer(o.career);saveCareer()}
     if(hasD){days=cleanDays(o.days);ls.set('brief-days',JSON.stringify(days))}
+    if(hasL){const v=cleanLedger(o.ledger);lSave(v.items,v.budget)}
     let kOk=true;
     if(hasK){const k=cleanCards(o.cards);try{await kReady;await kTx('readwrite',s=>{s.clear();k.forEach(c=>s.put(c))});cards=k;cardErr=false}catch(x){kOk=false}}
-    renderMe();if(curPage()=='career')renderCareer();if(curPage()=='days')renderDays();bkMsg(kOk,kOk?'匯入完成。':'其他資料匯入完成，但名片存不進去，可能是空間不夠。');
+    renderMe();if(curPage()=='career')renderCareer();if(curPage()=='days')renderDays();if(curPage()=='ledger')renderLedger();bkMsg(kOk,kOk?'匯入完成。':'其他資料匯入完成，但名片存不進去，可能是空間不夠。');
   }catch(x){bkMsg(false,'這個檔案不是正確的備份檔。')}
 });
 renderMe();
@@ -1748,7 +1958,7 @@ function renderHome(){
     <div class="hgrid"><h2 class="sec">我的生活圈</h2>
       ${ZONES.map(z=>`<a class="hcard zcard" href="#${z.pages[0][0]}" style="--ac:var(--a-${z.ac})"><div class="zh"><i aria-hidden="true"><svg viewBox="0 0 24 24">${z.icon}</svg></i><div><h3>${esc(z.name)}</h3><p>${esc(z.desc)}</p></div></div>${z.card?z.card():''}</a>`).join('')}
     </div>
-    <p class="fine">大頭貼、資產、職涯和倒數日資料只存在這台裝置。行情與新聞只供學習參考，不是投資建議。</p>`;
+    <p class="fine">大頭貼、資產、職涯、倒數日和記帳資料只存在這台裝置。行情與新聞只供學習參考，不是投資建議。</p>`;
 }
 function meCard(){
   if(!me.items.length)return'<p class="hsub">還沒有資料。點進來新增現金、定存、基金、貸款或信用卡，就能看到淨資產和到期提醒。</p>';
@@ -1766,6 +1976,7 @@ function dailyCard(){return quickGrid()+`<p class="hsum" style="margin-top:12px"
 function renderDaily(){
   const b=cur(),st=(b.stories||[]).slice(0,3),best=ls.get(bestKey(b.date));
   $('v-daily').innerHTML=`<div class="hgrid">
+      <a class="hcard" href="#ledger" style="--ac:var(--a-teal)"><h3>${icn(IC.book)}記帳<small>${+curYm().slice(5)}月</small></h3>${ledgerCard()}</a>
       <a class="hcard" href="#numbers" style="--ac:var(--a-gold)"><h3>${icn(IC.chart)}${liveOn()?'即時行情':'今日行情'}<small>${liveOn()?fmtT(live.t)+' 更新':esc(b.label||b.date)}</small></h3>${quickGrid()}</a>
       <a class="hcard" href="#news" style="--ac:var(--a-blue)"><h3>${icn(IC.news)}今日重點<small>${esc(b.label||b.date)}</small></h3>
         <p class="hsum">${esc(b.summary||'')}</p><ul class="hlist">${st.map(x=>`<li>${esc(x.title)}</li>`).join('')}</ul></a>
