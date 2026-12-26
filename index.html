@@ -479,6 +479,18 @@ button.dyh:active{opacity:.8}
 #jbody .yn [aria-pressed=true]{background:light-dark(var(--band),var(--brand));color:light-dark(#fff,#101318)}
 .bkmsg[data-ok="1"]{color:var(--brand)}
 @media(prefers-reduced-motion:no-preference){.sheet:not([hidden]) .sh{animation:up .32s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+/* 演練專區 */
+.dqh{text-decoration:none;padding:20px;text-align:left}.dqh>*{display:block}.dqh .dqk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mut)}
+.dqt{margin:14px 0 0;font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.01em;overflow-wrap:anywhere}.dqs{margin:8px 0 0;font-size:16px;line-height:1.65;color:var(--mut)}.dqh.l .dqs{color:var(--ink)}
+.dqh .dqgo{display:flex;align-items:center;justify-content:center;margin-top:18px}.dqm{display:flex!important;flex-wrap:wrap;gap:6px;margin:14px 0 0}.dqm span{padding:4px 12px;border-radius:100px;background:var(--soft);font-size:13px}
+.dyp.dqa{text-decoration:none;cursor:pointer}.dqi{display:grid;place-items:center;width:24px;height:24px;margin:0 2px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--rule);font-style:normal;font-size:13px;font-weight:700}.dqi.on{background:var(--grn);color:light-dark(#fff,#0b0d0f);box-shadow:none}
+.dyp small.dqn{display:block;color:var(--ink)}
+.dqw{padding:14px 16px}.dqw p{margin:12px 0 0;text-align:center;font-size:14px;color:var(--mut)}.dqw p b{color:var(--ink)}.dqd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.dqd small{display:block;font-size:12px;color:var(--mut)}.dqd i{display:grid;place-items:center;width:34px;height:34px;margin:4px auto 0;border-radius:50%;background:var(--soft);font-style:normal;font-size:13px}.dqd .on i{background:var(--grn);color:light-dark(#fff,#0b0d0f);font-weight:700}
+.dqc{padding:14px 16px}.dqc ul{margin:0;padding-left:18px}.dqc li{margin:6px 0;line-height:1.6}.dqc>p{margin:8px 0 0}.dqc>p:first-child{margin-top:0}.dqo{margin-top:14px}.dqo summary{cursor:pointer;color:var(--brand);font-weight:600}.dqf{font-size:18px;font-weight:600;line-height:1.5}
+.dqp{margin-top:14px;padding:18px 16px;text-align:center}.dqz{margin:0;font-size:64px;font-weight:200;line-height:1.1;letter-spacing:-.03em}.dqh2{margin:8px 0 0;font-size:14px;color:var(--mut)}.dqp .sbtn.wide{margin-top:8px}.dqp audio{display:block;width:100%;margin-top:14px}.dqp .msg{text-align:left}
+.dql{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--red)}@media(prefers-reduced-motion:no-preference){.dql{animation:dql 1.2s ease-in-out infinite alternate}@keyframes dql{to{opacity:.25}}}
+.dqq label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--rule);line-height:1.5;cursor:pointer}.dqq label:last-of-type{border:0}.dqq input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--a-teal)}.dql2 .srcl{margin:4px 4px 0 0}
+.dqnl{display:block;margin-bottom:8px;font-weight:600}.dqc .in{background:var(--soft)}
 /* 手機：浮在下方的玻璃分頁列 */
 @media(max-width:899px){
   .tabs{margin:0 16px;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 10px));padding:4px;border:0;border-radius:34px;background:light-dark(rgba(255,255,255,.86),rgba(40,40,42,.88));-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 6px 24px rgba(0,0,0,.18),inset 0 0 0 .5px light-dark(rgba(0,0,0,.06),rgba(255,255,255,.14))}
@@ -662,6 +674,7 @@ const IC={wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3
 IC.book='<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>';
 IC.days='<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15.2l2.2 2.1 4-4"/>';
 IC.work='<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 13h18"/>';
+IC.mic='<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5M9 20.5h6"/>';
 const icn=(d,ac)=>`<span class="icn" aria-hidden="true"${ac?` style="--ac:var(--a-${ac})"`:''}><svg viewBox="0 0 24 24">${d}</svg></span>`;
 const ZONES=[
  {id:'me',name:'個人資產',icon:IC.wallet,ac:'teal',desc:'存款、基金、貸款、信用卡、記帳',card:()=>meCard(),pages:[
@@ -678,7 +691,12 @@ const ZONES=[
   ['cards','我的名片','<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.6-1.2 1.5-1.7 2.7-1.7s2.1.5 2.7 1.7M14 10.5h4M14 14h3"/>',()=>renderCards()],
   ['jobs','找職缺','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',()=>renderJobs()]]},
  {id:'days',name:'倒數日專區',icon:IC.days,ac:'violet',desc:'重要的日子，還有幾天',card:()=>daysCard(),pages:[
-  ['days','倒數日',IC.days,()=>renderDays()]]}
+  ['days','倒數日',IC.days,()=>renderDays()]]},
+ {id:'drill',name:'演練專區',icon:IC.mic,ac:'rose',desc:'每天一個議題，開口練習說',card:()=>drillCard(),pages:[
+  ['drill','今日議題',IC.mic,()=>renderDrill()],
+  ['dfin','財金',IC.chart,()=>renderDq('fin')],
+  ['dcase','保險案例','<path d="M12 3.5l7.5 2.8V12c0 4.5-3.2 7.3-7.5 8.7C7.7 19.3 4.5 16.5 4.5 12V6.3z"/><path d="M9 12l2.2 2.2L15.2 10"/>',()=>renderDq('case')],
+  ['dcls','保險課程','<path d="M12 6.5C10 5 7.5 4.5 4 4.5v13.5c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2z"/><path d="M12 6.5V20"/>',()=>renderDq('cls')]]}
 ];
 const PAGES=['home',...ZONES.flatMap(z=>z.pages.map(p=>p[0]))];
 const zoneOf=v=>ZONES.find(z=>z.pages.some(p=>p[0]==v));
@@ -1113,6 +1131,7 @@ $('v-quiz').onclick=e=>{
 /* ---------- 分頁與設定 ---------- */
 function show(){
   const v=curPage(),z=zoneOf(v);
+  if(dq.st!='idle')dqLeave(); // 離開題目就關掉麥克風
   for(const k of PAGES)$('v-'+k).hidden=k!=v;
   const pg=z&&z.pages.find(p=>p[0]==v);
   if(v=='home')renderHome();else if(pg[3])pg[3]();
@@ -1124,7 +1143,7 @@ function show(){
   window.scrollTo(0,0);
 }
 // 資料更新後，重畫目前打開的首頁或總覽
-function renderHub(){const v=curPage();if(v=='home')renderHome();else if(v=='daily')renderDaily()}
+function renderHub(){const v=curPage();if(v=='home')renderHome();else if(v=='daily')renderDaily();else dqRefresh()}
 addEventListener('hashchange',show);
 function renderSheet(){
   const c=root.dataset.color,isP=PRESETS.some(p=>p[1]==c),us=root.dataset.us=='1'?'1':'0';
@@ -1628,7 +1647,7 @@ function daysCard(){
 }
 // app 一直開著也會在換日後重算
 let dayNow=ymd(new Date());
-const dayTick=()=>{const t=ymd(new Date());if(t==dayNow)return;dayNow=t;const v=curPage();if(v=='days')renderDays();else if(v=='home')renderHome();else if(v=='ledger'){if(lgM==ymAdd(curYm(),-1))lgM=curYm();renderLedger()}};
+const dayTick=()=>{const t=ymd(new Date());if(t==dayNow)return;dayNow=t;const v=curPage();if(v=='days')renderDays();else if(v=='home')renderHome();else if(v=='ledger'){if(lgM==ymAdd(curYm(),-1))lgM=curYm();renderLedger()}else dqRefresh()};
 setInterval(dayTick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayTick()});
 
 /* ---------- 記帳（個人資產） ---------- */
@@ -1771,7 +1790,7 @@ $('lgf').onsubmit=e=>{
 /* 新增、編輯 */
 function openL(id){
   lgEd=id??null;const x=id!=null?ledger.items.find(z=>z.id==id):{a:'',n:'',k:'food',d:lgM==curYm()?ymd(new Date()):lgM+'-01'};if(!x)return;
-  $('lgbody').innerHTML=`<h2>${id!=null?'編輯':'新增'}記錄</h2><div class="seg" id="lgt"><button data-t="0">支出</button><button data-t="1">收入</button></div>
+  $('lgbody').setAttribute('aria-label','記帳');$('lgbody').innerHTML=`<h2>${id!=null?'編輯':'新增'}記錄</h2><div class="seg" id="lgt"><button data-t="0">支出</button><button data-t="1">收入</button></div>
     <label>金額（元）<input class="in" id="lga" type="number" inputmode="numeric" min="1" step="1" value="${x.a}"></label>
     <label>分類</label><div class="dya" id="lgk"></div>
     <label>項目（可不填）<input class="in" id="lgn" maxlength="30" autocomplete="off" placeholder="例如 午餐" value="${esc(x.n)}"></label>
@@ -1805,13 +1824,13 @@ $('lgbody').onclick=e=>{
 // 曾經短暫有過用 API 金鑰的版本，把可能留在裝置上的金鑰和設定清掉
 ['brief-aikey','brief-aiw','brief-ai'].forEach(ls.del);
 /* 交給 AI：先複製，再由使用者自己貼到 AI 的 app，資料不會自動送出 */
-function openAI(){$('lgbody').innerHTML=`<h2>請 AI 深入分析</h2><p class="wait" style="margin:0">按下面的按鈕會複製這段文字並打開 AI，在對話框貼上、送出就會開始分析。送出後，那家 AI 公司會收到這些內容。</p>
-    <label>要給 AI 看多少</label><div class="seg" id="lgw"><button data-w="1">含項目名稱</button><button data-w="0">只給分類金額</button></div>
-    <label for="lgp">會複製的內容（可以修改）</label><textarea class="in ta" id="lgp" rows="9"></textarea>
+function aiSheet(title,desc,extra,label,text){$('lgbody').setAttribute('aria-label',label);$('lgbody').innerHTML=`<h2>${title}</h2><p class="wait" style="margin:0">${desc}送出後，那家 AI 公司會收到這些內容。</p>
+    ${extra}<label for="lgp">會複製的內容（可以修改）</label><textarea class="in ta" id="lgp" rows="9"></textarea>
     <p class="msg" id="lgmsg" role="status"></p>
     <a class="pri lgo" data-ai="Claude" href="https://claude.ai/new" target="_blank" rel="noopener">複製並打開 Claude</a><a class="sbtn wide lgo" data-ai="ChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener">複製並打開 ChatGPT</a>
     <button class="sbtn wide" data-ai="" style="margin-top:8px">只複製</button><button class="sbtn" data-close="1" style="width:100%;margin-top:8px">關閉</button>`;
-  lWhat(true);$('lgsheet').hidden=false;$('lgbody').scrollTop=0}
+  $('lgp').value=text;$('lgsheet').hidden=false;$('lgbody').scrollTop=0}
+function openAI(){aiSheet('請 AI 深入分析','按下面的按鈕會複製這段文字並打開 AI，在對話框貼上、送出就會開始分析。','<label>要給 AI 看多少</label><div class="seg" id="lgw"><button data-w="1">含項目名稱</button><button data-w="0">只給分類金額</button></div>','記帳','');lWhat(true)}
 const lWhat=d=>{$('lgw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.w=='1')==d));$('lgp').value=lPrompt(lgM,d)};
 $('lgbody').addEventListener('click',e=>{
   const b=e.target.closest('[data-w],[data-ai]');if(!b)return;if(b.dataset.w){lWhat(b.dataset.w=='1');return}
@@ -1830,26 +1849,173 @@ function ledgerCard(){
   return M.L.length?`<p class="hbig num">${money(M.o)}<small> 元</small></p><p class="hsub">這個月的支出${b?`，預算${M.o>b?`超出 ${money(M.o-b)}`:`還剩 ${money(b-M.o)}`} 元`:c?`，花最多的是${LC[c[0]][0]}`:''}</p>`:'<p class="hsub">打「午餐 120」就能記一筆，自動分類，還能分析錢花到哪裡。</p>';
 }
 
-/* ---------- 備份：資產、自選、職涯、名片、倒數日、記帳放在同一個檔案 ---------- */
-function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯、名片照片、倒數日和記帳。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
+/* ---------- 演練專區 ---------- */
+// 題庫在 data/drills.json；財金每兩天有一天改用當天的新聞出題。練習紀錄只存在這台裝置的 brief-drill：[{d 日期,a 區塊,id,t 題目,s 秒數,c 做到幾項,n 共幾項,note}]
+// 錄音只留在記憶體，離開題目就清掉
+const DQA={fin:['財金','gold',IC.chart,'把財經觀念和新聞講成白話'],case:['保險案例','teal',LC.fee[2],'遇到真實客戶情況，你會怎麼說'],cls:['保險課程','blue',LC.learn[2],'先看重點，再像講師一樣教一遍']};
+const DQP={dfin:'fin',dcase:'case',dcls:'cls'},DQH={fin:'dfin',case:'dcase',cls:'dcls'},DQMAX=600;
+let dqBank=null,dqErr=false,dqPick={},dqRec=ls.get('brief-drillrec')!='0';
+const cleanDrill=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x=='object'&&typeof x.d=='string'&&okDay(x.d)&&Object.hasOwn(DQA,x.a)&&typeof x.t=='string'&&typeof x.s=='number'&&x.s>0&&x.s<=DQMAX+5).slice(-1000).map(x=>{const n=Math.min(9,Math.max(0,Math.round(+x.n)||0));return{d:x.d,a:x.a,id:String(x.id||'').slice(0,20),t:x.t.slice(0,80),s:Math.round(x.s),c:Math.min(n,Math.max(0,Math.round(+x.c)||0)),n,note:typeof x.note=='string'?x.note.trim().slice(0,300):''}});
+let drill=(()=>{try{return cleanDrill(JSON.parse(ls.get('brief-drill')||'null'))}catch(e){return[]}})();
+const dqSave=L=>{const v=cleanDrill(L);if(!ls.set('brief-drill',JSON.stringify(v)))return false;drill=v;return true};
+const dqDay=()=>Math.round(Date.UTC(...ymd(new Date()).split('-').map((v,i)=>i==1?v-1:+v))/864e5);
+const dqClock=s=>`${Math.floor(s/60)}:${pad2(Math.floor(s%60))}`;
+function dqNews(){
+  const b=briefs[0];if(!b||!okDay(b.date)||gap(dOf(b.date),today0())>3)return null;
+  const s=(b.stories||[]).find(x=>catOfStory(x)=='投資')||(b.stories||[])[0];if(!s||!s.title)return null;
+  return{id:'n'+b.date,t:'用白話講新聞：'+s.title,s:'假設朋友完全沒看這則新聞。請用自己的話告訴他發生什麼事，以及跟他有什麼關係。',to:'沒在看財經新聞的朋友',m:2,o:'今天有一則新聞，其實跟你的錢包有關。',
+    p:['一句話說完發生什麼事','解釋了至少一個專有名詞','說出和一般人有什麼關係','分清楚哪些是事實、哪些是推測'],q:'所以我現在應該買還是賣？',k:[s.what,s.why].filter(Boolean),src:s.src};
+}
+// 每個區塊每天一題，照順序輪；全部輪完才會重複
+function dqToday(a){
+  const n=dqDay(),L=dqBank[a];
+  if(a!='fin')return L[n%L.length];
+  return n%2?dqNews()||L[(n>>1)%L.length]:L[(n>>1)%L.length];
+}
+const dqMain=()=>Object.keys(DQA)[dqDay()%3];
+const dqGet=a=>dqPick[a]&&dqBank[a].find(x=>x.id==dqPick[a])||dqToday(a);
+const dqDone=x=>drill.some(l=>l.id==x.id);
+const dqDoneToday=a=>{const t=ymd(new Date());return drill.some(l=>l.d==t&&l.a==a)};
+function dqStreak(){
+  const S=new Set(drill.map(x=>x.d)),d=today0();if(!S.has(ymd(d)))d.setDate(d.getDate()-1);
+  let n=0;while(S.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n;
+}
+const dqWait=v=>{$('v-'+v).innerHTML=`<p class="empty" style="padding-top:24px">${dqErr?'題目下載不了，請連上網路再試一次。':'讀取題目中…'}</p>${dqErr?'<button class="pri" data-dqre="1">再試一次</button>':''}`};
+async function dqLoad(){
+  try{const x=await getJ('data/drills.json');if(!Object.keys(DQA).every(a=>Array.isArray(x[a])&&x[a].length))throw 0;dqBank=x;dqErr=false}catch(e){dqErr=!dqBank}
+  dqRefresh();
+}
+// 練習中或還沒儲存時不重畫，免得打斷
+function dqRefresh(){if(dq.st!='idle')return;const v=curPage();if(v=='drill')renderDrill();else if(DQP[v])renderDq(DQP[v]);else if(v=='home')renderHome()}
+function renderDrill(){
+  dqLeave();if(!dqBank){dqWait('drill');return}
+  const a=dqMain(),x=dqToday(a),A=DQA[a],wk=[...Array(7)].map((_,i)=>{const d=today0();d.setDate(d.getDate()-6+i);return d}),S=new Set(drill.map(l=>l.d)),L=drill.slice(-8).reverse(),mins=Math.ceil(drill.reduce((s,l)=>s+l.s,0)/60);
+  $('v-drill').innerHTML=`<a class="dyh dqh" href="#${DQH[a]}" data-dqt="${a}" style="--ac:var(--a-${A[1]})"><span class="dqk">${icn(A[2],A[1])}今日議題 · ${A[0]}</span><b class="dqt">${esc(x.t)}</b><span class="dqs">${esc(x.s)}</span><span class="pri dqgo">${dqDoneToday(a)?'今天練過了，再練一次':`開始練習，${x.m} 分鐘`}</span></a>
+    <h3 class="sec">還想多練一題</h3><section class="card">${Object.keys(DQA).filter(k=>k!=a).map(k=>`<a class="dyp dqa" href="#${DQH[k]}" data-dqt="${k}">${icn(DQA[k][2],DQA[k][1])}<span><b>${esc(dqToday(k).t)}</b><small>${DQA[k][0]} · ${dqToday(k).m} 分鐘</small></span><span>${dqDoneToday(k)?'✓':'›'}</span></a>`).join('')}</section>
+    <h3 class="sec">我的練習</h3><section class="card dqw"><div class="dqd">${wk.map(d=>`<span class="${S.has(ymd(d))?'on':''}"><small>${'日一二三四五六'[d.getDay()]}</small><i>${S.has(ymd(d))?'✓':d.getDate()}</i></span>`).join('')}</div>
+      <p>${drill.length?`連續 <b>${dqStreak()}</b> 天 · 共 <b>${drill.length}</b> 次 · 開口 <b>${mins}</b> 分鐘`:'練完第一題，這裡就會開始累積。'}</p></section>
+    ${L.length?`<h3 class="sec">最近紀錄</h3><section class="card">${L.map(l=>`<div class="dyp">${icn(DQA[l.a][2],DQA[l.a][1])}<span><b>${esc(l.t)}</b><small>${fmtD(dOf(l.d))} · ${dqClock(l.s)}${l.n?` · 做到 ${l.c}/${l.n} 項`:''}</small>${l.note?`<small class="dqn">${esc(l.note)}</small>`:''}</span><span></span></div>`).join('')}</section>`:''}
+    <h3 class="sec">備份</h3>${backupCard()}<p class="fine">練習紀錄只存在這台裝置。錄音不會上傳，離開題目就會清掉，想留下請按「存下錄音」。</p>`;
+}
+/* 練習：idle 準備 → run 計時／錄音 → done 對答案 */
+let dq={st:'idle'};
+const dqX=()=>dq.x;
+function dqLeave(){
+  clearInterval(dq.iv);if(dq.mr&&dq.mr.state!='inactive'){dq.mr.onstop=null;dq.mr.stop()}
+  if(dq.str)dq.str.getTracks().forEach(t=>t.stop());if(dq.url)URL.revokeObjectURL(dq.url);if(dq.wl)dq.wl.release().catch(()=>{});
+  dq={st:'idle',no:(dq.no||0)+1};
+}
+const dqLaw=n=>`<a class="srcl" style="--ac:var(--brand)" href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0390002&amp;flno=${esc(n)}" target="_blank" rel="noopener">保險法第 ${esc(String(n).replace('-',' 條之 '))}${String(n).includes('-')?'':' 條'} ↗</a>`;
+function renderDq(a){
+  dqLeave();const v=DQH[a];if(!dqBank){dqWait(v);return}
+  const x=dqGet(a),A=DQA[a],isT=x.id==dqToday(a).id,L=dqBank[a],u=x.src&&href(x.src.url);dq.x=x;dq.a=a;
+  $('v-'+v).innerHTML=`<section class="dyh dqh l" style="--ac:var(--a-${A[1]})"><span class="dqk">${icn(A[2],A[1])}${isT?'今日議題':'自選題目'} · ${A[0]}</span><h2 class="dqt">${esc(x.t)}</h2><p class="dqs">${esc(x.s)}</p><p class="dqm"><span>說給誰聽：${esc(x.to)}</span><span>目標 ${x.m} 分鐘</span></p></section>
+    ${x.k&&x.k.length?`<h3 class="sec">${a=='cls'?'先看課程重點':'新聞重點'}</h3><section class="card dqc"><ul>${x.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>${u?`<a class="srcl" style="--ac:var(--brand)" href="${u}" target="_blank" rel="noopener">看原文 ↗</a>`:''}</section>`:''}
+    <details class="card dqc dqo"><summary>不知道怎麼開頭？看一句開場</summary><p>「${esc(x.o)}」</p></details>
+    <section class="card dqp" id="dqp-${a}"></section><div id="dqr-${a}"></div>
+    <div class="gh"><h3>全部題目</h3>${isT?'':`<button class="sbtn" data-dqx="">回今日議題</button>`}</div><section class="card">${L.map(y=>`<button class="dyp dqa" data-dqx="${esc(y.id)}"${y.id==x.id?' aria-current="true"':''}><i class="dqi${dqDone(y)?' on':''}" aria-hidden="true">${dqDone(y)?'✓':''}</i><span><b>${esc(y.t)}</b><small>${y.m} 分鐘${dqDone(y)?' · 練過':''}</small></span><span>${y.id==x.id?'目前':'›'}</span></button>`).join('')}</section>
+    <p class="fine">${a=='fin'?'只供口說練習與學習參考，不是投資建議。':'重點依 2026 年 12 月查到的法規與公開資料整理，供練習使用。實際保障與理賠以保單條款和最新規定為準。'}</p>`;
+  dqPanel();
+}
+function dqPanel(msg){
+  const el=$('dqp-'+dq.a),x=dqX();if(!el)return;
+  if(dq.st=='idle')el.innerHTML=`<p class="dqz num">${x.m}:00</p><p class="dqh2">想好就開始，講到停為止，不用完美。</p><button class="pri" data-dqs="go">${dqRec?'開始錄音':'開始計時'}</button>
+      <button class="sbtn wide" data-dqs="mic" aria-pressed="${dqRec}">${dqRec?'改成只計時，不錄音':'改成邊計時邊錄音'}</button>${msg?`<p class="msg" role="alert">${msg}</p>`:''}`;
+  else if(dq.st=='wait')el.innerHTML='<p class="dqz num">…</p><p class="dqh2">請允許使用麥克風</p>';
+  else if(dq.st=='run'){el.innerHTML=`<p class="dqz num" id="dqz">0:00</p><div class="lgbar"><i id="dqb" style="width:0"></i></div><p class="dqh2" id="dqh">${dq.mr?'<i class="dql"></i>錄音中':'計時中'}，目標 ${x.m} 分鐘</p>${msg?`<p class="msg">${msg}</p>`:''}<button class="pri" data-dqs="stop">講完了</button><button class="sbtn wide" data-dqs="reset">重來</button>`;dqTick()}
+  else{const t=x.m*60,d=dq.s;el.innerHTML=`<p class="dqz num">${dqClock(d)}</p><p class="dqh2">${d<t*.6?'比目標短，可以多加一個例子。':d>t*1.3?'比目標長，試著刪掉一個重點。':'時間掌握得很好。'}</p>${dq.url?`<audio controls src="${dq.url}"></audio><button class="sbtn wide" data-dqs="save">存下錄音</button>`:''}<button class="sbtn wide" data-dqs="reset">再講一次</button>`}
+  el.classList.toggle('run',dq.st=='run');
+}
+function dqTick(){
+  if(dq.st!='run')return;const s=(Date.now()-dq.t0)/1000,z=$('dqz');if(!z)return;
+  z.textContent=dqClock(s);$('dqb').style.width=Math.min(100,s/(dqX().m*60)*100)+'%';if(s>=DQMAX)dqStop();
+}
+async function dqGo(){
+  if(dq.st!='idle')return;let msg='';const no=dq.no;
+  if(dqRec){
+    dq.st='wait';dqPanel();
+    try{
+      const str=await navigator.mediaDevices.getUserMedia({audio:true});
+      if(dq.no!=no||dq.st!='wait'){str.getTracks().forEach(t=>t.stop());return}
+      dq.str=str;const mr=new MediaRecorder(str),ch=[];mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+      mr.onstop=()=>{str.getTracks().forEach(t=>t.stop());if(dq.mr!=mr)return;if(ch.length){dq.blob=new Blob(ch,{type:mr.mimeType||ch[0].type});dq.url=URL.createObjectURL(dq.blob)}if(dq.st=='run')dqEnd();else dqPanel()};
+      mr.start();dq.mr=mr;
+    }catch(e){if(dq.no!=no)return;if(dq.str)dq.str.getTracks().forEach(t=>t.stop());dq.str=dq.mr=null;msg='沒辦法使用麥克風，這次先計時。可以到手機設定允許這個 app 使用麥克風。'}
+  }
+  dq.st='run';dq.t0=Date.now();dqPanel(msg);dq.iv=setInterval(dqTick,250);
+  if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{if(dq.no==no&&dq.st=='run')dq.wl=w;else w.release()}).catch(()=>{});
+}
+function dqStop(){if(dq.st!='run')return;if(dq.mr&&dq.mr.state!='inactive')dq.mr.stop();else dqEnd()}
+function dqEnd(){
+  clearInterval(dq.iv);if(dq.wl)dq.wl.release().catch(()=>{});dq.wl=null;dq.s=Math.min(DQMAX,Math.max(1,Math.round((Date.now()-dq.t0)/1000)));dq.st='done';dqPanel();
+  const x=dqX();
+  $('dqr-'+dq.a).innerHTML=`<h3 class="sec">對答案：剛剛有講到嗎？</h3><section class="card dqc dqq">${x.p.map(p=>`<label><input type="checkbox"><span>${esc(p)}</span></label>`).join('')}${x.l?`<p class="dql2">${x.l.map(dqLaw).join(' ')}</p>`:''}</section>
+    <h3 class="sec">對方可能會追問</h3><section class="card dqc"><p class="dqf">「${esc(x.q)}」</p><p class="wait">試著馬上開口回答，再按下面和 AI 對練。</p></section>
+    <section class="card dqc"><label class="dqnl" for="dqnote">下次要改進的一件事（可不填）</label><textarea class="in ta" id="dqnote" rows="2" maxlength="300" placeholder="例如 開頭太長、少講「然後」"></textarea></section>
+    <p class="msg" id="dqmsg" role="status"></p><button class="pri" data-dqs="log">記下這次練習</button><button class="sbtn wide" data-dqs="ai" style="margin-top:8px">和 AI 對練、請它講評</button>`;
+}
+const dqPrompt=(a,x)=>`請用繁體中文和我做口說演練。我會用語音或文字回答，請把它當成真的對話。
+
+【題目】${x.t}
+【情境】${x.s}
+【對象】${x.to}
+【時間】${x.m} 分鐘
+${x.k?`【參考資料】\n${x.k.map(k=>'・'+k).join('\n')}\n`:''}【應該講到的重點】
+${x.p.map(p=>'・'+p).join('\n')}
+
+進行方式：
+1. 你先扮演「${x.to}」，用一句話開場，然後等我說。
+2. 每次只回一兩句，像真人一樣追問，至少問到這一題：「${x.q}」
+3. 我說「講評」時，跳出角色，告訴我：講得好的 2 點、最該改的 2 點、漏掉或講錯的重點，再示範一段更好的說法。
+涉及法規、稅務或保單條款時，不確定就直接說不確定，不要編造。`;
+async function dqKeep(){
+  const t=dq.blob.type,name=`演練-${ymd(new Date())}.${/mp4|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':'webm'}`,f=new File([dq.blob],name,{type:t});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}
+  const l=document.createElement('a');l.href=dq.url;l.download=name;document.body.appendChild(l);l.click();l.remove();
+}
+for(const v of['drill',...Object.keys(DQP)])$('v-'+v).addEventListener('click',e=>{
+  const t=e.target.closest('[data-dqs],[data-dqx],[data-dqt],[data-dqre]');if(!t)return;const d=t.dataset;
+  if(d.dqre){dqErr=false;dqWait(v);dqLoad();return}
+  if(d.dqt){delete dqPick[d.dqt];return}
+  if(d.dqx!=null){if(dq.st!='idle'&&!confirm('換題目會放棄這次還沒記下的練習，確定嗎？'))return;dqPick[DQP[v]]=d.dqx;renderDq(DQP[v]);scrollTo(0,0);return}
+  if(d.dqs=='go')dqGo();
+  else if(d.dqs=='mic'){dqRec=!dqRec;ls.set('brief-drillrec',dqRec?'1':'0');dqPanel()}
+  else if(d.dqs=='stop')dqStop();
+  else if(d.dqs=='reset'){const y=scrollY;renderDq(DQP[v]);scrollTo(0,y)}
+  else if(d.dqs=='save')dqKeep();
+  else if(d.dqs=='ai'){aiSheet('和 AI 對練','按下面的按鈕會複製這段文字並打開 AI，貼上送出後它會扮演對方跟你對話。用 AI app 的語音輸入，就能直接開口練。','','口說演練',dqPrompt(dq.a,dqX()))}
+  else if(d.dqs=='log'){
+    const x=dqX(),c=[...$('dqr-'+dq.a).querySelectorAll('input[type=checkbox]')];
+    if(!dqSave([...drill,{d:ymd(new Date()),a:dq.a,id:x.id,t:x.t,s:dq.s,c:c.filter(i=>i.checked).length,n:c.length,note:$('dqnote').value}])){$('dqmsg').textContent=LFULL;return}
+    dqLeave();location.hash='#drill';
+  }
+});
+function drillCard(){
+  if(!dqBank)return'<p class="hsub">每天一個議題，開口練習說。</p>';
+  const a=dqMain(),n=dqStreak();return`<p class="hsum">今日議題：${esc(dqToday(a).t)}</p><p class="hsub">${dqDoneToday(a)?'今天練過了':DQA[a][0]+' · '+dqToday(a).m+' 分鐘'}${n?` · 連續 ${n} 天`:''}</p>`;
+}
+
+/* ---------- 備份：資產、自選、職涯、名片、倒數日、記帳、演練紀錄放在同一個檔案 ---------- */
+function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯、名片照片、倒數日、記帳和演練紀錄。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
     <div class="bk"><button class="sbtn" data-bk="out">匯出備份</button><label class="sbtn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">匯入備份<input type="file" data-bk="in" accept="application/json,.json" hidden></label></div><p class="msg bkmsg"></p></div>`}
 const bkMsg=(ok,m)=>{const p=$('v-'+curPage()).querySelector('.bkmsg');if(p){p.dataset.ok=ok?'1':'';p.textContent=m}};
 document.addEventListener('click',async e=>{if(e.target.dataset.bk!='out')return;await kReady;const pad=n=>String(n).padStart(2,'0'),d=new Date(),name=`finance-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
-  const blob=new Blob([JSON.stringify({app:'finance-app',v:5,me,watch,career,days,ledger,...(cardErr?{}:{cards})},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
+  const blob=new Blob([JSON.stringify({app:'finance-app',v:6,me,watch,career,days,ledger,drill,...(cardErr?{}:{cards})},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
 document.addEventListener('change',async e=>{
   if(e.target.dataset.bk!='in'||!e.target.files[0])return;
   try{
     // 只取代檔案裡有的部分：舊備份沒有職涯，匯入時現在的職涯會留著
-    const o=JSON.parse(await e.target.files[0].text()),hasMe=!!(o&&o.me&&Array.isArray(o.me.items)),hasC=!!(o&&o.career&&typeof o.career=='object'),hasK=!!(o&&Array.isArray(o.cards)),hasD=!!(o&&Array.isArray(o.days)),hasL=!!(o&&o.ledger&&Array.isArray(o.ledger.items));if(!hasMe&&!hasC&&!hasK&&!hasD&&!hasL)throw 0;
+    const o=JSON.parse(await e.target.files[0].text()),hasMe=!!(o&&o.me&&Array.isArray(o.me.items)),hasC=!!(o&&o.career&&typeof o.career=='object'),hasK=!!(o&&Array.isArray(o.cards)),hasD=!!(o&&Array.isArray(o.days)),hasL=!!(o&&o.ledger&&Array.isArray(o.ledger.items)),hasQ=!!(o&&Array.isArray(o.drill));if(!hasMe&&!hasC&&!hasK&&!hasD&&!hasL&&!hasQ)throw 0;
     e.target.value='';
-    if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯',hasK&&'名片',hasD&&'倒數日',hasL&&'記帳'].filter(Boolean).join('、')}資料，確定嗎？`))return;
+    if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯',hasK&&'名片',hasD&&'倒數日',hasL&&'記帳',hasQ&&'演練紀錄'].filter(Boolean).join('、')}資料，確定嗎？`))return;
     if(hasMe){me=o.me;saveMe();if(Array.isArray(o.watch)){watch=o.watch.filter(w=>w&&typeof w.code=='string');saveWatch();renderNumbers()}}
     if(hasC){career=cleanCareer(o.career);saveCareer()}
     if(hasD){days=cleanDays(o.days);ls.set('brief-days',JSON.stringify(days))}
     if(hasL){const v=cleanLedger(o.ledger);lSave(v.items,v.budget)}
+    if(hasQ)dqSave(o.drill);
     let kOk=true;
     if(hasK){const k=cleanCards(o.cards);try{await kReady;await kTx('readwrite',s=>{s.clear();k.forEach(c=>s.put(c))});cards=k;cardErr=false}catch(x){kOk=false}}
-    renderMe();if(curPage()=='career')renderCareer();if(curPage()=='days')renderDays();if(curPage()=='ledger')renderLedger();bkMsg(kOk,kOk?'匯入完成。':'其他資料匯入完成，但名片存不進去，可能是空間不夠。');
+    renderMe();if(curPage()=='career')renderCareer();if(curPage()=='days')renderDays();if(curPage()=='ledger')renderLedger();if(curPage()=='drill')renderDrill();bkMsg(kOk,kOk?'匯入完成。':'其他資料匯入完成，但名片存不進去，可能是空間不夠。');
   }catch(x){bkMsg(false,'這個檔案不是正確的備份檔。')}
 });
 renderMe();
@@ -1962,7 +2128,7 @@ function renderHome(){
     <div class="hgrid"><h2 class="sec">我的生活圈</h2>
       ${ZONES.map(z=>`<a class="hcard zcard" href="#${z.pages[0][0]}" style="--ac:var(--a-${z.ac})"><div class="zh"><i aria-hidden="true"><svg viewBox="0 0 24 24">${z.icon}</svg></i><div><h3>${esc(z.name)}</h3><p>${esc(z.desc)}</p></div></div>${z.card?z.card():''}</a>`).join('')}
     </div>
-    <p class="fine">大頭貼、資產、職涯、倒數日和記帳資料只存在這台裝置。行情與新聞只供學習參考，不是投資建議。</p>`;
+    <p class="fine">大頭貼、資產、職涯、倒數日、記帳和演練紀錄只存在這台裝置。行情與新聞只供學習參考，不是投資建議。</p>`;
 }
 function meCard(){
   if(!me.items.length)return'<p class="hsub">還沒有資料。點進來新增現金、定存、基金、貸款或信用卡，就能看到淨資產和到期提醒。</p>';
@@ -2044,10 +2210,10 @@ $('ulive').onclick=async()=>{const b=$('ulive');b.disabled=true;$('ulivest').tex
   catch(e){$('ulivest').textContent='現在連不上，先顯示上次的行情。'+(live?`（${fmtT(live.t)}）`:'')}
   b.disabled=false};
 $('usheet').addEventListener('click',e=>{if(e.target.id=='ureload'){if(swReg&&swReg.waiting)swReg.waiting.postMessage('skip');setTimeout(()=>location.reload(),300)}});
-loadData(false);
+loadData(false);dqLoad();
 if('serviceWorker' in navigator){
   const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded){reloaded=true;location.reload()}});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl&&!reloaded&&dq.st=='idle'){reloaded=true;location.reload()}});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r;r.update().catch(()=>{})}).catch(()=>{});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})});
 }
