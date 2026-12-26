@@ -475,6 +475,8 @@ button.dyh:active{opacity:.8}
 .lgd{display:flex;justify-content:space-between;margin:14px 4px 6px;font-size:13px;color:var(--mut)}.dyp>.lga{font-size:16px!important;font-weight:600;color:var(--ink)!important}.lgall{margin-top:12px}
 .lgcard{display:block;margin-top:14px}
 .lgo{display:flex;align-items:center;justify-content:center;text-decoration:none}.sbtn.lgo{margin-top:8px}
+.ivs{margin:0 0 6px}.ivs button::before{display:none}.ivs button{font-size:14px;padding:0 16px}
+.ivc{padding:16px}.ivc h4{margin:0;font-size:18px;font-weight:600;overflow-wrap:anywhere}.ivm{margin:2px 0 0;font-size:13px;color:var(--mut)}.sh .ivm{margin:6px 4px 0}.ivt{margin:14px 0 18px;font-size:17px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}.ivb{display:flex;gap:8px}.ivb .sbtn{flex:1;height:44px;padding:0 6px;color:var(--brand);max-width:200px}
 .in.ta{height:auto;padding:12px;line-height:1.5;resize:vertical;font-family:inherit}
 #jbody .yn [aria-pressed=true]{background:light-dark(var(--band),var(--brand));color:light-dark(#fff,#101318)}
 .bkmsg[data-ok="1"]{color:var(--brand)}
@@ -618,6 +620,7 @@ button.dyh:active{opacity:.8}
 </div></div>
 <div class="sheet" id="dsheet" hidden><div class="sh" role="dialog" aria-label="歷史表現" id="dbody"></div></div>
 <div class="sheet" id="msheet" hidden><div class="sh" role="dialog" aria-label="新增或編輯" id="mbody"></div></div>
+<div class="sheet" id="isheet" hidden><div class="sh" role="dialog" aria-label="編輯自我介紹" id="ibody"></div></div>
 <div class="sheet" id="jsheet" hidden><div class="sh" role="dialog" aria-label="編輯職涯資料" id="jbody"></div></div>
 <div class="sheet" id="dysheet" hidden><div class="sh" role="dialog" aria-label="編輯日子" id="dybody"></div></div>
 <div class="sheet" id="lgsheet" hidden><div class="sh" role="dialog" aria-label="記帳" id="lgbody"></div></div>
@@ -690,8 +693,9 @@ const ZONES=[
   ['numbers','行情','<path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/>'],
   ['news','今日資訊','<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'],
   ['quiz','考考你','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>']]},
- {id:'career',name:'職涯專區',icon:IC.work,ac:'blue',desc:'經歷、薪資、名片、找職缺',card:()=>careerCard(),pages:[
+ {id:'career',name:'職涯專區',icon:IC.work,ac:'blue',desc:'經歷、自我介紹、薪資、名片、找職缺',card:()=>careerCard(),pages:[
   ['career','我的經歷','<path d="M6 4v16"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="16" r="2"/><path d="M11 7h9M11 16h9"/>',()=>renderCareer()],
+  ['intro','自我介紹','<circle cx="9" cy="8.5" r="3.5"/><path d="M3 19.5c.6-3.4 2.8-5 6-5s5.4 1.6 6 5"/><path d="M16 6h5M17.5 10h3.5M17.5 14h3.5"/>',()=>renderIntro()],
   ['pay','我的薪資','<path d="M4 19h16"/><path d="M4 15h5v-4h5V6h6"/>',()=>renderPay()],
   ['cards','我的名片','<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.6-1.2 1.5-1.7 2.7-1.7s2.1.5 2.7 1.7M14 10.5h4M14 14h3"/>',()=>renderCards()],
   ['jobs','找職缺','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',()=>renderJobs()]]},
@@ -1295,7 +1299,7 @@ $('v-me').onkeydown=e=>{if(e.key=='Enter'){const t=e.target.closest('[data-ed]')
 $('v-me').onchange=e=>{if(e.target.id=='minc'||e.target.id=='mexp'){const v=e.target.value.trim();me[e.target.id=='minc'?'income':'expense']=v===''?null:Math.max(0,Number(v));saveMe();const y=scrollY;renderMe();scrollTo(0,y)}};
 /* ---------- 職涯專區：我的經歷、我的薪資 ---------- */
 // 只存在這台裝置的 brief-career：
-// {title,intro,skills:[],items:[{t,role,org,place,from,to,now,note}],pays:[{from,org,base,months,bonus,note}]}，年月都是 "2024-03"
+// {title,intro,intros:[{name,text}],skills:[],items:[{t,role,org,place,from,to,now,note}],pays:[{from,org,base,months,bonus,note}]}，年月都是 "2024-03"
 const JT={job:['工作','blue',IC.work,'公司'],edu:['學歷','orange','<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8V16c1.6 1.4 3.4 2 5.5 2s3.9-.6 5.5-2v-4.2"/>','學校'],cert:['證照','teal','<circle cx="12" cy="9" r="5"/><path d="M9 13.2L7.8 21l4.2-2.4 4.2 2.4L15 13.2"/>','發證單位']};
 const okYm=s=>/^(19|20)\d{2}-(0[1-9]|1[0-2])$/.test(s);
 // Mac 的 Safari 沒有年月選擇器，會變成打字，所以 2024/3、2024.03 也接受
@@ -1307,7 +1311,7 @@ const span2=n=>n<=0?'':[Math.floor(n/12)?Math.floor(n/12)+' 年':'',n%12?n%12+' 
 function cleanCareer(o){
   const S=(v,n)=>typeof v=='string'?v.trim().slice(0,n):'',A=v=>Array.isArray(v)?v.filter(x=>x&&typeof x=='object'):[],N=v=>typeof v=='number'&&isFinite(v)&&v>=0?v:0;
   o=o&&typeof o=='object'?o:{};
-  return{title:S(o.title,40),intro:S(o.intro,200),skills:(Array.isArray(o.skills)?o.skills:[]).map(x=>S(x,30)).filter(Boolean).slice(0,40),
+  return{title:S(o.title,40),intro:S(o.intro,200),intros:A(o.intros).map(x=>({name:S(x.name,20)||'未命名',text:S(x.text,5000)})).filter(x=>x.text).slice(0,50),skills:(Array.isArray(o.skills)?o.skills:[]).map(x=>S(x,30)).filter(Boolean).slice(0,40),
     items:A(o.items).filter(x=>Object.hasOwn(JT,x.t)&&okYm(x.from)).map(x=>({t:x.t,role:S(x.role,60),org:S(x.org,60),place:S(x.place,40),from:x.from,to:okYm(x.to)&&!x.now?x.to:'',now:x.now===true,note:S(x.note,2000)})),
     pays:A(o.pays).filter(x=>okYm(x.from)&&N(x.base)>0).map(x=>({from:x.from,org:S(x.org,60),base:N(x.base),months:N(x.months)||12,bonus:N(x.bonus),note:S(x.note,200)}))};
 }
@@ -1476,6 +1480,63 @@ function renderJobs(){
     <p class="fine">搜尋結果由 104 提供，可能還是會出現保險業務員的職缺，看到「承攬」「無底薪」「增員」要留意。每天更新的職缺來自勞動部台灣就業通公開資料，已先排除業務員，一年以上沒更新的也不列。</p>`;
   drawJobs();loadJobs();
 }
+
+/* ---------- 自我介紹：同一個人、不同場合的版本，存在 career.intros 的 {name,text} ---------- */
+const IV=['30 秒版','1 分鐘版','面試版','客戶版'];
+let iSel=0,iEd=null,iWas='';
+// 中文算字、英文和數字算詞，說話速度抓每分鐘 230 字
+const iCount=s=>(s.match(/\p{Script=Han}/gu)||[]).length+(s.replace(/\p{Script=Han}/gu,' ').match(/[\p{L}\p{N}]+/gu)||[]).length;
+const iTime=n=>{const s=Math.max(5,Math.round(n/230*12)*5);return s<60?s+' 秒':Math.floor(s/60)+' 分'+(s%60?' '+s%60+' 秒':'鐘')};
+const iStat=s=>{const n=iCount(s);return n?`${n} 字 · 講出來大約 ${iTime(n)}`:'還沒有內容'};
+function renderIntro(){
+  const L=career.intros;iSel=Math.max(0,Math.min(iSel,L.length-1));const x=L[iSel];
+  $('v-intro').innerHTML=`<section class="hero"><p class="when"><b>自我介紹</b> · 只存在這台裝置</p></section>
+    <div class="gh"><h3>我的版本</h3><button class="sbtn" data-in="">＋ 新增</button></div>
+    ${x?`<div class="chips ivs" role="tablist" aria-label="自我介紹版本">${L.map((v,i)=>`<button role="tab" data-is="${i}" aria-selected="${i==iSel}" style="--ac:var(--a-blue)">${esc(v.name)}</button>`).join('')}</div>
+      <section class="card ivc"><h4>${esc(x.name)}</h4><p class="ivm">${iStat(x.text)}</p><div class="ivt">${esc(x.text)}</div>
+      <div class="ivb"><button class="sbtn" data-ic="1">複製文字</button><button class="sbtn" data-id="1">另存新版本</button><button class="sbtn" data-ie="1">編輯</button></div><p class="msg" id="ivmsg" role="status"></p></section>`
+      :`<p class="empty">把不同場合用的自我介紹分開存，要用的時候點一下就切換。先選一個版本開始寫，名稱之後都可以改。</p><div class="mtype">${IV.map(n=>`<button data-in="${n}">＋ ${n}</button>`).join('')}</div>`}
+    <p class="fine">自我介紹只存在這台裝置，不會上傳。到「我的經歷」最下面匯出備份，會一起存。</p>`;
+  const on=$('v-intro').querySelector('.ivs [aria-selected=true]');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-16;
+}
+// i 是要編輯第幾個，null 是新增；from 是新增時先帶入的內容
+function openI(i,from={}){
+  iEd=i;const x=i!=null?career.intros[i]:{name:from.name||'',text:from.text||''},used=career.intros.map(v=>v.name);
+  $('ibody').innerHTML=`<h2>${i!=null?'編輯':'新增'}自我介紹</h2><label>版本名稱<input class="in" id="iname" maxlength="20" autocomplete="off" placeholder="例如 面試版" value="${esc(x.name)}"></label>
+    ${i==null?`<div class="mtype">${IV.filter(n=>!used.includes(n)).map(n=>`<button data-iname="${n}">${n}</button>`).join('')}</div>`:''}
+    <label>內容<textarea class="in ta" id="itext" rows="10" maxlength="5000" placeholder="例如\n大家好，我是…\n我目前在…負責…\n我最擅長的是…">${esc(x.text)}</textarea></label><p class="ivm" id="istat">${iStat(x.text)}</p>
+    <p class="msg" id="imsg" role="alert"></p><button class="pri" id="isave">儲存</button>
+    ${i!=null?'<button class="sbtn del" id="idel">刪除這個版本</button>':''}<button class="sbtn" id="icancel" style="width:100%;margin-top:8px">取消</button>`;
+  iWas=x.name+'\n'+x.text;$('isheet').hidden=false;$('ibody').scrollTop=0;
+}
+// 打了一長串字才不小心關掉很可惜，所以有改過就先問
+function closeI(){if($('iname').value+'\n'+$('itext').value==iWas||confirm('還沒儲存，確定不要這次的修改嗎？'))closeSheets()}
+$('isheet').onclick=e=>{if(e.target==$('isheet'))closeI()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('isheet').hidden){e.stopImmediatePropagation();closeI()}},true);
+$('ibody').oninput=e=>{if(e.target.id=='itext')$('istat').textContent=iStat(e.target.value)};
+$('ibody').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.iname){$('iname').value=b.dataset.iname;return}
+  if(b.id=='icancel')return closeI();
+  const old=career.intros.slice();
+  if(b.id=='idel'){if(!confirm('確定刪除這個版本嗎？'))return;career.intros.splice(iEd,1)}
+  else if(b.id=='isave'){
+    const name=$('iname').value.trim(),text=$('itext').value.trim();
+    if(!name||!text){$('imsg').textContent=name?'請寫一點內容。':'請填版本名稱。';return}
+    if(career.intros.some((v,i)=>v.name==name&&i!=iEd)){$('imsg').textContent='已經有同名的版本了，換個名稱才分得清楚。';return}
+    if(iEd==null){career.intros.push({name,text});iSel=career.intros.length-1}else career.intros[iEd]={name,text};
+  }else return;
+  if(!saveCareer()){career.intros=old;$('imsg').textContent='存不進去，可能是空間不夠或瀏覽器在無痕模式。';return}
+  closeSheets();renderIntro();
+};
+$('v-intro').onclick=e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset,x=career.intros[iSel];
+  if(d.is!=null){iSel=+d.is;renderIntro()}
+  else if(d.in!=null)openI(null,{name:d.in});
+  else if(d.ie)openI(iSel);
+  else if(d.id)openI(null,{text:x.text});
+  else if(d.ic){const say=ok=>{const m=$('ivmsg');if(m){m.style.color=ok?'var(--brand)':'';m.textContent=ok?'已複製，可以直接貼上。':'沒辦法自動複製，請長按上面的文字選取。'}};(navigator.clipboard?navigator.clipboard.writeText(x.text):Promise.reject()).then(()=>say(true),()=>say(false))}
+};
 
 /* ---------- 名片：照片比較大，放在 IndexedDB（只在這台裝置），不佔 localStorage 的空間 ---------- */
 // 每張 {id,name,front,back}，front／back 是 JPEG 的 data URL，back 可以是空字串
@@ -2083,7 +2144,7 @@ function drillCard(){
 }
 
 /* ---------- 備份：資產、自選、職涯、名片、倒數日、記帳、演練紀錄放在同一個檔案 ---------- */
-function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯、名片照片、倒數日、記帳和演練紀錄。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
+function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯（含自我介紹）、名片照片、倒數日、記帳和演練紀錄。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
     <div class="bk"><button class="sbtn" data-bk="out">匯出備份</button><label class="sbtn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">匯入備份<input type="file" data-bk="in" accept="application/json,.json" hidden></label></div><p class="msg bkmsg"></p></div>`}
 const bkMsg=(ok,m)=>{const p=$('v-'+curPage()).querySelector('.bkmsg');if(p){p.dataset.ok=ok?'1':'';p.textContent=m}};
 document.addEventListener('click',async e=>{if(e.target.dataset.bk!='out')return;await kReady;const pad=n=>String(n).padStart(2,'0'),d=new Date(),name=`finance-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
@@ -2096,7 +2157,7 @@ document.addEventListener('change',async e=>{
     e.target.value='';
     if(!confirm(`匯入會取代這台裝置上現在的${[hasMe&&'資產',hasC&&'職涯',hasK&&'名片',hasD&&'倒數日',hasL&&'記帳',hasQ&&'演練紀錄'].filter(Boolean).join('、')}資料，確定嗎？`))return;
     if(hasMe){me=o.me;saveMe();if(Array.isArray(o.watch)){watch=o.watch.filter(w=>w&&typeof w.code=='string');saveWatch();renderNumbers()}}
-    if(hasC){career=cleanCareer(o.career);saveCareer()}
+    if(hasC){const keep=career.intros;career=cleanCareer(o.career);if(!Array.isArray(o.career.intros))career.intros=keep;saveCareer()}
     if(hasD){days=cleanDays(o.days);ls.set('brief-days',JSON.stringify(days))}
     if(hasL){const v=cleanLedger(o.ledger);lSave(v.items,v.budget)}
     if(hasQ)dqSave(o.drill);
