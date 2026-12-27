@@ -1,5 +1,5 @@
 name: 即時行情
-# 每隔一段時間抓一次（延遲約 15～20 分鐘的）行情，存到 live 分支的 live.json，給 app 的「查即時行情」用。
+# 每隔一段時間抓一次（延遲約 15～20 分鐘的）行情，存到 live 分支：live.json 給「查即時行情」，hist.json 給走勢曲線。
 on:
   schedule:
     - cron: '*/10 1-5 * * 1-5'    # 台股盤中（台北 09:00–13:59）
@@ -24,9 +24,9 @@ jobs:
         run: python3 scripts/live.py /tmp/live.json
       - name: 存到 live 分支
         run: |
-          mkdir /tmp/out && cp /tmp/live.json /tmp/out/live.json && cd /tmp/out
+          mkdir /tmp/out && cp /tmp/live.json /tmp/hist.json /tmp/out/ && cd /tmp/out
           git init -q -b live
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add live.json && git commit -q -m "即時行情"
+          git add live.json hist.json && git commit -q -m "即時行情"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
