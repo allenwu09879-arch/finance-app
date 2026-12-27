@@ -1,5 +1,5 @@
-"""抓即時（延遲）行情，寫成 live.json 給 app 讀。只用標準函式庫。"""
-import json, re, sys, time, urllib.request, urllib.parse
+"""抓即時（延遲）行情，寫成 live.json；走勢曲線寫成同資料夾的 hist.json。給 app 讀，只用標準函式庫。"""
+import json, os, re, sys, time, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 FIXED = [  # (app 裡的名稱, Yahoo 代號, 單位, 小數位, 是否中性)
@@ -46,12 +46,48 @@ def quote(sym):
             if not isinstance(p, (int, float)):
                 return None
             return {'price': p, 'prev': pc if isinstance(pc, (int, float)) else None,
-                    'time': m.get('regularMarketTime'), 'tz': m.get('exchangeTimezoneName')}
+                    'time': m.get('regularMarketTime'), 'off': off, 'tz': m.get('exchangeTimezoneName')}
         except Exception as e:
             err = e
             time.sleep(2 * (i + 1))
     print('fail', sym, err, file=sys.stderr)
     return None
+
+def closes(sym, rng, iv):
+    """[(時間, 收盤價)]，去掉缺值；失敗回傳空的。"""
+    url = 'https://query1.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=%s' % (urllib.parse.quote(sym), rng, iv)
+    for i in range(2):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20) as r:
+                res = json.load(r)['chart']['result'][0]
+            off = res['meta'].get('gmtoffset') or 0
+            cl = ((res.get('indicators') or {}).get('quote') or [{}])[0].get('close') or []
+            return [(t, c, (t + off) // 86400) for t, c in zip(res.get('timestamp') or [], cl) if isinstance(c, (int, float))]
+        except Exception:
+            time.sleep(2 * (i + 1))
+    print('fail hist', sym, rng, file=sys.stderr)
+    return []
+
+def history(sym, q):
+    """d：最近一個交易日的走勢；y：近一年每日收盤；w：近五年每週收盤。日期是 1970/1/1 起的天數。"""
+    sig = lambda v: float('%.6g' % v)
+    o = {}
+    d = closes(sym, '1d', '5m')
+    if len(d) > 1:
+        n = -(-len(d) // 80)
+        d = d[:-1][::n] + d[-1:]
+        o['d'] = {'v': [sig(x[1]) for x in d], 'a': d[0][0], 'b': d[-1][0]}
+        o['d']['v'][-1] = sig(q['price'])
+        if q['prev']:
+            o['d']['p'] = sig(q['prev'])
+    for k, rng, iv in (('y', '1y', '1d'), ('w', '5y', '1wk')):
+        by = {x[2]: x[1] for x in closes(sym, rng, iv)}
+        if len(by) > 1:
+            # 最後一點用最新報價，曲線終點才會和畫面上的數字一致
+            last = max(by)
+            by[max(last, (q['time'] + q['off']) // 86400) if k == 'y' and q['time'] else last] = q['price']
+            o[k] = {'v': [sig(v) for v in by.values()], 't': list(by)}
+    return o
 
 def fmt(v, d):
     return f'{v:,.{d}f}'
@@ -87,9 +123,12 @@ def main(out):
             for s in syms:
                 q = quote(s)
                 if q:
-                    return code, pack(q, unit, 2, False)
-            return code, None
-        watch = dict(ex.map(wq, codes[:30]))
+                    return code, pack(q, unit, 2, False), s, q
+            return code, None, None, None
+        wres = list(ex.map(wq, codes[:30]))
+        watch = {r[0]: r[1] for r in wres}
+        want = [(f[0], f[1], fixed[f[0]]) for f in FIXED if fixed[f[0]]] + [(r[0].upper(), r[2], r[3]) for r in wres if r[1]]
+        hist = dict(zip([w[0] for w in want], ex.map(lambda w: history(w[1], w[2]), want)))
     items = {name: pack(fixed[name], unit, d, n) for name, _, unit, d, n in FIXED}
     data = {'t': int(time.time()), 'src': 'Yahoo Finance（約延遲 15～20 分鐘）',
             'items': {k: v for k, v in items.items() if v},
@@ -97,6 +136,8 @@ def main(out):
     if not data['items']:
         sys.exit('no data')
     json.dump(data, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'t': data['t'], 's': {k: v for k, v in hist.items() if v}},
+              open(os.path.join(os.path.dirname(os.path.abspath(out)), 'hist.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(len(data['items']), 'items,', len(data['watch']), 'watch')
 
 if __name__ == '__main__':

@@ -522,6 +522,37 @@ button.dyh:active{opacity:.8}
   .sh{border-radius:28px}.sh::before{display:none}.gseg button{height:76px}
 }
 
+/* 行情清單：名稱、曲線、價格 */
+#v-numbers .row{grid-template-columns:minmax(0,1fr) 72px minmax(104px,auto);gap:10px;min-height:64px}#v-numbers .row:has(.x){grid-template-columns:minmax(0,1fr) auto}
+#v-numbers .row .nm b{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:16px}#v-numbers .row .nm small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:400;color:var(--mut)}
+#v-numbers .row .val{display:grid;grid-template-columns:auto 10px;gap:2px 6px;justify-items:end;align-items:center}#v-numbers .row .val::after{grid-area:1/2/3/3}#v-numbers .row .val:has(.x){grid-template-columns:auto 40px}#v-numbers .row .val .x{grid-area:1/2/3/3}#v-numbers .row .val:has(.x)::after{display:none}
+#v-numbers .row .val small{min-width:0}#v-numbers .row .pill{grid-column:1}
+.nper.seg{margin:6px 0 4px}.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.nper.seg button{height:36px}
+.spk{display:block;width:72px;height:34px}.spk path,.cvb path{fill:none;vector-effect:non-scaling-stroke}
+.spk.up,.cvb.up{--lc:var(--up)}.spk.dn,.cvb.dn{--lc:var(--dn)}.spk.nu,.cvb.nu{--lc:var(--a-blue)}
+.spk .l,.cvb .l{stroke:var(--lc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.spk .a,.cvb .a{fill:var(--lc);opacity:.14}.spk .b,.cvb .b{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3;opacity:.7}.cvb .h{stroke:var(--ink);stroke-width:1}
+.cvb{margin:12px 0 8px}.cvb svg{display:block;width:100%;height:150px;touch-action:pan-y;cursor:crosshair}.cvr,.cvb figcaption{display:flex;justify-content:space-between;margin:0;font-size:12px;color:var(--mut)}.cvr{min-height:20px;margin-bottom:4px}.cvr b{color:var(--ink);font-weight:600}.cvb figcaption{margin-top:4px}
+@media(min-width:900px){#v-numbers .row{grid-template-columns:minmax(0,1fr) 140px 130px;gap:24px}#v-numbers .spk{width:140px}}
+/* 趨勢：總表與關係圖 */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#v-trend h3.sec:first-child{margin-top:16px}#trmap{scroll-margin-top:90px}
+.trw{margin-top:10px;padding:4px 0;overflow:hidden}.trt{width:100%;border-collapse:collapse;table-layout:fixed}.trt th:first-child{width:27%}
+.trt thead th{padding:10px 0 8px;font-size:12px;font-weight:600;line-height:1.25;color:var(--mut);vertical-align:bottom}.trt tr+tr{border-top:1px solid var(--rule)}.trt td{padding:0;text-align:center;font-size:15px}
+.trt tbody th{padding:0;text-align:left}.trt button{display:block;width:100%;min-height:50px;padding:5px 0 5px 14px;border:0;background:none;text-align:left;font-size:14px;font-weight:600;line-height:1.3}.trt button small{display:block;font-size:11px;font-weight:400;color:var(--mut);white-space:nowrap}
+.trt tbody tr{cursor:pointer}.trt tr.on{background:color-mix(in srgb,var(--brand) 12%,transparent)}.tra{position:relative;font-weight:700;white-space:nowrap;color:var(--mut)}
+.trb{padding:16px}.trg{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;margin:6px 0}
+.trc{position:relative;z-index:1;padding:14px 6px;border-radius:16px;background:var(--soft);text-align:center;line-height:1.35}.trc b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}.trc .tra{font-size:13px}
+.trg ul{list-style:none;margin:0;padding:0}.trg li{--lc:var(--mut);position:relative;margin-left:40px;padding:5px 0}.trg li.up{--lc:var(--up)}.trg li.dn{--lc:var(--dn)}
+.trg li::before{content:"";position:absolute;left:-26px;width:20px;top:50%;height:2px;margin-top:-1px;background:var(--lc)}
+.trg li::after{content:"";position:absolute;left:-9px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:7px solid var(--lc);border-right:0}
+.trg li>p{margin:0!important;display:flex;justify-content:space-between;gap:8px;align-items:baseline;line-height:1.4}.trg li>p b{font-size:15px;font-weight:600}.trg li>p .tra{font-size:13px}.trg li small{display:block;font-size:13px;line-height:1.4;color:var(--mut)}
+/* 直線：把左邊的原因接到每一條橫線 */
+.trg li>p::before{content:"";position:absolute;left:-28px;top:0;bottom:0;width:2px;background:var(--mut);opacity:.5}.trg li:first-child>p::before{top:50%}.trg li:last-child>p::before{bottom:50%}.trg li:only-child>p::before{display:none}
+.trc::after{content:"";position:absolute;left:100%;top:50%;width:14px;height:2px;margin-top:-1px;background:var(--mut);opacity:.5}
+.trk{margin:16px 0 6px;font-size:14px}.trs{list-style:none;display:flex;flex-wrap:wrap;gap:6px 4px;margin:0 0 12px;padding:0;font-size:14px}.trs li{padding:5px 12px;border-radius:100px;background:var(--soft)}.trs li+li{position:relative;margin-left:16px}.trs li+li::before{content:"→";position:absolute;left:-17px;color:var(--mut)}
+.trb .why{margin-bottom:0}.trb .why b{display:block}
+@media(min-width:900px){.trt td{font-size:18px}.trt button{padding-left:20px;font-size:15px}.trt th:first-child{width:22%}.trb{padding:24px}.trg{grid-template-columns:160px minmax(0,1fr)}.trg li>p{justify-content:flex-start}}
+
 /* ---------- 主題風格：每套都有深色和淺色，只換顏色和質感，版面不變 ---------- */
 [data-skin] .sh{--bg:var(--sh2);--card:var(--sh2);background:var(--sh1)}
 [data-skin] .v-ok{--vc:light-dark(#1f7f38,#3ecf62)}[data-skin] .v-warn{--vc:light-dark(#a86400,#ffb340)}[data-skin] .v-bad{--vc:var(--red)}[data-skin] .v-info{--vc:var(--mut)}
@@ -695,6 +726,7 @@ const IC={wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3
  news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>'};
 IC.book='<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/>';
 IC.days='<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15.2l2.2 2.1 4-4"/>';
+IC.trend='<circle cx="5.5" cy="12" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M8 11l8-4.4M8 13l8 4.4"/>';
 IC.tax='<path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8.5h6M9 12.5h4"/>';
 IC.car='<path d="M4 16.5v-4l2-5.5h12l2 5.5v4z"/><path d="M4 12.5h16M6 16.5v2.5M18 16.5v2.5M7.5 14.5h1M15.5 14.5h1"/>';
 IC.home='<path d="M4 11l8-7 8 7"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/>';
@@ -707,10 +739,11 @@ const ZONES=[
  {id:'me',name:'個人資產',icon:IC.wallet,ac:'teal',desc:'存款、基金、貸款、信用卡、記帳',card:()=>meCard(),pages:[
   ['me','我的資產','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/>',()=>renderMe()],
   ['ledger','記帳',IC.book,()=>renderLedger()]]},
- {id:'daily',name:'金融專區',icon:IC.chart,ac:'gold',desc:'行情、今日資訊、考考你、報稅提醒',card:()=>dailyCard(),pages:[
+ {id:'daily',name:'金融專區',icon:IC.chart,ac:'gold',desc:'行情、趨勢關係、今日資訊、考考你、報稅',card:()=>dailyCard(),pages:[
   ['daily','總覽','<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',()=>renderDaily()],
   ['numbers','行情','<path d="M3 17l5-6 4 3 7-8"/><path d="M15 6h4v4"/>'],
   ['news','今日資訊','<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>'],
+  ['trend','趨勢',IC.trend,()=>renderTrend()],
   ['quiz','考考你','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>'],
   ['tax','報稅',IC.tax,()=>renderTax()]]},
  {id:'career',name:'職涯專區',icon:IC.work,ac:'blue',desc:'經歷、自我介紹、薪資、名片、找職缺',card:()=>careerCard(),pages:[
@@ -943,7 +976,53 @@ async function loadLive(){
 }
 loadLive().catch(()=>{});
 
+/* ---------- 走勢曲線 ----------
+   hist.json 由 scripts/live.py 產生：d 最近一個交易日、y 近一年每日、w 近五年每週；t 是 1970/1/1 起的天數 */
+const HIST_URL=LIVE_URL.replace('live.json','hist.json'),okHist=x=>x&&x.s&&typeof x.s=='object';
+let hist=null;try{const x=JSON.parse(ls.get('brief-hist')||'null');if(okHist(x))hist=x}catch(e){}
+async function loadHist(){
+  const r=await fetch(HIST_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);
+  const x=await r.json();if(!okHist(x))throw new Error('bad');
+  hist=x;ls.set('brief-hist',JSON.stringify(x));renderNumbers();if(!$('dsheet').hidden)renderD();
+}
+loadHist().catch(()=>{});
+const dayN=t=>{const d=new Date(t*864e5);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]};
+// 某個項目在某段期間的曲線：v 價格、base 起點、pct 漲跌幅、a／b 頭尾的時間、at(i) 第 i 點的時間。沒有資料回傳 null
+function curve(key,per){
+  const H=hist&&(!sel||sel===briefs[0])&&hist.s[key];if(!H)return null;
+  if(per=='d1'){const d=H.d;if(!d||!Array.isArray(d.v)||d.v.length<2)return null;
+    const at=i=>fmtT(d.a+(d.b-d.a)*i/(d.v.length-1)),base=d.p||d.v[0];
+    return{v:d.v,base,pct:(d.v[d.v.length-1]/base-1)*100,at,a:at(0),b:at(d.v.length-1)}}
+  const S=per=='y3'||per=='y5'?H.w:H.y;if(!S||!Array.isArray(S.v)||S.v.length<2||!Array.isArray(S.t))return null;
+  const n=S.v.length,back={m1:30,y1:365,y3:1096,y5:1826}[per];let i=per=='d3'?n-4:0;
+  if(back){const from=S.t[n-1]-back;if(S.t[0]>from+10)return null;while(i<n-2&&S.t[i+1]<=from)i++}
+  if(i<0)return null;
+  const v=S.v.slice(i),t=S.t.slice(i),long=back>300,at=k=>{const[y,m,d]=dayN(t[k]);return long?`${y}/${m}/${d}`:`${m}/${d}`};
+  return{v,base:v[0],pct:(v[v.length-1]/v[0]-1)*100,at,a:at(0),b:at(v.length-1)};
+}
+const curveKey=(nm,wc)=>wc?String(wc).toUpperCase():nm;
+const curveCls=(c,neu)=>neu?'nu':c.pct>0.005?'up':c.pct<-0.005?'dn':'nu';
+// 把價格換成座標；虛線是起點，線在虛線上面就是漲
+function curveXY(c,W,H,pad){
+  const lo=Math.min(c.base,...c.v),hi=Math.max(c.base,...c.v),k=(hi-lo)||1,y=p=>pad+(hi-p)/k*(H-pad*2),x=i=>i/(c.v.length-1)*W;
+  return{x,y,lo,hi,line:c.v.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p).toFixed(1)).join('')};
+}
+function spark(c,neu){
+  if(!c)return'<span class="spk"></span>';
+  const W=72,H=34,g=curveXY(c,W,H,3),b=g.y(c.base).toFixed(1);
+  return`<svg class="spk ${curveCls(c,neu)}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="${g.line}L${W} ${b}L0 ${b}Z"/><path class="b" d="M0 ${b}H${W}"/><path class="l" d="${g.line}"/></svg>`;
+}
+const fmtP=(v,ref)=>v.toLocaleString('zh-TW',{minimumFractionDigits:0,maximumFractionDigits:ref>=1000?0:ref>=10?2:4});
+function bigCurve(c,neu,label){
+  const W=340,H=150,g=curveXY(c,W,H,8),b=g.y(c.base).toFixed(1);
+  return`<figure class="cvb ${curveCls(c,neu)}"><p class="cvr" aria-live="off"><span>最高 <b class="num">${fmtP(g.hi,g.hi)}</b></span><span>最低 <b class="num">${fmtP(g.lo,g.hi)}</b></span></p>
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}走勢，${c.pct>=0?'漲':'跌'} ${Math.abs(c.pct).toFixed(2)}%"><path class="a" d="${g.line}L${W} ${b}L0 ${b}Z"/><path class="b" d="M0 ${b}H${W}"/><path class="l" d="${g.line}"/><path class="h" d=""/></svg>
+    <figcaption><span>${c.a}</span><span>虛線是${c.k||'起點'}</span><span>${c.b}</span></figcaption></figure>`;
+}
+
 /* ---------- 行情 ---------- */
+const NPER=[['d1','1 天'],['m1','1 個月'],['y1','1 年']];
+let nper=NPER.some(p=>p[0]==ls.get('brief-nper'))?ls.get('brief-nper'):'d1';
 let ngrp=null;
 function renderNumbers(){
   const b=cur(),N=numbersOf(b).map(n=>withLive(n,n.name)),groups=[],W0=Array.isArray(b.watch)?b.watch:[],LV=liveOn();
@@ -954,25 +1033,28 @@ function renderNumbers(){
   const segs=[['我的自選','rose','★'],...groups.map(([g])=>{const[ac,ic]=GAC[g]||['blue','•'];return[g,ac,ic]})];
   if(!segs.some(x=>x[0]==ngrp))ngrp=watch.length?'我的自選':(groups[0]||['我的自選'])[0];
   const cur_=segs.find(x=>x[0]==ngrp),ac=cur_[1];
-  const line=(attr,name,v,unit,p)=>`<div class="row tap" tabindex="0" role="button" ${attr}><span class="nm">${name}</span><span class="val">${v?`<span><b>${esc(v)}</b><small>${esc(unit||'')}</small></span>`:''}${p}</span></div>`;
+  // 一列：名稱、曲線、價格和這段期間的漲跌
+  const line=(attr,name,d,key,x='')=>{const c=curve(key,nper),v=d&&d.value,p=nper=='d1'?d&&pill(d):c?pill({pct:c.pct,neutral:d&&d.neutral}):'<span class="pill">—</span>';
+    return`<div class="row tap" tabindex="0" role="button" ${attr}><span class="nm">${name}</span>${x?'':spark(c,d&&d.neutral)}<span class="val">${v?`<span><b>${esc(v)}</b><small>${esc(d.unit||'')}</small></span>${p}`:'<span class="wait">下次更新</span>'}${x}</span></div>`};
   const wrow=w=>{const d=W.find(x=>String(x.code).toUpperCase()==String(w.code).toUpperCase()),c=catOf(w.code),nm=w.name||(c&&c[1])||(d&&d.name)||'';
-    return `<div class="row tap" tabindex="0" role="button" data-dw="${esc(w.code)}"><span class="nm"><code>${esc(w.code)}</code>${esc(nm)}</span><span class="val">${d&&d.value?`<span><b>${esc(d.value)}</b><small>${esc(d.unit||'')}</small></span>${pill(d)}`:'<span class="wait">下次更新</span>'}${wEdit?`<button class="x" data-rm="${esc(w.code)}" aria-label="移除 ${esc(w.code)}">×</button>`:''}</span></div>`};
+    return line(`data-dw="${esc(w.code)}"`,`<b>${esc(w.code)}</b><small>${esc(nm)}</small>`,d,curveKey(null,w.code),wEdit?`<button class="x" data-rm="${esc(w.code)}" aria-label="移除 ${esc(w.code)}">×</button>`:'')};
   const rows=ngrp=='我的自選'?(watch.length?watch.map(wrow).join(''):'<p class="empty">還沒有自選。按「＋ 加入」挑幾檔想追蹤的 ETF 或基金。</p>')
-    :(groups.find(g=>g[0]==ngrp)||[0,[]])[1].map(n=>line(`data-dn="${esc(n.name)}"`,esc(n.name),n.value,n.unit,pill(n))).join('');
+    :(groups.find(g=>g[0]==ngrp)||[0,[]])[1].map(n=>line(`data-dn="${esc(n.name)}"`,`<b>${esc(n.name)}</b>`,n,n.name)).join('');
   const latest=!sel||sel===briefs[0],old=live&&Date.now()/1000-live.t>3*3600;
   const when=LV?`<b>即時行情</b> · ${fmtT(live.t)} 更新 · 約慢 15～20 分${old?'（資料有點舊，按「更新」再查）':''}`
     :nmode=='live'&&latest?`<b>今天的重要數字</b> · 還沒有即時資料，按右上角「更新」→ 查即時行情`:`<b>昨晚收盤整理</b> · ${esc(b.label||b.date)}`;
   $('v-numbers').innerHTML=`<section class="hero">${latest?`<div class="nmode" role="group" aria-label="數字來源"><button data-nm="live" aria-pressed="${nmode=='live'}">⚡ 即時行情</button><button data-nm="close" aria-pressed="${nmode!='live'}">昨晚收盤整理</button></div>`:''}<p class="when">${when}</p>
     <div class="sumrow">${quick.map(([k,n])=>`<div class="tap" tabindex="0" role="button" data-dn="${esc(n.name)}"><span>${k}</span><b class="num">${esc(n.value)||'—'}</b><br>${pill(n)}</div>`).join('')}</div></section>
     <div class="gseg" role="tablist">${segs.map(([g,a,ic])=>`<button role="tab" data-g="${esc(g)}" aria-selected="${g==ngrp}" style="--ac:var(--a-${a})"><i aria-hidden="true">${ic}</i>${esc(g=='我的自選'?'自選':g)}</button>`).join('')}</div>
-    <section class="card" style="--ac:var(--a-${ac})">${ngrp=='我的自選'&&watchDiff()?`<button class="syncb" id="wsync">自選清單有變動，按這裡同步到每晚更新 ›</button>`:''}${ngrp=='我的自選'?`<div class="ctl"><b class="ctt">我的自選<small>${watch.length} 檔</small></b>${watch.length?`<button class="sbtn" id="wed">${wEdit?'完成':'編輯'}</button>`:''}<button class="sbtn pri" id="wopen">＋ 加入</button></div>`:''}${rows}</section>
-    <p class="hint">點任何一個數字，看白話說明和 1 天～5 年的變化 ›</p>
-    <p class="fine">${LV?'即時行情來自 Yahoo Finance，休市中的市場顯示最後收盤價。':''}▲▼ 和前一個交易日比。標「約」的數字各來源略有差異。只供學習參考，不是投資建議。</p>`;
+    <section class="card" style="--ac:var(--a-${ac})">${ngrp=='我的自選'&&watchDiff()?`<button class="syncb" id="wsync">自選清單有變動，按這裡同步到每晚更新 ›</button>`:''}${ngrp=='我的自選'?`<div class="ctl"><b class="ctt">我的自選<small>${watch.length} 檔</small></b>${watch.length?`<button class="sbtn" id="wed">${wEdit?'完成':'編輯'}</button>`:''}<button class="sbtn pri" id="wopen">＋ 加入</button></div>`:''}${hist&&latest?`<div class="seg s3 nper" role="group" aria-label="曲線期間">${NPER.map(([k,l])=>`<button data-np="${k}" aria-pressed="${k==nper}">${l}</button>`).join('')}</div>`:''}${rows}</section>
+    <p class="hint">線在虛線上面是漲、下面是跌。點任何一個，看更大的曲線和 1 天～5 年的變化 ›</p>
+    <p class="fine">${LV?'即時行情來自 Yahoo Finance，休市中的市場顯示最後收盤價。':''}${nper!='d1'&&hist&&latest?`▲▼ 是這 ${NPER.find(p=>p[0]==nper)[1]}的漲跌。`:'▲▼ 和前一個交易日比。'}曲線只算價格，不含配息。標「約」的數字各來源略有差異。只供學習參考，不是投資建議。</p>`;
 }
 $('v-numbers').onclick=e=>{
   const t=e.target.closest('button');
   if(!t){const r=e.target.closest('.tap');if(r)openD(r.dataset.dn,r.dataset.dw);return}
   if(t.dataset.nm){nmode=t.dataset.nm;ls.set('brief-nmode',nmode);renderNumbers();if(nmode=='live'&&(!live||Date.now()/1000-live.t>600))loadLive().catch(()=>{});return}
+  if(t.dataset.np){nper=t.dataset.np;ls.set('brief-nper',nper);renderNumbers();return}
   if(t.dataset.g){ngrp=t.dataset.g;wEdit=false;renderNumbers();return}
   if(t.id=='wopen')openW();
   if(t.id=='wsync')openSync();
@@ -1011,24 +1093,35 @@ function itemFor(nm,wc){
 function histOf(it){
   const h=Object.assign({},it.hist||{});
   if(typeof h.d1!='number'&&typeof it.pct=='number')h.d1=it.pct;
+  for(const[k]of PER)if(typeof h[k]!='number'){const c=curve(curveKey(it.name,it.code),k);if(c){h[k]=c.pct;h.mine=1}}
   return h;
 }
-function openD(nm,wc){const it=itemFor(nm,wc);if(!it)return;dSel=[nm,wc];const h=histOf(it);dPer=PER.map(p=>p[0]).filter(k=>typeof h[k]=='number').pop()||'d1';renderD();$('dsheet').hidden=false;$('dbody').querySelector('button').focus()}
+function openD(nm,wc){const it=itemFor(nm,wc);if(!it)return;dSel=[nm,wc];const h=histOf(it);dPer=curve(curveKey(nm,wc),nper)?nper:PER.map(p=>p[0]).filter(k=>typeof h[k]=='number').pop()||'d1';renderD();$('dsheet').hidden=false;$('dbody').querySelector('button').focus()}
 function renderD(){
   const it=itemFor(dSel[0],dSel[1]);if(!it)return;
   const h=histOf(it),vals=PER.filter(p=>typeof h[p[0]]=='number').map(p=>Math.abs(h[p[0]])),mx=Math.max(...vals,1);
   const sp=PER.find(p=>p[0]==dPer),v=h[dPer],has=typeof v=='number',d=has?(v>0.05?'up':v<-0.05?'dn':''):'',neu=it.neutral;
   const ann=dPer=='y3'?h.y3a:dPer=='y5'?h.y5a:null;
+  const cv=curve(curveKey(it.name,it.code),dPer);if(cv&&dPer=='d1')cv.k='前一天收盤';
   const money=has&&!neu?Math.round(10000*(1+v/100)):null;
   $('dbody').innerHTML=`<div class="dh"><div><h2>${it.code?`<code class="cd">${esc(it.code)}</code>`:''}${esc(it.name)}</h2><p class="wait" style="margin:0">${esc(it.note||'')}</p></div><button class="x" data-close="1" aria-label="關閉">×</button></div>
     <div class="dv"><b class="num">${esc(it.value)||'—'}</b><small>${esc(it.unit||'')}</small>${it.isLive?`<span class="ltag">即時 ${fmtT(it.lt)}</span>`:''}</div>
     <div class="per" role="tablist">${PER.map(([k,l])=>`<button role="tab" data-p="${k}" aria-selected="${k==dPer}"${typeof h[k]=='number'?'':' class="na"'}>${l}</button>`).join('')}</div>
     <div class="big-ch ${neu?'':d?'c-'+d:''}">${has?`<span class="num">${d=='up'?'▲':d=='dn'?'▼':''}${v>0?'+':''}${v.toFixed(2)}%</span>`:'<span class="na-t">暫時沒有這段期間的資料</span>'}</div>
+    ${cv?bigCurve(cv,neu,it.name+sp[1]):''}
     <p class="expl">${has?`過去${sp[1]}${neu?`變動 ${Math.abs(v).toFixed(2)}%`:(v>=0?`漲了 ${v.toFixed(2)}%`:`跌了 ${Math.abs(v).toFixed(2)}%`)}${ann!=null?`，平均每年約 ${ann.toFixed(2)}%`:''}。${money!=null?`<br>如果${sp[1]}前放 <b>10,000 元</b>，現在大約是 <b class="num ${d?'c-'+d:''}">${money.toLocaleString('zh-TW')} 元</b>。`:''}`:'下一次更新資料時會補上。'}</p>
     <h3 class="dt">各期間比一比</h3>
     <div class="hb">${PER.map(([k,l])=>{const x=h[k],ok=typeof x=='number',w=ok?Math.abs(x)/mx*50:0,dd=ok?(x>0.05?'up':x<-0.05?'dn':''):'';return `<button class="hr${k==dPer?' on':''}" data-p="${k}"><span>${l}</span><span class="tr"><i class="${neu?'nu':dd}" style="${ok?(x>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`):'width:0'}"></i></span><span class="num ${neu?'':dd?'c-'+dd:''}">${ok?(x>0?'+':'')+x.toFixed(1)+'%':'—'}</span></button>`}).join('')}</div>
-    <p class="fine">${esc(h.basis||'以收盤價計算的漲跌幅')}。${h.y3a!=null||h.y5a!=null?'3 年、5 年是累積報酬（由年化報酬換算）。':''}${h.src?' 資料來源：'+esc(h.src)+'。':''}過去表現不代表未來，只供學習參考。</p>`;
+    <p class="fine">${esc(h.basis||'以收盤價計算的漲跌幅')}。${h.y3a!=null||h.y5a!=null?'3 年、5 年是累積報酬（由年化報酬換算）。':''}${h.mine?'曲線來自 Yahoo Finance，只算價格，不含配息。':''}${h.src?' 資料來源：'+esc(h.src)+'。':''}過去表現不代表未來，只供學習參考。</p>`;
 }
+// 手指或滑鼠移到曲線上，顯示那一天的價格
+function curveAt(e){
+  const f=e.target.closest('.cvb');if(!f||!dSel)return;const it=itemFor(dSel[0],dSel[1]),c=curve(curveKey(it.name,it.code),dPer);if(!c)return;
+  const r=f.querySelector('svg').getBoundingClientRect(),i=Math.max(0,Math.min(c.v.length-1,Math.round((e.clientX-r.left)/r.width*(c.v.length-1)))),x=(i/(c.v.length-1)*340).toFixed(1),p=(c.v[i]/c.base-1)*100;
+  f.querySelector('.h').setAttribute('d',`M${x} 0V150`);
+  f.querySelector('.cvr').innerHTML=`<span>${c.at(i)}</span><span><b class="num">${fmtP(c.v[i],c.v[i])}</b> <span class="num">${p>=0?'+':''}${p.toFixed(2)}%</span></span>`;
+}
+$('dbody').addEventListener('pointermove',curveAt);$('dbody').addEventListener('pointerdown',curveAt);
 $('dbody').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){dPer=b.dataset.p;renderD()}});
 $('v-numbers').addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.classList.contains('tap')){e.preventDefault();openD(e.target.dataset.dn,e.target.dataset.dw)}});
 
@@ -1071,6 +1164,78 @@ function renderNews(){
     <p class="fine">整理自公開新聞與收盤資料，用白話幫你看懂，只供學習參考，不是投資建議。標「約」的數字各來源略有差異，以官方資料為準。</p>`;
 }
 $('v-news').onclick=e=>{const c=e.target.closest('[data-cat]');if(c){ncat=c.dataset.cat;const y=window.scrollY;renderNews();window.scrollTo(0,y);return}const t=e.target.closest('#past button');if(!t)return;const list=briefs.length?briefs:[seed];sel=list.find(x=>x.date==t.dataset.d)||null;render();window.scrollTo(0,0)};
+
+/* ---------- 趨勢：什麼上升、下降會影響什麼 ----------
+   TRC 是總表的欄位。TR 每列一個原因：n 名稱、k 對應「行情」裡的哪個數字（可不填）、
+   m 上升時各欄的方向（+ 通常上升、- 通常下降、0 不一定；下降時相反）、
+   up／dn 上升、下降時的影響 [對象, 方向, 為什麼]，c 一路影響下去的順序，x 什麼時候不準 */
+const TRC=['台股','美股','台幣','債券','黃金','物價','房貸利息'];
+const TR=[
+ {id:'us',n:'美國利率',k:'美國 10 年期公債殖利率',m:'-----00',
+  up:{f:[['美元','+','利息變高，錢往美國跑'],['台幣','-','錢換成美元，台幣變弱'],['科技股','-','借錢變貴，未來獲利的價值打折'],['已發行的債券','-','新債券利息更好，舊的只好降價'],['黃金','-','黃金沒有利息，吸引力下降']],c:['美國升息','美元變強','外資匯出','台股有壓力']},
+  dn:{f:[['美元','-','利息變低，錢往別處找機會'],['台幣','+','外資較願意匯進來'],['科技股','+','借錢便宜，成長股較吃香'],['已發行的債券','+','舊債券利息相對高，價格上升'],['黃金','+','少賺的利息變少，較多人願意持有']],c:['美國降息','美元變弱','外資匯入','台股有支撐']},
+  x:'如果是因為景氣很差才降息，股市反而可能先跌。'},
+ {id:'tw',n:'台灣利率',m:'-0+-0-+',
+  up:{f:[['房貸月付金','+','多數房貸是機動利率，會跟著調'],['存款利息','+','活存、機動定存的利息變多'],['房市買氣','-','每月要付更多，買的人變保守'],['物價漲幅','-','花錢和借錢變少，漲價壓力變小'],['台幣','+','利息變高，持有台幣較划算']],c:['央行升息','房貸變貴','可花的錢變少','物價降溫']},
+  dn:{f:[['房貸月付金','-','機動利率跟著降'],['存款利息','-','放銀行賺得更少'],['房市買氣','+','負擔變輕，較敢進場'],['物價漲幅','+','借錢花錢變多，容易漲價'],['台幣','-','利息變低，吸引力下降']],c:['央行降息','房貸變輕','消費變多','物價可能升溫']},
+  x:'升息只有半碼時，對台幣和股市的影響常被美國利率和外資蓋過。'},
+ {id:'usd',n:'美元兌台幣',k:'美元兌台幣',m:'00-0-+0',
+  up:{f:[['出口公司收入','+','收到的美元能換更多台幣'],['手上的美元資產','+','換回台幣時金額變多'],['進口東西的價格','+','油、小麥、手機都要多付台幣'],['出國、海外網購','+','去用美元的地方花費變高'],['台股','0','出口股受惠，但外資可能匯出']],c:['美元變強、台幣變弱','進口變貴','物價上升']},
+  dn:{f:[['出口公司收入','-','同樣的美元換到較少台幣'],['手上的美元資產','-','換回台幣時會少一點'],['進口東西的價格','-','買外國原料較省'],['出國、海外網購','-','去用美元的地方較便宜'],['台股','0','外資常匯入，但出口股會有匯損']],c:['美元變弱、台幣變強','進口變便宜','物價壓力變小']},
+  x:'數字變大是台幣變弱。日圓等其他貨幣要分開看。'},
+ {id:'oil',n:'國際油價',k:'原油（WTI）',m:'----0+0',
+  up:{f:[['加油、機票','+','燃料成本變高'],['物價','+','運輸和製造成本轉嫁到商品'],['航空、運輸公司獲利','-','油錢是大筆成本'],['利率','+','物價壓不下來，央行較可能升息'],['台幣','-','台灣靠進口能源，要付更多美元']],c:['油價漲','運費和原料變貴','物價漲','央行可能升息','房貸變貴']},
+  dn:{f:[['加油、機票','-','燃料成本下降'],['物價','-','運輸和製造成本變低'],['航空、運輸公司獲利','+','省下油錢'],['利率','-','物價壓力小，升息理由變少'],['台幣','+','進口能源付出的美元變少']],c:['油價跌','運費變便宜','物價降溫','升息壓力變小']},
+  x:'台灣的油價有減稅和中油吸收，加油站的價格不會馬上跟著變。如果是景氣差造成油價跌，股市也可能一起跌。'},
+ {id:'cpi',n:'物價',m:'--0-0*+',
+  up:{f:[['同樣的錢能買的東西','-','薪水沒漲就等於變薄'],['利率','+','央行常用升息來降溫'],['債券','-','固定的利息變得不夠用'],['股市','-','擔心升息，公司成本也變高'],['房貸月付金','+','升息後跟著調高']],c:['物價漲','央行升息','借錢變貴','股市有壓力']},
+  dn:{f:[['同樣的錢能買的東西','+','購買力比較守得住'],['利率','-','升息壓力變小，有機會降息'],['債券','+','利率走低，價格容易上升'],['股市','+','資金壓力減輕'],['房貸月付金','-','有機會不再升、甚至下降']],c:['物價降溫','升息壓力變小','借錢變便宜','股市有支撐']},
+  x:'這裡的下降是指漲得比較慢。物價如果全面下跌，常代表景氣不好。'},
+ {id:'ai',n:'美國科技股',k:'費城半導體',m:'+++0000',
+  up:{f:[['台積電','+','同屬晶片產業，常一起動'],['台股大盤','+','台積電占比很高，會帶著指數走'],['0050 等市值型 ETF','+','台積電是最大的成分股'],['台幣','+','外資買台股要先換成台幣']],c:['美國晶片股漲','隔天台積電跟著漲','台股和 0050 漲']},
+  dn:{f:[['台積電','-','同屬晶片產業，常一起動'],['台股大盤','-','台積電占比很高，會拖著指數走'],['0050 等市值型 ETF','-','台積電是最大的成分股'],['台幣','-','外資賣股匯出，台幣變弱']],c:['美國晶片股跌','隔天台積電跟著跌','台股和 0050 跌']},
+  x:'美股比台股晚收盤，所以影響常在隔天出現。台灣自己的消息也可能讓方向相反。'},
+ {id:'fi',n:'外資買台股',m:'+0+0000',
+  up:{f:[['台股大型股','+','外資最常買大公司'],['台幣','+','買股票前要先換成台幣'],['0050 等市值型 ETF','+','裡面多是大型股']],c:['外資買超','換台幣進場','台幣升值','大型股上漲']},
+  dn:{f:[['台股大型股','-','賣壓集中在大公司'],['台幣','-','賣股後換回美元匯出'],['0050 等市值型 ETF','-','裡面多是大型股']],c:['外資賣超','換回美元匯出','台幣貶值','大型股下跌']},
+  x:'投信和散戶買盤夠強時，外資賣超台股也可能上漲。'},
+ {id:'risk',n:'戰爭與恐慌',m:'---+++0',
+  up:{f:[['黃金','+','很多人當成避風港'],['美元','+','全球資金先躲進美元'],['股市','-','大家先賣掉風險高的東西'],['油價','+','擔心產油或運油受阻'],['台幣','-','資金離開新興市場']],c:['局勢緊張','資金避險','黃金、美元漲','股市跌']},
+  dn:{f:[['黃金','-','避險需求變少'],['美元','-','資金回到其他市場'],['股市','+','投資人較敢買'],['油價','-','供應的擔心減輕'],['台幣','+','資金回流']],c:['局勢緩和','資金回到股市','股市漲','黃金、美元降溫']},
+  x:'如果恐慌來自物價或利率，債券和黃金也可能一起跌。'}
+];
+const trSign={'+':['up','▲','上升'],'-':['dn','▼','下降'],'0':['','–','不一定'],'*':['','●','就是它自己']},trFlip={'+':'-','-':'+'};
+let trDir='up',trSel='us',tpOpen=new Set();
+const trArrow=(s,t)=>{const[c,a,l]=trSign[s]||trSign[0];return`<span class="tra${c?' c-'+c:''}">${a}${t?' '+l:`<i class="vh">${l}</i>`}</span>`};
+// 關係圖：左邊是原因，線接到右邊每個影響
+const trTree=(cause,s,F)=>`<div class="trg"><div class="trc"><b>${esc(cause)}</b>${s?trArrow(s,1):''}</div><ul>${F.map(([n,d,w])=>`<li class="${trSign[d]&&trSign[d][0]||'nu'}"><p><b>${esc(n)}</b>${trArrow(d,1)}</p><small>${esc(w)}</small></li>`).join('')}</ul></div>`;
+// 每日內容裡最新一份有熱門議題的
+const okTopic=t=>t&&typeof t.title=='string'&&typeof t.now=='string'&&Array.isArray(t.fx)&&t.fx.length&&t.fx.every(x=>Array.isArray(x)&&x.length==3&&x.every(y=>typeof y=='string'));
+function tpBrief(){for(const b of sel?[sel]:briefs){const T=Array.isArray(b.topics)?b.topics.filter(okTopic):[];if(T.length)return{date:b.date,topics:T}}return null}
+function renderTrend(){
+  const r=TR.find(x=>x.id==trSel),D=r[trDir],s=trDir=='up'?'+':'-',N=numbersOf(cur()).map(n=>withLive(n,n.name)),tp=tpBrief();
+  const today=x=>{const n=x.k&&N.find(y=>y.name==x.k);if(!n)return'';if(typeof n.pct!='number')return n.chgText?`<small>${esc(n.chgText)}</small>`:'';const d=n.pct>0.005?'up':n.pct<-0.005?'dn':'';return`<small>最近 ${d=='up'?'▲':d=='dn'?'▼':''}${Math.abs(n.pct).toFixed(2)}%</small>`};
+  $('v-trend').innerHTML=`<h3 class="sec">什麼變了，會影響什麼</h3>
+    <div class="seg" role="group" aria-label="上升或下降"><button data-td="up" aria-pressed="${trDir=='up'}">▲ 左邊上升時</button><button data-td="dn" aria-pressed="${trDir=='dn'}">▼ 左邊下降時</button></div>
+    <section class="card trw"><table class="trt"><thead><tr><th scope="col"><i class="vh">原因</i></th>${TRC.map(c=>`<th scope="col">${c.length>2?c.slice(0,2)+'<br>'+c.slice(2):c}</th>`).join('')}</tr></thead>
+      <tbody>${TR.map(x=>`<tr class="${x.id==trSel?'on':''}" data-tr="${x.id}"><th scope="row"><button aria-pressed="${x.id==trSel}">${x.n}${today(x)}</button></th>${[...x.m].map(c=>`<td>${trArrow(trDir=='dn'&&trFlip[c]||c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
+    <p class="hint"><span class="c-up">▲</span> 通常上升　<span class="c-dn">▼</span> 通常下降　– 不一定　● 就是它自己<br>點一列，下面的關係圖會跟著換</p>
+    <h3 class="sec" id="trmap">關係圖：${r.n}${trDir=='up'?'上升':'下降'}</h3>
+    <section class="card trb">${trTree(r.n,s,D.f)}
+      <p class="trk"><b>一路影響下去</b></p><ol class="trs">${D.c.map(t=>`<li>${t}</li>`).join('')}</ol>
+      <p class="why"><b>什麼時候不準？</b>${r.x}</p></section>
+    <h3 class="sec">台灣熱門議題</h3>${tp?`<p class="hint" style="text-align:left;margin:-6px 4px 10px">${+tp.date.slice(5,7)}/${+tp.date.slice(8)} 整理。點標題看它會影響什麼</p>
+    ${tp.topics.map((t,i)=>{const u=t.src&&href(t.src.url);return`<article class="story" style="--ac:var(--a-orange)"><details data-tp="${esc(t.title)}"${tpOpen.has(t.title)?' open':''}><summary>${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}<h4>${esc(t.title)}</h4></summary><p>${esc(t.now)}</p>${trTree(t.cause||t.tag||'這件事',['+','-'].includes(t.dir)?t.dir:'',t.fx)}</details>${u?`<a class="srcl" href="${u}" target="_blank" rel="noopener">出處：${esc((t.src.name||'原文').split(/[：:]/)[0])}<span aria-hidden="true">↗</span></a>`:''}</article>`}).join('')}`:'<p class="empty">這一天還沒有整理熱門議題。</p>'}
+    <p class="fine">箭頭是「通常會這樣」，用來幫你理解新聞。市場同時受很多事影響，實際結果可能相反，不是預測，也不是投資建議。</p>`;
+}
+$('v-trend').onclick=e=>{
+  const d=e.target.closest('[data-td]'),r=e.target.closest('[data-tr]');if(!d&&!r)return;
+  if(d)trDir=d.dataset.td;else trSel=r.dataset.tr;
+  const y=scrollY;renderTrend();scrollTo(0,y);
+  if(d)$('v-trend').querySelector(`[data-td=${trDir}]`).focus({preventScroll:true});
+  else{$('v-trend').querySelector('tr.on button').focus({preventScroll:true});$('trmap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+};
+$('v-trend').addEventListener('toggle',e=>{const k=e.target.dataset.tp;if(k)tpOpen[e.target.open?'add':'delete'](k)},true);
 
 /* ---------- 考考你 ---------- */
 const QBANK=[
@@ -1175,7 +1340,7 @@ function show(){
   window.scrollTo(0,0);taxPop();
 }
 // 資料更新後，重畫目前打開的首頁或總覽
-function renderHub(){const v=curPage();if(v=='home')renderHome();else if(v=='daily')renderDaily();else dqRefresh()}
+function renderHub(){const v=curPage();if(v=='home')renderHome();else if(v=='daily')renderDaily();else if(v=='trend')renderTrend();else dqRefresh()}
 addEventListener('hashchange',show);
 function renderSheet(){
   const c=root.dataset.color,isP=PRESETS.some(p=>p[1]==c),us=root.dataset.us=='1'?'1':'0';
@@ -2539,6 +2704,8 @@ function renderDaily(){
   $('v-daily').innerHTML=`<div class="hgrid">
       ${txDue().length?taxCard():''}
       <a class="hcard" href="#numbers" style="--ac:var(--a-gold)"><h3>${icn(IC.chart)}${liveOn()?'即時行情':'今日行情'}<small>${liveOn()?fmtT(live.t)+' 更新':esc(b.label||b.date)}</small></h3>${quickGrid()}</a>
+      <a class="hcard" href="#trend" style="--ac:var(--a-teal)"><h3>${icn(IC.trend)}趨勢關係<small>什麼漲跌會影響什麼</small></h3>
+        <p class="hsub">一張總表看懂利率、油價、美元怎麼牽動股市和房貸${tpBrief()?`，還有台灣 ${tpBrief().topics.length} 個熱門議題`:''}</p></a>
       <a class="hcard" href="#news" style="--ac:var(--a-blue)"><h3>${icn(IC.news)}今日重點<small>${esc(b.label||b.date)}</small></h3>
         <p class="hsum">${esc(b.summary||'')}</p><ul class="hlist">${st.map(x=>`<li>${esc(x.title)}</li>`).join('')}</ul></a>
       <a class="hcard" href="#quiz" style="--ac:var(--a-violet)"><h3>${icn(IC.quiz)}考考你<small>每輪 7 題</small></h3>
@@ -2598,7 +2765,7 @@ function liveStat(){$('ulivest').textContent=live?`目前顯示的是 ${fmtT(liv
 $('upd').onclick=()=>{$('uprog').hidden=true;contStat();liveStat();$('usheet').hidden=false};
 $('uagain').onclick=()=>{$('uprog').hidden=false;loadData(true)};
 $('ulive').onclick=async()=>{const b=$('ulive');b.disabled=true;$('ulivest').textContent='查詢中…';
-  try{const x=await loadLive();nmode='live';ls.set('brief-nmode','live');sel=null;render();
+  try{loadHist().catch(()=>{});const x=await loadLive();nmode='live';ls.set('brief-nmode','live');sel=null;render();
     $('ulivest').textContent=`完成：已換成 ${fmtT(x.t)} 的行情。`;setTimeout(()=>{closeSheets();const z=zoneOf(curPage());if(z&&z.id=='daily')location.hash='#numbers'},700)}
   catch(e){$('ulivest').textContent='現在連不上，先顯示上次的行情。'+(live?`（${fmtT(live.t)}）`:'')}
   b.disabled=false};
