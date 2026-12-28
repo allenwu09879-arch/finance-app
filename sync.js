@@ -5,7 +5,7 @@
    每次寫入都連目錄一起、而且限定目錄沒被別台改過，所以兩台同時存也不會互相蓋掉。
    合併是三方比對：上次同步的內容（base）、這台、雲端。沒有 base（第一次同步）就取聯集，不刪任何東西。 */
 (() => {
-const KEY = '', PROJECT = ''; // Firebase 的 apiKey 和 projectId。這兩個本來就是公開的，資料靠登入、規則和加密保護
+const KEY = 'AIzaSyDrfsQjxQ7l9YIfSPq5kgF37UaLiIY5DHw', PROJECT = 'allenwu320-27d49'; // Firebase 的 apiKey 和 projectId。這兩個本來就是公開的，資料靠登入、規則和加密保護
 const SCHEMA = 1; // 有同步的資料新增欄位時加一，舊版 app 會先停下來等更新，不會把新欄位洗掉
 const AUTH = 'https://identitytoolkit.googleapis.com/v1/accounts:', TOKEN = 'https://securetoken.googleapis.com/v1/token', FS = 'https://firestore.googleapis.com/v1/';
 const DOCS = `projects/${PROJECT}/databases/(default)/documents`;
