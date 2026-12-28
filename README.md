@@ -12,6 +12,9 @@ Allen 的生活圈 app（PWA）。首頁是各個專區的入口，目前有：
 ## 怎麼裝到手機
 用手機瀏覽器打開網站 → iPhone 按 Safari 的「分享」→「加入主畫面」；Android 按 Chrome 選單 →「安裝應用程式」或「加到主畫面」。
 
+## 怎麼裝到電腦
+用電腦瀏覽器打開網站，按上方的「加入桌面」。Chrome、Edge 會直接跳出安裝視窗；Safari 會顯示步驟（「檔案」→「加入 Dock」）。已經用 app 視窗打開時不會出現這個按鈕。
+
 ## 檔案
 - `index.html`：整個 app
 - `data/briefs/YYYY-MM-DD.json`：每天的內容（每晚 12 點自動更新寫入）
