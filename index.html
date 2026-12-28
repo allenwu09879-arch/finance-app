@@ -628,6 +628,8 @@ button.dyh:active{opacity:.8}
 [data-skin=neon] :is(.nmode,.seg,.per) button:is([aria-pressed=true],[aria-selected=true]){background:var(--band);color:#fff}
 [data-skin=neon] .pri{background:linear-gradient(90deg,#7c4fe6,#7a22c9);color:#fff}
 [data-skin=neon] .mix{height:16px;border-radius:8px}
+/* 手機和電腦同步 */
+.sh .syshow{display:flex;align-items:center;gap:8px;font-size:15px}.syshow input{width:20px;height:20px}#sybody .chk{margin-top:14px}.sylog{padding:4px 16px}.sylog p{margin:10px 0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}.sylog small{display:block;color:var(--mut)}.sybad{color:var(--red)!important}
 </style></head><body>
 <div class="app">
   <div class="top">
@@ -647,6 +649,8 @@ button.dyh:active{opacity:.8}
 </div>
 <div class="sheet" id="csheet" hidden><div class="sh" role="dialog" aria-label="外觀設定">
   <h2>設定</h2>
+  <label>手機和電腦同步</label>
+  <button class="sbtn wide" data-sync="1" style="margin-top:6px">手機和電腦同步</button>
   <label>主題風格</label>
   <div class="skins" id="skins"></div>
   <label>外觀</label>
@@ -657,7 +661,7 @@ button.dyh:active{opacity:.8}
   <input class="in" id="ttl" maxlength="14" placeholder="Allen" autocomplete="off">
   <label for="nick">首頁怎麼稱呼你</label>
   <input class="in" id="nick" maxlength="12" placeholder="Allen" autocomplete="off">
-  <label>大頭貼（只存在這台裝置，不會上傳）</label>
+  <label>大頭貼</label>
   <div class="phrow"><span class="phprev" id="phprev"></span><div><button class="sbtn" id="phpick">選照片</button> <button class="sbtn" id="phadj">調整位置</button> <button class="sbtn" id="phdel">移除</button></div></div>
   <input type="file" id="phfile" accept="image/*" hidden>
   <label>漲跌顏色</label>
@@ -680,6 +684,7 @@ button.dyh:active{opacity:.8}
 <div class="sheet" id="lgsheet" hidden><div class="sh" role="dialog" aria-label="記帳" id="lgbody"></div></div>
 <div class="sheet" id="lfsheet" hidden><div class="sh" role="dialog" aria-label="活動內容" id="lfbody"></div></div>
 <div class="sheet" id="txsheet" hidden><div class="sh" role="dialog" aria-label="報稅提醒" id="txbody"></div></div>
+<div class="sheet" id="sysheet" hidden><div class="sh" role="dialog" aria-label="手機和電腦同步" id="sybody"></div></div>
 <div class="sheet" id="ksheet" hidden><div class="sh" role="dialog" aria-label="編輯名片" id="kbody"></div></div>
 <div class="sheet kview" id="kview" role="dialog" aria-label="放大名片" hidden><div class="kvs"><img id="kvimg" alt=""></div><div class="kvb"><button id="kvflip">看背面</button><button id="kvrot">轉方向</button><button id="kvclose">關閉</button></div></div>
 <div class="sheet" id="usheet" hidden><div class="sh" role="dialog" aria-label="更新">
@@ -725,7 +730,13 @@ button.dyh:active{opacity:.8}
 const $=id=>document.getElementById(id),root=document.documentElement;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const href=u=>/^https:\/\//.test(String(u||''))?esc(u):'';
-const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+// 存檔後通知 sync.js（手機和電腦同步）
+const saved=()=>dispatchEvent(new Event('allen-save'));
+// 個人資料的說明文字：沒開同步是 a，開了是 b
+const where=(a,b)=>window.allenSync?allenSync.where(a,b):a;
+const syncT=()=>window.allenSync?allenSync.text():'手機和電腦同步';
+const PRIV=()=>where('只存在這台裝置','加密後同步');
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);if(!/^brief-(live|hist|jobs|n|theme|drillmode|lifecity)/.test(k)||k=='brief-nick')saved();return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const seed=JSON.parse($('seed').textContent);
 
 /* ---------- 專區（要新增專區，在 ZONES 加一筆就好，做法見 README） ----------
@@ -1432,7 +1443,7 @@ function renderMe(){
   const groups=Object.keys(MT).map(t=>{const L=me.items.map((x,k)=>[x,k]).filter(([x])=>x.t==t);const total=L.reduce((a,[x])=>a+n0(x.amount),0);
     return `<div class="gh" style="--ac:var(--a-${MT[t][1]})"><h3><span class="ic" aria-hidden="true">${MT[t][2]}</span>${MT[t][0]}</h3><span class="gsum">${L.length?money(total)+' 元':''}</span><button class="sbtn" data-new="${t}">＋ 新增</button></div>
     ${L.length?`<section class="card" style="--ac:var(--a-${MT[t][1]})">${L.map(([x,k])=>`<div class="row tap" tabindex="0" role="button" data-ed="${k}"><span class="nm">${esc(x.name||MT[t][0])}</span><span class="val"><span><b>${money(n0(x.amount))}</b><small>元</small></span></span><span class="nt">${meSub(x)}</span></div>`).join('')}</section>`:''}`}).join('');
-  $('v-me').innerHTML=`<section class="hero"><p class="when"><b>我的資產</b> · 只存在這台裝置</p>
+  $('v-me').innerHTML=`<section class="hero"><p class="when"><b>我的資產</b> · ${PRIV()}</p>
     <div class="nw"><span>淨資產（資產 − 負債）</span><b class="num">${money(c.net)}<small> 元</small></b></div>
     <div class="ad"><div><span>資產</span><b class="num">${money(c.assets)}</b></div><div><span>負債</span><b class="num">${money(c.debts)}</b></div></div>
     ${c.assets?`<div class="mix">${bar}</div><div class="lg">${['cash','td','fund'].filter(t=>c[t]>0).map(t=>`<span><i style="background:var(--a-${MT[t][1]})"></i>${MT[t][0]} ${pctS(c[t]/tot*100)}</span>`).join('')}</div>`:''}</section>
@@ -1447,7 +1458,7 @@ function renderMe(){
     ${groups}
     <h3 class="sec" style="--ac:var(--a-sky)">備份</h3>
     ${backupCard()}
-    <p class="fine">資料只存在這支手機的瀏覽器，不會上傳到任何地方，清除瀏覽器資料就會不見，記得偶爾備份。分析是一般原則，只供參考，不是理財建議。</p>`;
+    <p class="fine">${where('資料只存在這支手機的瀏覽器，不會上傳到任何地方，清除瀏覽器資料就會不見，記得偶爾備份。','資料會先加密再同步到你的其他裝置，記得偶爾備份。')}分析是一般原則，只供參考，不是理財建議。</p>`;
 }
 function meSub(x){
   const p=[];
@@ -1550,7 +1561,7 @@ function renderCareer(){
         ${lines.length?`<ul>${lines.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}</div></li>`}).join('')}</ol>`
       :'<p class="empty">按上面的按鈕，把過去的工作、學歷和證照一筆一筆加進來。不用照順序，會自動依時間排好。</p>'}
     <h3 class="sec">備份</h3>${backupCard()}
-    <p class="fine">經歷和薪資只存在這台裝置的瀏覽器，不會上傳。</p>`;
+    <p class="fine">${where('經歷和薪資只存在這台裝置的瀏覽器，不會上傳。','經歷和薪資會先加密再同步到你的其他裝置。')}</p>`;
 }
 /* 薪資：年薪＝月薪 × 月數 ＋ 其他獎金 */
 let payMode='base',jEd=null,jT='job';
@@ -1562,7 +1573,7 @@ const wan=v=>v>=10000?(Math.round(v/1000)/10)+' 萬':money(v);
 function renderPay(){
   const L=paySorted(),past=L.filter(([p])=>ymN(p.from)<=nowN()),cur=(past.at(-1)||L[0]||[])[0],first=L[0]&&L[0][0];
   const yrs=cur?(ymN(cur.from)-ymN(first.from))/12:0,cagr=yrs>=1?((cur.base/first.base)**(1/yrs)-1)*100:null;
-  $('v-pay').innerHTML=`<section class="hero"><p class="when"><b>我的薪資</b> · 只存在這台裝置</p>
+  $('v-pay').innerHTML=`<section class="hero"><p class="when"><b>我的薪資</b> · ${PRIV()}</p>
     ${cur?`<div class="nw"><span>最新月薪${cur.org?'（'+esc(cur.org)+'）':''}</span><b class="num">${money(cur.base)}<small> 元</small></b></div>
     <div class="ad"><div><span>換算年薪</span><b class="num">${money(yearPay(cur))}</b></div><div><span>和第一筆月薪比</span><b class="num">${cur===first?'—':(cur.base>=first.base?'+':'−')+pctS(Math.abs(cur.base/first.base-1)*100)}</b></div></div>
     ${cagr!=null?`<p class="hsub" style="margin-top:12px">從 ${ymS(first.from)} 的 ${money(first.base)} 元到 ${ymS(cur.from)}，月薪平均每年${cagr<0?'減少':'成長'} ${pctS(Math.abs(cagr))}。</p>`:''}`:''}</section>
@@ -1760,13 +1771,13 @@ const iTime=n=>{const s=Math.max(5,Math.round(n/230*12)*5);return s<60?s+' 秒':
 const iStat=s=>{const n=iCount(s);return n?`${n} 字 · 講出來大約 ${iTime(n)}`:'還沒有內容'};
 function renderIntro(){
   const L=career.intros;iSel=Math.max(0,Math.min(iSel,L.length-1));const x=L[iSel];
-  $('v-intro').innerHTML=`<section class="hero"><p class="when"><b>自我介紹</b> · 只存在這台裝置</p></section>
+  $('v-intro').innerHTML=`<section class="hero"><p class="when"><b>自我介紹</b> · ${PRIV()}</p></section>
     <div class="gh"><h3>我的版本</h3><button class="sbtn" data-in="">＋ 新增</button></div>
     ${x?`<div class="chips ivs" role="tablist" aria-label="自我介紹版本">${L.map((v,i)=>`<button role="tab" data-is="${i}" aria-selected="${i==iSel}" style="--ac:var(--a-blue)">${esc(v.name)}</button>`).join('')}</div>
       <section class="card ivc"><h4>${esc(x.name)}</h4><p class="ivm">${iStat(x.text)}</p><div class="ivt">${esc(x.text)}</div>
       <div class="ivb"><button class="sbtn" data-ic="1">複製文字</button><button class="sbtn" data-id="1">另存新版本</button><button class="sbtn" data-ie="1">編輯</button></div><p class="msg" id="ivmsg" role="status"></p></section>`
       :`<p class="empty">把不同場合用的自我介紹分開存，要用的時候點一下就切換。先選一個版本開始寫，名稱之後都可以改。</p><div class="mtype">${IV.map(n=>`<button data-in="${n}">＋ ${n}</button>`).join('')}</div>`}
-    <p class="fine">自我介紹只存在這台裝置，不會上傳。到「我的經歷」最下面匯出備份，會一起存。</p>`;
+    <p class="fine">${where('自我介紹只存在這台裝置，不會上傳。','自我介紹會先加密再同步到你的其他裝置。')}到「我的經歷」最下面匯出備份，會一起存。</p>`;
   const on=$('v-intro').querySelector('.ivs [aria-selected=true]');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-16;
 }
 // i 是要編輯第幾個，null 是新增；from 是新增時先帶入的內容
@@ -1812,16 +1823,16 @@ $('v-intro').onclick=e=>{
 // 每張 {id,name,front,back}，front／back 是 JPEG 的 data URL，back 可以是空字串
 let cards=[],cardErr=false,kEd=null;
 const kdb=()=>new Promise((ok,no)=>{const r=indexedDB.open('allen-cards',1);r.onupgradeneeded=()=>r.result.createObjectStore('cards',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-async function kTx(mode,fn){const db=await kdb();try{return await new Promise((ok,no)=>{const t=db.transaction('cards',mode),r=fn(t.objectStore('cards'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}}
+async function kTx(mode,fn){const db=await kdb();try{return await new Promise((ok,no)=>{const t=db.transaction('cards',mode),r=fn(t.objectStore('cards'));t.oncomplete=()=>{ok(r&&r.result);if(mode=='readwrite')saved()};t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}}
 const okImg=s=>typeof s=='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
 const cleanCards=a=>(Array.isArray(a)?a:[]).filter(x=>x&&okImg(x.front)).map((x,i)=>({id:typeof x.id=='number'&&isFinite(x.id)?x.id:Date.now()+i,name:typeof x.name=='string'?x.name.trim().slice(0,40):'',front:x.front,back:okImg(x.back)?x.back:''}));
 const kReady=kTx('readonly',s=>s.getAll()).then(a=>{cards=cleanCards(a);if(curPage()=='cards')renderCards()}).catch(()=>{cardErr=true;if(curPage()=='cards')renderCards()});
 function renderCards(){
-  $('v-cards').innerHTML=`<section class="hero"><p class="when"><b>我的名片</b> · 只存在這台裝置</p></section>
+  $('v-cards').innerHTML=`<section class="hero"><p class="when"><b>我的名片</b> · ${PRIV()}</p></section>
     <div class="gh"><h3>名片</h3><button class="sbtn" data-kn="1">＋ 新增</button></div>
     ${cardErr?'<p class="empty">名片讀不出來，把 app 關掉重開再試一次。</p>':cards.length?`<div class="kl">${cards.map((c,i)=>`<figure class="card"><button class="kb" data-kv="${i}" aria-label="放大${esc(c.name||'名片')}"><img src="${c.front}" alt=""></button><figcaption><span><b>${esc(c.name||'名片')}</b><small>${c.back?'有正反面，點開可以翻面':'點一下放大'}</small></span><button class="sbtn" data-ke="${i}">編輯</button></figcaption></figure>`).join('')}</div>`
       :'<p class="empty">拍下或選一張自己的名片，正面、背面都可以放。之後點開就會放大，方便拿給別人看。</p>'}
-    <p class="fine">名片照片只存在這台裝置，不會上傳。到「我的經歷」最下面匯出備份，會連名片一起存。</p>`;
+    <p class="fine">${where('名片照片只存在這台裝置，不會上傳。','名片照片會先加密再同步到你的其他裝置。')}到「我的經歷」最下面匯出備份，會連名片一起存。</p>`;
 }
 // 讀照片、縮到長邊 2000px；turn 是順時針轉幾個 90 度
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
@@ -1939,7 +1950,7 @@ function renderDays(){
       (!up.length&&!si.length?`<p class="empty">${top?'再加一個日子，會依時間排在這裡。':'目前沒有還沒到的日子，按「新增」加一個。'}</p>`:'')+
       (past.length?`<h3 class="sec">已經過了</h3><section class="card">${past.map(({x,i,f})=>`<button class="dyp" data-de="${i}">${icn(DT[x.c][2],DT[x.c][1])}<span><b>${esc(x.n)}</b><small>${dayT(f.on)}</small></span><span class="num">${money(f.n)} 天前</span></button>`).join('')}</section>`:'')
     :`<h3 class="sec">加入第一個重要的日子</h3><div class="dye">${kinds}</div>`)+
-    `<h3 class="sec">備份</h3>${backupCard()}<p class="fine">日子只存在這台裝置的瀏覽器，不會上傳。</p>`;
+    `<h3 class="sec">備份</h3>${backupCard()}<p class="fine">${where('日子只存在這台裝置的瀏覽器，不會上傳。','日子會先加密再同步到你的其他裝置。')}</p>`;
 }
 let dyEd=null,dyR=false;
 function openDay(k,c){
@@ -2108,7 +2119,7 @@ function renderLedger(){
     <div class="gh"><h3>記錄</h3><button class="sbtn" data-ln="1">＋ 自己填</button></div>
     ${L.length?ds.map(d=>{const D=dOf(d),o=lSum(L.filter(x=>x.d==d&&!isInc(x)));return`<p class="lgd"><span>${D.getMonth()+1}月${D.getDate()}日（${'日一二三四五六'[D.getDay()]}）</span><span class="num">${o?money(o)+' 元':''}</span></p><section class="card">${show.filter(x=>x.d==d).map(lRow).join('')}</section>`}).join('')+(L.length>show.length?`<button class="sbtn wide lgall" data-la="1">顯示全部 ${L.length} 筆</button>`:''):`<p class="empty">${ymT(lgM)}還沒有記錄。</p>`}
     <h3 class="sec">每月預算</h3><section class="card lgf"><label for="lgbud">每個月想控制在多少以內（可不填）</label><input class="in" id="lgbud" type="number" inputmode="numeric" min="0" step="1" placeholder="例如 25000" value="${b??''}"></section>
-    <h3 class="sec">備份</h3>${backupCard()}<p class="fine">記帳只存在這台裝置，不會上傳。只有你按「請 AI 深入分析」並自己貼出去時，AI 才會看到。分析只供參考，不是理財建議。</p>`;
+    <h3 class="sec">備份</h3>${backupCard()}<p class="fine">${where('記帳只存在這台裝置，不會上傳。','記帳會先加密再同步到你的其他裝置。')}只有你按「請 AI 深入分析」並自己貼出去時，AI 才會看到。分析只供參考，不是理財建議。</p>`;
 }
 const lDraw=()=>{const y=scrollY;renderLedger();scrollTo(0,y)};
 const LFULL='存不進去，可能是空間不夠或瀏覽器在無痕模式。';
@@ -2246,7 +2257,7 @@ function renderDlog(){
   $('v-dlog').innerHTML=`<h3 class="sec">最近七天</h3><section class="card dqw"><div class="dqd">${wk.map(d=>`<span class="${S.has(ymd(d))?'on':''}"><small>${'日一二三四五六'[d.getDay()]}</small><i>${S.has(ymd(d))?'✓':d.getDate()}</i></span>`).join('')}</div>
       <p>${drill.length?`連續 <b>${dqStreak()}</b> 天 · 共 <b>${drill.length}</b> 次 · 開口 <b>${mins}</b> 分鐘`:'練完第一題，這裡就會開始累積。'}</p></section>
     ${L.length?`<h3 class="sec">練過的題目</h3><section class="card">${L.map(l=>`<div class="dyp">${icn(DQA[l.a][2],DQA[l.a][1])}<span><b>${esc(l.t)}</b><small>${DQA[l.a][0]} · ${fmtD(dOf(l.d))} · ${dqClock(l.s)}${l.q?` · ${l.p}/${l.q}${l.p==l.q?' 過關':''}`:''}</small>${l.note?`<small class="dqn">${esc(l.note)}</small>`:''}</span><span></span></div>`).join('')}</section>`:''}
-    <h3 class="sec">備份</h3>${backupCard()}<p class="fine">練習紀錄只存在這台裝置。錄音不會上傳，離開題目就會清掉，想留下請按「存下錄音」。教練模式聽寫時，聲音可能由手機或瀏覽器的語音服務處理。</p>`;
+    <h3 class="sec">備份</h3>${backupCard()}<p class="fine">${where('練習紀錄只存在這台裝置。','練習紀錄會先加密再同步到你的其他裝置。')}錄音不會上傳，離開題目就會清掉，想留下請按「存下錄音」。教練模式聽寫時，聲音可能由手機或瀏覽器的語音服務處理。</p>`;
 }
 /* 練習分三步，每步一個主要按鈕：idle 看題目 → run 開口說 → done 看回饋 */
 let dq={st:'idle'};
@@ -2420,9 +2431,10 @@ ${t}
 ${a=='tale'?'另外請特別看：開場有沒有馬上進到畫面、轉折清不清楚、哪一句形容詞可以換成動作或對話、結尾停在哪一句最好。不要幫我編造沒發生過的情節。\n':''}之後我會再講一次，請和這次比較，告訴我哪裡進步，直到你覺得過關為止。`;
 function dqLog(){
   const x=dqX(),c=[...$('v-dgo').querySelectorAll('.dqq input')],R=dq.R;
-  // 看到回饋就自動記下；同一次練習後來又改勾選或寫提醒，就取代那一筆
-  const ok=dqSave([...(dq.saved?drill.slice(0,-1):drill),{d:ymd(new Date()),a:dq.a,id:x.id,t:x.t,s:dq.s,c:c.filter(i=>i.checked).length,n:c.length,note:$('dqnote').value,...(R?{p:R.p,q:R.q,go:R.go}:{})}]);
-  if(!ok)$('dqmsg').textContent=LFULL;else dq.saved=true;return ok;
+  // 看到回饋就自動記下；同一次練習後來又改勾選或寫提醒，就取代那一筆。中途可能有別台的紀錄同步進來，所以用內容找，不能只拿最後一筆
+  const at=dq.saved?drill.findLastIndex(l=>JSON.stringify(l)==dq.saved):-1;
+  const ok=dqSave([...drill.filter((l,i)=>i!=at),{d:ymd(new Date()),a:dq.a,id:x.id,t:x.t,s:dq.s,c:c.filter(i=>i.checked).length,n:c.length,note:$('dqnote').value,...(R?{p:R.p,q:R.q,go:R.go}:{})}]);
+  if(!ok)$('dqmsg').textContent=LFULL;else dq.saved=JSON.stringify(drill.at(-1));return ok;
 }
 // 連結帶得進內容最好；手機上不一定成功，所以同時複製。要在開新視窗前同步複製完
 function dqClaude(e,l){
@@ -2608,11 +2620,12 @@ function taxCard(){
 }
 
 /* ---------- 備份：資產、自選、職涯、名片、倒數日、記帳、演練紀錄、報稅設定放在同一個檔案 ---------- */
-function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">資料只存在這台裝置。備份檔包含個人資產、自選、職涯（含自我介紹）、名片照片、倒數日、記帳、演練紀錄和報稅設定。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
-    <div class="bk"><button class="sbtn" data-bk="out">匯出備份</button><label class="sbtn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">匯入備份<input type="file" data-bk="in" accept="application/json,.json" hidden></label></div><p class="msg bkmsg"></p></div>`}
+function backupCard(){return`<div class="card" style="padding:12px 16px"><p style="margin:0;font-size:13px;color:var(--mut)">${where('資料只存在這台裝置。','資料會先加密再同步到你的其他裝置。')}備份檔包含個人資產、自選、職涯（含自我介紹）、名片照片、倒數日、記帳、演練紀錄和報稅設定。換手機前先「匯出備份」，到新手機再「匯入備份」。</p>
+    <div class="bk"><button class="sbtn" data-bk="out">匯出備份</button><label class="sbtn" style="display:flex;align-items:center;justify-content:center;cursor:pointer">匯入備份<input type="file" data-bk="in" accept="application/json,.json" hidden></label></div><button class="sbtn wide" data-sync="1" style="margin-top:8px">${syncT()}</button><p class="msg bkmsg"></p></div>`}
+const bkText=()=>JSON.stringify({app:'finance-app',v:7,me,watch,career,days,ledger,drill,tax:txs,...(cardErr?{}:{cards})},null,1);
 const bkMsg=(ok,m)=>{const p=$('v-'+curPage()).querySelector('.bkmsg');if(p){p.dataset.ok=ok?'1':'';p.textContent=m}};
 document.addEventListener('click',async e=>{if(e.target.dataset.bk!='out')return;await kReady;const pad=n=>String(n).padStart(2,'0'),d=new Date(),name=`finance-backup-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}.json`;
-  const blob=new Blob([JSON.stringify({app:'finance-app',v:7,me,watch,career,days,ledger,drill,tax:txs,...(cardErr?{}:{cards})},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
+  const blob=new Blob([bkText()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);bkMsg(!cardErr,'已匯出 '+name+'。'+(cardErr?'但名片讀不出來，這份備份沒有名片。':''))});
 document.addEventListener('change',async e=>{
   if(e.target.dataset.bk!='in'||!e.target.files[0])return;
   try{
@@ -2674,7 +2687,7 @@ function savePhoto(file){
 }
 $('phpick').onclick=()=>$('phfile').click();
 $('phfile').onchange=e=>{savePhoto(e.target.files[0]);e.target.value=''};
-$('phdel').onclick=()=>{if(confirm('移除照片嗎？')){['brief-photo','brief-photocrop','brief-photoxy'].forEach(ls.del);applyPhoto();renderHub()}};
+$('phdel').onclick=()=>{if(confirm('移除照片嗎？')){['brief-photocrop','brief-photoxy'].forEach(ls.del);ls.set('brief-photo','');applyPhoto();renderHub()}};
 $('phadj').onclick=()=>openCrop(photo(),false);
 
 /* 調整大頭貼：cx、cy 是圓心在照片上的位置（0～1），z 是放大倍率 */
@@ -2738,10 +2751,11 @@ function renderHome(){
       <button class="pav" id="cvpick" aria-label="${u?'調整大頭貼':'放大頭貼'}">${u?`<img src="${u}" alt="" style="object-position:center ${pos}">`:`<span>${ini}</span><i aria-hidden="true">📷</i>`}</button>
       <div class="pin"><p class="cv-d">${now.getMonth()+1}月${now.getDate()}日（${wd}）</p><h2>${hi}，${esc(nick())}</h2><p class="cv-s">${u?'今天想看哪個生活圈？':'點圓圈放一張你的大頭貼'}</p></div>
     </section>
+    <button class="sbtn wide sybad" data-sync="home" style="margin-bottom:14px"${window.allenSync&&allenSync.alarm()?'':' hidden'}>${syncT()}</button>
     <div class="hgrid"><h2 class="sec">我的生活圈</h2>
       ${ZONES.map(z=>`<a class="hcard zcard" href="#${z.pages[0][0]}" style="--ac:var(--a-${z.ac})"><div class="zh"><i aria-hidden="true"><svg viewBox="0 0 24 24">${z.icon}</svg></i><div><h3>${esc(z.name)}</h3><p>${esc(z.desc)}</p></div></div>${z.card?z.card():''}</a>`).join('')}
     </div>
-    <p class="fine">大頭貼、資產、職涯、倒數日、記帳和演練紀錄只存在這台裝置。行情與新聞只供學習參考，不是投資建議。</p>`;
+    <p class="fine">${where('大頭貼、資產、職涯、倒數日、記帳和演練紀錄只存在這台裝置。','大頭貼、資產、職涯、倒數日、記帳和演練紀錄會先加密再同步到你的其他裝置。')}行情與新聞只供學習參考，不是投資建議。</p>`;
 }
 function meCard(){
   if(!me.items.length)return'<p class="hsub">還沒有資料。點進來新增現金、定存、基金、貸款或信用卡，就能看到淨資產和到期提醒。</p>';
@@ -2834,6 +2848,52 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r;r.update().catch(()=>{})}).catch(()=>{});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})});
 }
+/* ---------- 給 sync.js 用：把要同步的資料讀成一份一份，或寫回來 ----------
+   新增要同步的資料：在 SYNC 加 名稱:[localStorage 的 key, 寫回時的整理函式, 重新載入記憶體的函式]，並把 sync.js 的 SCHEMA 加一 */
+{const J=k=>{const t=ls.get(k);if(t==null)return;try{const v=JSON.parse(t);return v&&typeof v=='object'?v:undefined}catch(e){}};
+const PF=['title','nick','hex','us','skin'],PH=['photo','photocrop','photoxy','photopos'],QZ='brief-quiz-';
+const SYNC={me:['brief-me',v=>v,v=>{me=v}],watch:['brief-watch',v=>v,v=>{watch=v}],career:['brief-career',cleanCareer,v=>{career=v}],days:['brief-days',cleanDays,v=>{days=v}],
+  // 記帳的 id 每次打開都會重編，不同步
+  ledger:['brief-ledger',v=>({items:v.items.map(({id,...x})=>x),budget:v.budget??null}),v=>{ledger=cleanLedger(v)}],drill:['brief-drill',cleanDrill,v=>{drill=v}],tax:['brief-tax',cleanTax,v=>{txs=v}]};
+const pick=L=>{const o={};for(const k of L){const v=ls.get('brief-'+k);if(v!=null)o[k]=v}return Object.keys(o).length?o:undefined};
+const one=n=>{
+  if(n=='prefs')return pick(PF);
+  if(n=='photo')return pick(PH);
+  if(n=='quiz'){const o={};try{for(const k of Object.keys(localStorage))if(k.startsWith(QZ))o[k.slice(QZ.length)]=+ls.get(k)||0}catch(e){}return Object.keys(o).length?o:undefined}
+  const v=J(SYNC[n][0]);if(n=='ledger')return v&&Array.isArray(v.items)?SYNC.ledger[1](v):undefined;if(n=='me')return v&&Array.isArray(v.items)?v:undefined;return v};
+const NAMES=[...Object.keys(SYNC),'quiz','prefs','photo'],eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const kAll=async()=>cleanCards(await kTx('readonly',s=>s.getAll()));
+const draw=()=>{applyColor(ls.get('brief-hex'));if(ls.get('brief-us')=='1')root.dataset.us='1';else delete root.dataset.us;applyTheme();if(document.activeElement!=$('ttl'))$('ttl').value=ls.get('brief-title')||'';if(document.activeElement!=$('nick'))$('nick').value=ls.get('brief-nick')||'';
+  applyName();applyPhoto();
+  // 正在練習或輸入時不重畫那一頁，免得打到一半的東西不見
+  if(busy()&&curPage()!='home'){renderHome();return}
+  const y=scrollY,p=zoneOf(curPage()),f=p&&p.pages.find(x=>x[0]==curPage())[3];renderNumbers();renderHome();if(f)f();else if(curPage()=='quiz')renderQuiz();scrollTo(0,y)};
+const busy=()=>{const a=document.activeElement;return dq.st!='idle'||!!document.querySelector('.sheet:not([hidden]):not(#sysheet)')||!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!$('sysheet').contains(a))
+  ||[...$('v-'+curPage()).querySelectorAll('input[type=text],input:not([type]),textarea')].some(x=>x.value!=x.defaultValue)};
+const reload=()=>{for(const n in SYNC){const v=J(SYNC[n][0]);if(v)SYNC[n][2](n=='ledger'?v:SYNC[n][1](v))}};
+window.allenApp={busy,
+  async read(){await kReady;const o={};for(const n of NAMES){const v=one(n);if(v!==undefined)o[n]=v}
+    for(const c of await kAll())o['card-'+c.id]=c;return o},
+  // L：[名稱, 新的值, 讀的時候的值]。讀完之後又被改過就回 'changed'，存不下回 'full'；都不會只寫一半
+  async write(L){
+    const K=L.filter(x=>x[0].startsWith('card-')),S=L.filter(x=>!x[0].startsWith('card-'));
+    if(K.length){const now=await kAll();if(K.some(([n,,was])=>!eq(now.find(c=>'card-'+c.id==n),was)))return'changed'}
+    if(busy()||S.some(([n,,was])=>!eq(one(n),was)))return'changed';
+    const old=[],put=(k,v)=>{old.push([k,ls.get(k)]);if(v==null){ls.del(k);return true}return ls.set(k,v)};
+    const undo=()=>{for(const [k] of old)ls.del(k);for(const [k,v] of old.reverse())if(v!=null)ls.set(k,v)};
+    for(const [n,v] of S){
+      const ok=n=='prefs'?PF.every(k=>put('brief-'+k,v[k])):n=='photo'?PH.every(k=>put('brief-'+k,v[k])):n=='quiz'?Object.keys(v).every(k=>!okDate(k)||put(QZ+k,String(+v[k]||0))):put(SYNC[n][0],JSON.stringify(SYNC[n][1](v)));
+      if(!ok){undo();return'full'}
+    }
+    reload();
+    try{if(K.length){await kTx('readwrite',s=>{for(const [n,v] of K)if(v)s.put(v);else s.delete(+n.slice(5))});cards=await kAll()}}catch(e){return'full'}
+    draw();return'ok'},
+  async backup(){await kReady;return bkText()},
+  isDefaultWatch:w=>{const c=w.map(x=>x.code).sort().join();return c==DEFAULT_WATCH.map(x=>x.code).sort().join()||(!!serverWatch&&c==[...serverWatch].sort().join())},
+  refresh:draw};
+// 同一台電腦開兩個分頁：另一個分頁存了東西，這邊也換成新的，才不會用舊的蓋掉
+addEventListener('storage',e=>{if(e.key&&Object.values(SYNC).some(x=>x[0]==e.key)){if(document.querySelector('.sheet:not([hidden])'))closeSheets();reload();draw()}})}
 }
 </script>
+<script src="sync.js"></script>
 </body></html>
