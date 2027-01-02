@@ -1,0 +1,783 @@
+{
+ "date": "2027-01-02",
+ "label": "1月2日（六）· 數字為 12月31日收盤",
+ "updated": "1月3日 00:05 更新",
+ "summary": "股市休市，中東戰火再起，油價成下週焦點",
+ "tw": {
+  "name": "台股",
+  "items": [
+   {
+    "name": "加權指數",
+    "value": "38,835",
+    "chg": -240.64,
+    "pct": -0.62,
+    "note": "元旦連假休市，數字是 12/31 收盤。中東的新消息還沒反映在這個數字裡，要等 1/4（一）開盤。"
+   },
+   {
+    "name": "台積電",
+    "value": "2,150 元",
+    "chg": -25,
+    "pct": -1.15,
+    "note": "休市中，數字是 12/31 收盤。下一個大日子是 1/14 的法說會，公司會說明業績和展望。"
+   },
+   {
+    "name": "美元兌台幣",
+    "value": "33.088",
+    "chg": 0.038,
+    "pct": 0.11,
+    "note": "休市中，數字是 12/31 收盤。台幣偏弱，出國換美元、買進口品會比較貴。",
+    "neutral": true
+   }
+  ]
+ },
+ "us": {
+  "name": "美股",
+  "items": [
+   {
+    "name": "S&P 500",
+    "value": "7,266",
+    "chg": -65.83,
+    "pct": -0.9,
+    "note": "週末休市，數字是 12/31 收盤，當時已連跌 4 天。下次開盤是 1/4（一）。"
+   },
+   {
+    "name": "那斯達克",
+    "value": "24,493",
+    "chg": -236.65,
+    "pct": -0.96,
+    "note": "週末休市，數字是 12/31 收盤。科技股多，利率升高時通常比較有壓力。"
+   },
+   {
+    "name": "費城半導體",
+    "value": "9,340",
+    "chg": -151.43,
+    "pct": -1.6,
+    "note": "週末休市，數字是 12/31 收盤。晶片股起伏通常比大盤大。"
+   }
+  ]
+ },
+ "numbers": [
+  {
+   "group": "股市",
+   "name": "台股 加權指數",
+   "value": "38,835",
+   "unit": "點",
+   "pct": -0.62,
+   "note": "台灣上市股票的整體分數。連假休市，這是 12/31 的收盤。"
+  },
+  {
+   "group": "股市",
+   "name": "台積電",
+   "value": "2,150",
+   "unit": "元",
+   "pct": -1.15,
+   "note": "台股最大的公司，對大盤影響很大。這是 12/31 的收盤。"
+  },
+  {
+   "group": "股市",
+   "name": "美股 S&P 500",
+   "value": "7,266",
+   "unit": "點",
+   "pct": -0.9,
+   "note": "美國 500 家大公司的分數。這是 12/31 的收盤。"
+  },
+  {
+   "group": "股市",
+   "name": "那斯達克",
+   "value": "24,493",
+   "unit": "點",
+   "pct": -0.96,
+   "note": "科技股比重高的指數。這是 12/31 的收盤。"
+  },
+  {
+   "group": "股市",
+   "name": "費城半導體",
+   "value": "9,340",
+   "unit": "點",
+   "pct": -1.6,
+   "note": "美國晶片股指數，和台灣晶片股常互相影響。這是 12/31 的收盤。"
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌台幣",
+   "value": "33.088",
+   "unit": "台幣",
+   "pct": 0.11,
+   "note": "換 1 美元要付的台幣，12/31 收盤。數字變大代表台幣變弱。",
+   "neutral": true
+  },
+  {
+   "group": "匯率",
+   "name": "日圓兌台幣",
+   "value": "約 0.203",
+   "unit": "台幣",
+   "pct": null,
+   "note": "用兩個匯率換算，1 萬日圓約 2,030 元台幣；銀行賣出價會再貴一點。",
+   "neutral": true
+  },
+  {
+   "group": "匯率",
+   "name": "美元兌日圓",
+   "value": "約 162.9",
+   "unit": "日圓",
+   "pct": null,
+   "note": "12/31 尾盤數字。數字變大，代表日圓對美元變弱。",
+   "neutral": true
+  },
+  {
+   "group": "黃金與原油",
+   "name": "黃金",
+   "value": "約 3,580",
+   "unit": "美元/盎司",
+   "pct": null,
+   "note": "12/31 數字。市場不安時常有人買黃金，但它也會跌，2026 年就跌了約 17%。",
+   "chgText": "漲約 1.5%",
+   "dir": "up"
+  },
+  {
+   "group": "黃金與原油",
+   "name": "原油（WTI）",
+   "value": "約 81",
+   "unit": "美元/桶",
+   "pct": 5.9,
+   "note": "12/31 收盤。之後美國和以色列又空襲伊朗，下次開盤的價格可能和這個差很多。"
+  },
+  {
+   "group": "利率",
+   "name": "美國 10 年期公債殖利率",
+   "value": "約 5.2",
+   "unit": "%",
+   "pct": null,
+   "note": "12/31 數字。它像全球借錢成本的基準，升高時企業和買房的人借錢通常更貴。",
+   "neutral": true,
+   "chgText": "升約 0.1 個百分點"
+  },
+  {
+   "group": "加密貨幣",
+   "name": "比特幣",
+   "value": "約 47,000",
+   "unit": "美元",
+   "pct": null,
+   "note": "1/2 盤中報價。比特幣週末也在交易，所以最先反映中東開打的消息。",
+   "chgText": "跌約 5%",
+   "dir": "dn"
+  }
+ ],
+ "watch": [
+  {
+   "code": "0050",
+   "name": "元大台灣50",
+   "value": "90.90",
+   "unit": "元",
+   "pct": -0.66,
+   "note": "連假休市，這是 12/31 收盤。它一次買進台灣 50 家大公司，台積電占比很高。"
+  },
+  {
+   "code": "00878",
+   "name": "國泰永續高股息",
+   "value": "28.35",
+   "unit": "元",
+   "pct": -0.25,
+   "note": "連假休市，這是 12/31 收盤。它挑的是股息較高的公司，不代表不會跌。"
+  },
+  {
+   "code": "VOO",
+   "name": "Vanguard 標普500",
+   "value": "665.01",
+   "unit": "美元",
+   "pct": -0.87,
+   "note": "週末休市，這是 12/31 收盤。它跟著 S&P 500 走，等於一次買進美國 500 家大公司。"
+  },
+  {
+   "code": "QQQ",
+   "name": "Invesco 那斯達克100",
+   "value": "662.52",
+   "unit": "美元",
+   "pct": -1.06,
+   "note": "週末休市，這是 12/31 收盤。科技股比重高，漲跌通常比 VOO 大一點。"
+  }
+ ],
+ "stories": [
+  {
+   "cat": "投資",
+   "tag": "油價",
+   "title": "美國、以色列再空襲伊朗，油價恐再漲",
+   "what": "卡達 1/2 暫停原油和天然氣裝船，阿曼也通知船隻駛離。油市週末休市，但場外交易的美國原油已跳漲近 8%，有分析師估布蘭特原油可能衝上每桶 100 美元。",
+   "why": "油價大漲會推高運費和物價，也可能讓利率更難降，股市容易緊張。不過 100 美元只是預測，要看開盤後的實際價格。",
+   "src": {
+    "name": "自由財經：卡達、阿曼暫停油氣裝載 分析師：下週一油價料重返100美元",
+    "url": "https://ec.ltn.com.tw/article/breakingnews/5690468"
+   }
+  },
+  {
+   "cat": "投資",
+   "tag": "台股",
+   "title": "台指期夜盤跌 509 點，週一開盤有壓力",
+   "what": "台指期夜盤收在 38,366 點，跌 509 點，跌幅 1.31%。有分析師擔心，戰事若繼續惡化，台股 1/4 開盤的跌幅可能更大。",
+   "why": "台指期是大家對台股未來點數的買賣，夜盤常先反應國外消息。它只是參考，週末還可能有新變化，不等於開盤一定跌這麼多。",
+   "src": {
+    "name": "中時新聞網：台股下周恐血洗千點！專家曝兇手不只美伊開戰 台指期夜盤早有凶兆",
+    "url": "https://www.chinatimes.com/realtimenews/20270102002068-260410"
+   }
+  },
+  {
+   "cat": "投資",
+   "tag": "美股",
+   "title": "特斯拉上季交車 51.1 萬輛，比預期多",
+   "what": "特斯拉公布 2026 年第四季交車約 51.1 萬輛，高於市場預期的約 47.9 萬輛。歐洲市場回溫是推力之一，全年交車也是 3 年來首次成長。",
+   "why": "股價常看「比預期好或壞」，不只看數字大小。但單一公司的好消息，不一定抵得過油價、利率這類影響整個市場的事。",
+   "src": {
+    "name": "民視新聞網：特斯拉Q4交車超預期 歐洲市場復甦帶動3年來首見年增",
+    "url": "https://www.ftvnews.com.tw/news/detail/2027102W0460"
+   }
+  },
+  {
+   "cat": "保險",
+   "tag": "保單借款",
+   "title": "保單紓困借款元旦開辦，最多借 10 萬元",
+   "what": "壽險公司從 1/1 到 3/31 受理保單借款紓困，每人最多借 10 萬元，年利率 2.335%，優惠 3 年。申請人要符合經濟困難等條件，並附上證明。",
+   "why": "這是拿自己的保單去借錢，不是補助，要還本金和利息。欠款太久沒處理，保單可能失效，借之前先問清楚還款方式。",
+   "src": {
+    "name": "今周刊：2027保單紓困貸款最高10萬！20家壽險利率、申請時間、資格、還款方式一次看",
+    "url": "https://www.businesstoday.com.tw/article/category/183012/post/202612310006/"
+   }
+  },
+  {
+   "cat": "保險",
+   "tag": "外溢保單",
+   "title": "打疫苗、做癌篩可折保費，壽險推新防癌險",
+   "what": "新光人壽推出男女分開設計的防癌險，把打疫苗、健康檢查和癌症篩檢納入保費折減。",
+   "why": "折扣是附加好處，不是買保險的主要理由。先看保障內容、理賠條件和保費負擔，再看能折多少。",
+   "src": {
+    "name": "工商時報（中時新聞網）：新光人壽 推男女專屬防癌險",
+    "url": "https://www.chinatimes.com/newspapers/20270101000451-260209"
+   }
+  },
+  {
+   "cat": "時事",
+   "tag": "油價",
+   "title": "下週汽柴油不漲，95 無鉛維持 32.7 元",
+   "what": "中油宣布 1/4 到 1/10 汽、柴油價格不調整，這是連續兩週凍漲。從去年 2/28 到今年 1/3，已吸收約 389.8 億元。",
+   "why": "國際油價漲，加油站下週不會變貴。但成本沒有消失，是由政府減稅和中油先扛下來。",
+   "src": {
+    "name": "TVBS新聞網：連兩週凍漲！中油宣布下週汽柴油價不調整 95維持32.7元",
+    "url": "https://news.tvbs.com.tw/life/4074347"
+   }
+  },
+  {
+   "cat": "時事",
+   "tag": "菜價",
+   "title": "茼蒿一週漲 46%，估 1 月中下旬才恢復",
+   "what": "茼蒿這週批發均價每公斤 117 元，比上週漲 46%，空心菜和芥藍也變貴。農糧署估計，1 月中下旬後產量才會恢復。",
+   "why": "這是供應變少讓價格上漲的例子，通常產量回來，價格就會降溫。想省菜錢，可以先換成當下比較便宜的菜。",
+   "src": {
+    "name": "公視新聞網：茼蒿批發價每公斤破百 農糧署：估1月中下旬恢復產量",
+    "url": "https://news.pts.org.tw/article/842800"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "tag": "油價",
+   "title": "經濟部傳定調：春節前油價不漲",
+   "now": "中時報導，經濟部內部已定調，不管美伊戰事如何發展，農曆春節前國內油價都凍漲。這是媒體獨家消息，還不是正式公告。",
+   "cause": "國際油價",
+   "dir": "+",
+   "fx": [
+    [
+     "加油花費",
+     "0",
+     "國內凍漲，暫時不變"
+    ],
+    [
+     "中油和政府負擔",
+     "+",
+     "沒反映的成本先扛下"
+    ],
+    [
+     "機票燃油附加費",
+     "+",
+     "航空燃油通常跟著變貴"
+    ],
+    [
+     "運費和物價",
+     "+",
+     "運送成本可能慢慢轉嫁"
+    ]
+   ],
+   "src": {
+    "name": "中時新聞網：獨家》美伊再開戰原油恐飆百美元！經濟部定調春節前凍漲油價",
+    "url": "https://www.chinatimes.com/realtimenews/20270102002396-260410"
+   }
+  },
+  {
+   "tag": "成長津貼",
+   "title": "兒少成長津貼，1/4 上午 10 點開放申請",
+   "now": "0 到 18 歲成長津貼 1/4 上午 10 點起開放線上申請。台中市估計，當地約 43 萬名兒少可受惠。",
+   "cause": "成長津貼",
+   "dir": "",
+   "fx": [
+    [
+     "有孩子的家庭收入",
+     "+",
+     "符合資格可領每月津貼"
+    ],
+    [
+     "孩子的長期存款",
+     "+",
+     "部分金額可留到成年後用"
+    ],
+    [
+     "撥款時間",
+     "0",
+     "要等總預算通過"
+    ],
+    [
+     "詐騙訊息",
+     "+",
+     "假申請連結可能變多"
+    ]
+   ],
+   "src": {
+    "name": "自由時報：兒少成長津貼1/4上午10點開搶 台中43萬人受惠",
+    "url": "https://news.ltn.com.tw/news/Taichung/breakingnews/5690454"
+   }
+  },
+  {
+   "tag": "普發現金",
+   "title": "普發 1 萬元，關鍵看 1/5 總預算",
+   "now": "總統府呼籲立法院在 1/5 前三讀通過總預算，因為這會影響普發 1 萬元的時程。",
+   "cause": "普發 1 萬元",
+   "dir": "",
+   "fx": [
+    [
+     "家庭手上現金",
+     "+",
+     "過年前後多一筆錢"
+    ],
+    [
+     "餐飲、零售生意",
+     "+",
+     "錢多半花在日常消費"
+    ],
+    [
+     "詐騙訊息",
+     "+",
+     "假登記網站容易趁機出現"
+    ],
+    [
+     "物價",
+     "0",
+     "一次性的錢，影響通常不長"
+    ]
+   ],
+   "src": {
+    "name": "公視新聞網：總預算案牽動普發1萬時程 總統府籲明年1/5前完成三讀",
+    "url": "https://news.pts.org.tw/article/840574"
+   }
+  },
+  {
+   "tag": "台股",
+   "title": "台積電 1/14 法說會，成台股焦點",
+   "now": "台積電法說會 1/14 登場，法人推演三種情境：樂觀可能挑戰 44,000 點，悲觀可能下探 35,000 點。這些都只是預測。",
+   "cause": "法說會登場",
+   "dir": "",
+   "fx": [
+    [
+     "台股短期波動",
+     "+",
+     "重要消息前後起伏常變大"
+    ],
+    [
+     "持有台股基金的人",
+     "0",
+     "結果好壞都有可能"
+    ],
+    [
+     "晶片業接單氣氛",
+     "0",
+     "要看公司怎麼看今年需求"
+    ]
+   ],
+   "src": {
+    "name": "聯合新聞網：台積法說會法人推演三情境 台股最佳攻44K、最差恐下探35K",
+    "url": "https://udn.com/news/story/7251/9975454"
+   }
+  },
+  {
+   "tag": "晶片",
+   "title": "美國晶片管制新法，元旦生效",
+   "now": "美國新的晶片出口管制法元旦生效，川普沒有簽署也照樣成為法律。新法限制輝達高階 AI 晶片賣到中國。",
+   "cause": "晶片管制",
+   "dir": "+",
+   "fx": [
+    [
+     "晶片賣到中國",
+     "-",
+     "高階產品不能賣"
+    ],
+    [
+     "台廠查核成本",
+     "+",
+     "要多確認客戶和流向"
+    ],
+    [
+     "台灣晶片股波動",
+     "+",
+     "政策消息容易影響心情"
+    ],
+    [
+     "台灣晶片業訂單",
+     "0",
+     "其他地區需求可能補上"
+    ]
+   ],
+   "src": {
+    "name": "TVBS新聞網：美國晶片出口管制懶人包》川普不簽仍生效！新法3大條款、台廠影響一次看",
+    "url": "https://news.tvbs.com.tw/world/4068913"
+   }
+  },
+  {
+   "tag": "房市",
+   "title": "第二戶房貸鬆綁，換屋族受關注",
+   "now": "央行取消第二戶房貸的成數上限，房仲業者認為換屋需求可能慢慢出現。但升息和銀行資金偏緊，市場可能先看到交易量變化，價格才跟上。",
+   "cause": "房貸鬆綁",
+   "dir": "",
+   "fx": [
+    [
+     "換屋族可貸金額",
+     "+",
+     "第二戶不再受成數上限限制"
+    ],
+    [
+     "房屋成交量",
+     "+",
+     "換屋需求可能慢慢釋放"
+    ],
+    [
+     "房貸月付金",
+     "+",
+     "升息讓利息變多"
+    ],
+    [
+     "房價",
+     "0",
+     "買氣和升息互相拉扯"
+    ]
+   ],
+   "src": {
+    "name": "經濟日報：信用管制鬆綁 躍房市反攻主力",
+    "url": "https://money.udn.com/money/story/5621/9975355"
+   }
+  },
+  {
+   "tag": "薪水",
+   "title": "最低月薪 30,900 元、時薪 205 元已上路",
+   "now": "元旦起，最低月薪由 29,500 元調到 30,900 元，時薪由 196 元調到 205 元。",
+   "cause": "最低工資",
+   "dir": "+",
+   "fx": [
+    [
+     "領最低工資的人收入",
+     "+",
+     "每月底薪多 1,400 元"
+    ],
+    [
+     "店家人事成本",
+     "+",
+     "用人多的餐飲、零售較有感"
+    ],
+    [
+     "外食價格",
+     "+",
+     "店家可能轉嫁部分成本"
+    ],
+    [
+     "其他上班族薪水",
+     "0",
+     "要看公司有沒有跟著調"
+    ]
+   ],
+   "src": {
+    "name": "中央社：2027年元旦新制 最低工資破3萬、軍公教調薪與成長津貼上路",
+    "url": "https://www.cna.com.tw/news/aipl/202612240169.aspx"
+   }
+  },
+  {
+   "tag": "租屋",
+   "title": "2027 租金補貼已開放，留意面積規定",
+   "now": "2027 年租金補貼元旦起開放申請。租的房子必須是合法房屋，面積也至少要約 2 坪。",
+   "cause": "租金補貼",
+   "dir": "",
+   "fx": [
+    [
+     "符合資格者的房租負擔",
+     "-",
+     "補貼可抵掉一部分房租"
+    ],
+    [
+     "太小套房的申請機會",
+     "-",
+     "面積不足就不能申請新補貼"
+    ],
+    [
+     "租客找房的條件",
+     "+",
+     "要先確認是不是合法房屋"
+    ],
+    [
+     "房租行情",
+     "0",
+     "還要看當地的房源多寡"
+    ]
+   ],
+   "src": {
+    "name": "公視新聞網：2027租金補貼元旦起開放申請 須承租合法房屋、最小面積2坪",
+    "url": "https://news.pts.org.tw/article/841931"
+   }
+  }
+ ],
+ "term": {
+  "word": "外溢保單",
+  "explain": "把健康習慣和保費綁在一起的保單，像健身房說「常來運動就打折」。你去打疫苗、做健檢或走路達標，保險公司就給折扣或回饋。因為保戶越健康，保險公司要賠的錢通常越少。"
+ },
+ "tip": "週末有大消息，卻要等到週一才能交易，最容易越想越慌。先確認手上的錢是不是短期用不到的閒錢，再照原本的計畫走，不用急著在開盤那一刻做決定。",
+ "quiz": [
+  {
+   "q": "股市數字和昨天一樣，比特幣卻跌了約 5%，最主要的原因是？",
+   "options": [
+    "比特幣和股市的漲跌一定相反",
+    "比特幣週末也在交易，股市休市",
+    "股市的數字被凍結，不准下跌"
+   ],
+   "answer": 1,
+   "explain": "股市休市時數字停在最後一個交易日；比特幣全年無休，所以最先反映中東的消息。"
+  },
+  {
+   "q": "美國 10 年期公債殖利率升到約 5.2%，通常代表什麼？",
+   "options": [
+    "存款一定會虧錢",
+    "美國股市一定會大漲",
+    "借錢的成本變高"
+   ],
+   "answer": 2,
+   "explain": "它像全球借錢成本的基準，升高時，企業貸款和房貸利率通常也會有壓力。"
+  },
+  {
+   "q": "台指期夜盤跌了 509 點，新手該怎麼看？",
+   "options": [
+    "是市場情緒的參考，不等於週一一定跌這麼多",
+    "週一開盤一定剛好跌 509 點",
+    "和台股完全沒有關係"
+   ],
+   "answer": 0,
+   "explain": "夜盤常先反應國外消息，但週末還可能有變化，實際要看開盤。"
+  },
+  {
+   "q": "特斯拉交車數「比市場預期多」，這句話是什麼意思？",
+   "options": [
+    "特斯拉的股價保證會上漲",
+    "實際數字比分析師原本估的高",
+    "每個買特斯拉的人都賺錢了"
+   ],
+   "answer": 1,
+   "explain": "股價常反應「和預期的差距」。但數字好也不保證股價會漲，還有油價、利率等因素。"
+  },
+  {
+   "q": "關於元旦開辦的保單紓困借款，哪個說法正確？",
+   "options": [
+    "這是政府送的補助，不用還",
+    "任何人都能借，不用證明",
+    "這是借款，要還本金和利息"
+   ],
+   "answer": 2,
+   "explain": "它是用自己的保單去借錢，利率有優惠，但要符合條件，也要記得還。"
+  },
+  {
+   "q": "國際油價上漲，國內加油站下週卻不漲，多出來的成本去哪了？",
+   "options": [
+    "由政府減稅和中油先吸收",
+    "成本自動消失了",
+    "由加油站員工負擔"
+   ],
+   "answer": 0,
+   "explain": "凍漲只是暫時不反映在售價上，成本還在，由政府和中油先扛。"
+  },
+  {
+   "q": "小陳有一筆錢，明年要拿來付買房頭期款。投資前最該先考慮什麼？",
+   "options": [
+    "哪一檔最近漲最多",
+    "這筆錢很快要用，可能等不到跌價後回升",
+    "朋友都買了什麼"
+   ],
+   "answer": 1,
+   "explain": "越快要用的錢，越承受不起下跌。能放多久，是決定怎麼投資的第一步。"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Yahoo Finance：How major US stock indexes fared Thursday 12/31/2026",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html"
+  },
+  {
+   "name": "富富財經：美股盤後重點 2026/12/31",
+   "url": "https://www.ffrich.com/%E5%9C%8B%E5%A4%96%E6%96%B0%E8%81%9E/us-stock-market-recap-2026-12-31/"
+  },
+  {
+   "name": "CNBC：Stocks end 2026 on 4-day losing streak",
+   "url": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
+  },
+  {
+   "name": "聯合新聞網：台股封關收跌240點、全年大漲9,871點 台積電年漲近四成",
+   "url": "https://udn.com/news/story/7251/9973060"
+  },
+  {
+   "name": "壹蘋新聞網：台股封關收跌240點！台積電收2,150元",
+   "url": "https://news.nextapple.com/finance/20261231/D5C3395E5F944E7765A782DDBAB15F71"
+  },
+  {
+   "name": "中央社：新台幣貶3.8分 收33.088元",
+   "url": "https://www.cna.com.tw/news/afe/202612310198.aspx"
+  },
+  {
+   "name": "自由財經：創23年最低封關價！新台幣全年重貶1.65元、收33.088元",
+   "url": "https://ec.ltn.com.tw/article/breakingnews/5689154"
+  },
+  {
+   "name": "TechFlow：U.S. Market Trends (January 1)",
+   "url": "https://www.techflowpost.com/en-US/article/36514/us-stocks-jan-1-iran-oil-spike-stocks-fall-fourth-day-sp500-up-6-percent-2026-freeport-jumps"
+  },
+  {
+   "name": "Bastille Post：U.S. stocks sink as oil surges on reports of possible strikes on Iran",
+   "url": "https://www.bastillepost.com/global/article/6498593-u-s-stocks-sink-as-oil-surges-on-reports-of-possible-strikes-on-iran"
+  },
+  {
+   "name": "Longbridge：Year-End Treasury Sell-Off Pushes 10-Year Yield Near 5.2%",
+   "url": "https://longbridge.com/en/news/310221448"
+  },
+  {
+   "name": "Macro Watch：Oil Surges as Treasury Yields Hit 5.21%",
+   "url": "https://macrowatch.substack.com/p/oil-surges-as-treasury-yields-hit"
+  },
+  {
+   "name": "investingLive：The US dollar was the runaway winner in the FX market in 2026",
+   "url": "https://investinglive.com/forex/the-us-dollar-was-the-runaway-winner-in-the-fx-market-in-2026/"
+  },
+  {
+   "name": "Rio Times：Gold Rises 1.59% to US$3,577",
+   "url": "https://www.riotimesonline.com/gold-silver-precious-metals-thursday-december-31-2026/"
+  },
+  {
+   "name": "Trading Economics：Gold",
+   "url": "https://tradingeconomics.com/commodity/gold"
+  },
+  {
+   "name": "Business Explainer：Gold Ends 2026 With Its Worst Loss Since 2013",
+   "url": "https://businessexplainer.co.za/markets/2027/01/01/gold-ends-2026-with-its-worst-loss-since-2013/"
+  },
+  {
+   "name": "Pomegra：Gold Rebounds to $3,600 but Ends 2026 Down 17%",
+   "url": "https://pomegra.io/news/gold-rebounds-to-3600-but-ends-2026-down-17"
+  },
+  {
+   "name": "CoinGlass：Bitcoin Price Today",
+   "url": "https://www.coinglass.com/currencies/BTC"
+  },
+  {
+   "name": "Bybit：Bitcoin Price Today",
+   "url": "https://www.bybit.com/en/price/bitcoin/"
+  },
+  {
+   "name": "Yahoo股市：元大台灣50(0050.TW)",
+   "url": "https://tw.stock.yahoo.com/quote/0050.TW"
+  },
+  {
+   "name": "鉅亨網：元大台灣50 0050 總覽",
+   "url": "https://www.cnyes.com/twstock/0050"
+  },
+  {
+   "name": "Yahoo股市：國泰永續高股息(00878.TW)",
+   "url": "https://tw.stock.yahoo.com/quote/00878.TW"
+  },
+  {
+   "name": "工商時報：2027存股攻略！高股息ETF全年配息總盤點",
+   "url": "https://www.ctee.com.tw/news/20261231701265-430403"
+  },
+  {
+   "name": "Yahoo Finance：VOO Historical Prices",
+   "url": "https://finance.yahoo.com/quote/VOO/history/"
+  },
+  {
+   "name": "Investing.com：VOO Stock Price History",
+   "url": "https://www.investing.com/etfs/vanguard-s-p-500-historical-data"
+  },
+  {
+   "name": "StockAnalysis：QQQ Historical Stock Price Data",
+   "url": "https://stockanalysis.com/etf/qqq/history/"
+  },
+  {
+   "name": "Investing.com：QQQ Stock Price History",
+   "url": "https://www.investing.com/etfs/powershares-qqqq-historical-data"
+  },
+  {
+   "name": "自由財經：卡達、阿曼暫停油氣裝載 分析師：下週一油價料重返100美元",
+   "url": "https://ec.ltn.com.tw/article/breakingnews/5690468"
+  },
+  {
+   "name": "中時新聞網：台股下周恐血洗千點！專家曝兇手不只美伊開戰 台指期夜盤早有凶兆",
+   "url": "https://www.chinatimes.com/realtimenews/20270102002068-260410"
+  },
+  {
+   "name": "民視新聞網：特斯拉Q4交車超預期 歐洲市場復甦帶動3年來首見年增",
+   "url": "https://www.ftvnews.com.tw/news/detail/2027102W0460"
+  },
+  {
+   "name": "今周刊：2027保單紓困貸款最高10萬！20家壽險利率、申請時間、資格、還款方式一次看",
+   "url": "https://www.businesstoday.com.tw/article/category/183012/post/202612310006/"
+  },
+  {
+   "name": "工商時報（中時新聞網）：新光人壽 推男女專屬防癌險",
+   "url": "https://www.chinatimes.com/newspapers/20270101000451-260209"
+  },
+  {
+   "name": "TVBS新聞網：連兩週凍漲！中油宣布下週汽柴油價不調整 95維持32.7元",
+   "url": "https://news.tvbs.com.tw/life/4074347"
+  },
+  {
+   "name": "公視新聞網：茼蒿批發價每公斤破百 農糧署：估1月中下旬恢復產量",
+   "url": "https://news.pts.org.tw/article/842800"
+  },
+  {
+   "name": "中時新聞網：獨家》美伊再開戰原油恐飆百美元！經濟部定調春節前凍漲油價",
+   "url": "https://www.chinatimes.com/realtimenews/20270102002396-260410"
+  },
+  {
+   "name": "自由時報：兒少成長津貼1/4上午10點開搶 台中43萬人受惠",
+   "url": "https://news.ltn.com.tw/news/Taichung/breakingnews/5690454"
+  },
+  {
+   "name": "公視新聞網：總預算案牽動普發1萬時程 總統府籲明年1/5前完成三讀",
+   "url": "https://news.pts.org.tw/article/840574"
+  },
+  {
+   "name": "聯合新聞網：台積法說會法人推演三情境 台股最佳攻44K、最差恐下探35K",
+   "url": "https://udn.com/news/story/7251/9975454"
+  },
+  {
+   "name": "TVBS新聞網：美國晶片出口管制懶人包》川普不簽仍生效！新法3大條款、台廠影響一次看",
+   "url": "https://news.tvbs.com.tw/world/4068913"
+  },
+  {
+   "name": "經濟日報：信用管制鬆綁 躍房市反攻主力",
+   "url": "https://money.udn.com/money/story/5621/9975355"
+  },
+  {
+   "name": "中央社：2027年元旦新制 最低工資破3萬、軍公教調薪與成長津貼上路",
+   "url": "https://www.cna.com.tw/news/aipl/202612240169.aspx"
+  },
+  {
+   "name": "公視新聞網：2027租金補貼元旦起開放申請 須承租合法房屋、最小面積2坪",
+   "url": "https://news.pts.org.tw/article/841931"
+  }
+ ]
+}
